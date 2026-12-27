@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -108,10 +109,11 @@
 
     .span-12 { grid-column: span 12; }
     .span-6 { grid-column: span 6; }
+    .span-4 { grid-column: span 4; }
 
     @media (max-width: 720px) {
-      .span-6 { grid-column: span 12; }
-      .nav-links { gap: 0.75rem; font-size: 0.8rem; }
+      .span-6, .span-4 { grid-column: span 12; }
+      .nav-links { gap: 0.7rem; font-size: 0.8rem; }
       .banner-actions { justify-content: center; }
     }
 
@@ -171,6 +173,50 @@
     .proj-link:hover { text-decoration: underline; }
     .proj-tags { margin-top: 0.85rem; }
 
+    /* Services & Digital Tools */
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+    .service-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.35rem;
+      display: block;
+    }
+    .service-list {
+      list-style: none;
+      margin-top: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      font-size: 0.83rem;
+      color: #d4d4d8;
+    }
+    .service-list li::before {
+      content: "→ ";
+      color: var(--accent);
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .service-foot {
+      margin-top: 1rem;
+      padding-top: 0.8rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
     .filters { display: flex; gap: 0.4rem; flex-wrap: wrap; }
     .filter-btn {
       font-family: 'JetBrains Mono', monospace;
@@ -197,6 +243,26 @@
       background: #0d1117;
       display: block;
     }
+    .stats-fallback {
+      display: none;
+      padding: 1rem;
+      border-radius: 10px;
+      border: 1px dashed var(--border-hover);
+      background: #18181b;
+      font-size: 0.84rem;
+      color: var(--muted);
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .stats-fallback strong {
+      color: var(--text);
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      margin-bottom: 0.2rem;
+    }
 
     footer {
       margin-top: 1.5rem;
@@ -219,6 +285,7 @@
       <a class="brand" href="#top"><span class="dot"></span>imharshrawat</a>
       <div class="nav-links">
         <a href="#projects">Projects</a>
+        <a href="#services">Services</a>
         <a href="#stack">Stack</a>
         <a href="#contact">Contact</a>
       </div>
@@ -230,14 +297,14 @@
         <div class="banner-actions">
           <p class="desc" style="color:var(--text); font-weight:500;">Mobile-First Developer &bull; Python, Web &amp; Automation</p>
           <div class="actions">
-            <a class="btn btn-primary" href="#projects">View Projects &rarr;</a>
+            <a class="btn btn-primary" href="#services">View Services &rarr;</a>
             <a class="btn" href="https://github.com/imharshrawat" target="_blank" rel="noopener">GitHub</a>
             <a class="btn" href="mailto:helloimharsh.rawat@gmail.com">Email Me</a>
           </div>
         </div>
       </section>
 
-      <div id="projects" class="span-12" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-top:0.5rem;">
+      <div id="projects" class="span-12 section-head">
         <h2 style="margin:0;">Featured Work</h2>
         <div class="filters">
           <button class="filter-btn active" data-filter="all">All</button>
@@ -292,6 +359,56 @@
         </div>
       </article>
 
+      <div id="services" class="span-12 section-head">
+        <h2 style="margin:0;">Nexxxus Labs &mdash; Services &amp; Digital Tools</h2>
+        <span class="tag" style="color:var(--green); border-color:rgba(34,197,94,0.35);">Available for builds</span>
+      </div>
+
+      <article class="card span-4" style="display:flex; flex-direction:column;">
+        <span class="service-kicker">01 &bull; Web</span>
+        <div class="proj-title">Single-File Websites</div>
+        <p class="desc" style="margin-top:0.35rem;">Fast, dark-mode portfolios, link-in-bio pages, and client landing pages hosted free on GitHub Pages.</p>
+        <ul class="service-list">
+          <li>Responsive HTML/CSS/JS</li>
+          <li>SEO &amp; Open Graph setup</li>
+          <li>GitHub Pages deployment</li>
+        </ul>
+        <div class="service-foot" style="margin-top:auto;">
+          <span>Custom quote</span>
+          <a class="proj-link" href="https://t.me/NexXxus_Labs" target="_blank" rel="noopener">Order &nearr;</a>
+        </div>
+      </article>
+
+      <article class="card span-4" style="display:flex; flex-direction:column;">
+        <span class="service-kicker">02 &bull; Automation</span>
+        <div class="proj-title">Python &amp; Bot Scripts</div>
+        <p class="desc" style="margin-top:0.35rem;">Lightweight scripts built for real-world workflows&mdash;alerts, clipping, scraping, or Telegram bots.</p>
+        <ul class="service-list">
+          <li>Clean, documented Python</li>
+          <li>Termux &amp; Linux compatible</li>
+          <li>Setup guide included</li>
+        </ul>
+        <div class="service-foot" style="margin-top:auto;">
+          <span>Custom quote</span>
+          <a class="proj-link" href="https://t.me/NexXxus_Labs" target="_blank" rel="noopener">Order &nearr;</a>
+        </div>
+      </article>
+
+      <article class="card span-4" style="display:flex; flex-direction:column;">
+        <span class="service-kicker">03 &bull; Digital Tools</span>
+        <div class="proj-title">Web-to-APK &amp; Templates</div>
+        <p class="desc" style="margin-top:0.35rem;">Ready-to-use offline HTML tools and custom web apps packaged into installable Android APKs.</p>
+        <ul class="service-list">
+          <li>Installable APK builds</li>
+          <li>Portfolio &amp; card templates</li>
+          <li>Zero-bloat offline mode</li>
+        </ul>
+        <div class="service-foot" style="margin-top:auto;">
+          <span>Direct delivery</span>
+          <a class="proj-link" href="mailto:helloimharsh.rawat@gmail.com?subject=Nexxxus%20Labs%20Inquiry">Email &nearr;</a>
+        </div>
+      </article>
+
       <section id="stack" class="card span-6">
         <h2>Tech Stack</h2>
         <div class="tags">
@@ -312,11 +429,20 @@
       <section class="card span-6">
         <h2>GitHub Activity</h2>
         <img
+          id="gh-stats-img"
           class="stats-img"
           src="https://github-readme-stats.vercel.app/api?username=imharshrawat&show_icons=true&theme=dark&bg_color=0d1117&border_color=27272a&title_color=fafafa&icon_color=38bdf8&text_color=a1a1aa"
           alt="imharshrawat GitHub stats"
           loading="lazy"
+          onerror="this.style.display='none'; document.getElementById('gh-stats-fallback').style.display='flex';"
         />
+        <div id="gh-stats-fallback" class="stats-fallback">
+          <div>
+            <strong>@imharshrawat on GitHub</strong>
+            <span>Live stats card is temporarily unavailable.</span>
+          </div>
+          <a class="btn" href="https://github.com/imharshrawat" target="_blank" rel="noopener">View Profile &rarr;</a>
+        </div>
       </section>
 
       <section id="contact" class="card span-12">
@@ -354,3 +480,4 @@
   </script>
 </body>
 </html>
+
