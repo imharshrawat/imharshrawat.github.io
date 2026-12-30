@@ -1,269 +1,621 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Harsh Rawat — Developer &amp; Builder</title>
-  <meta name="description" content="Mobile-first developer building Python automation, web utilities, and Android apps from Termux." />
-  <meta property="og:title" content="Harsh Rawat — Developer &amp; Builder" />
-  <meta property="og:description" content="Python, Web, CLI Automation &amp; Android utilities by imharshrawat." />
+  <title>Harsh Rawat — Developer &amp; Founder, Nexxxus Labs</title>
+  <meta name="description" content="Mobile-first developer based in India building fast websites, Python automation, offline tools, and Android apps. Founder of Nexxxus Labs (MSME Registered)." />
+  <link rel="canonical" href="https://imharshrawat.github.io/" />
+  <meta name="theme-color" content="#09090b" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Harsh Rawat — Developer &amp; Founder, Nexxxus Labs" />
+  <meta property="og:description" content="Fast dark-minimalist websites, Python automation, offline digital tools, and Android utilities by @imharshrawat." />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://imharshrawat.github.io" />
+  <meta property="og:url" content="https://imharshrawat.github.io/" />
   <meta property="og:image" content="https://imharshrawat.github.io/hero-banner.png" />
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Harsh Rawat — Developer &amp; Founder, Nexxxus Labs" />
+  <meta name="twitter:description" content="Fast dark-minimalist websites, Python automation, offline digital tools, and Android utilities." />
+  <meta name="twitter:image" content="https://imharshrawat.github.io/hero-banner.png" />
+
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2309090b' stroke='%2327272a' stroke-width='2'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='26' fill='%23fafafa'%3EHR%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
   <style>
     :root {
       --bg: #09090b;
       --surface: #111114;
+      --surface-elevated: #17171c;
       --border: #27272a;
       --border-hover: #3f3f46;
       --text: #fafafa;
+      --text-soft: #d4d4d8;
       --muted: #a1a1aa;
+      --dim: #71717a;
       --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --accent-border: rgba(56, 189, 248, 0.32);
       --green: #22c55e;
+      --green-soft: rgba(34, 197, 94, 0.1);
+      --green-border: rgba(34, 197, 94, 0.32);
+      --radius: 18px;
+      --radius-sm: 10px;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background: var(--bg);
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      background-image: radial-gradient(circle at 82% -8%, rgba(56, 189, 248, 0.08), transparent 44%);
       color: var(--text);
       line-height: 1.55;
-      padding: 1.5rem 1rem 3rem;
+      padding: 1.25rem 1rem 3rem;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
 
-    .wrap { max-width: 900px; margin: 0 auto; }
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
 
-    nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0.75rem 1rem;
-      margin-bottom: 1.25rem;
-      background: rgba(17, 17, 20, 0.85);
-      backdrop-filter: blur(10px);
-      border: 1px solid var(--border);
-      border-radius: 14px;
+    /* Ensure sticky navbar never hides anchor headings */
+    #top, #projects, #services, #about, #stack, #contact {
+      scroll-margin-top: 5.25rem;
+    }
+
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    /* Navbar */
+    .site-nav {
       position: sticky;
       top: 0.75rem;
-      z-index: 10;
-    }
-    .brand {
-      font-family: 'JetBrains Mono', monospace;
-      font-weight: 600;
-      font-size: 0.95rem;
-      color: var(--text);
-      text-decoration: none;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-    .dot {
-      width: 8px; height: 8px;
-      border-radius: 50%;
-      background: var(--green);
-      box-shadow: 0 0 8px var(--green);
-    }
-    .nav-links { display: flex; gap: 1rem; font-size: 0.875rem; }
-    .nav-links a { color: var(--muted); text-decoration: none; transition: color 0.15s; }
-    .nav-links a:hover { color: var(--text); }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      gap: 1rem;
-    }
-    .card {
-      background: var(--surface);
+      z-index: 20;
+      background: rgba(17, 17, 20, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 1.35rem;
-      transition: border-color 0.2s;
+      border-radius: 14px;
+      padding: 0.7rem 1rem;
+      margin-bottom: 1.25rem;
     }
-    .card:hover { border-color: var(--border-hover); }
 
-    .banner-card {
-      padding: 0;
-      overflow: hidden;
-    }
-    .banner-img {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-    .banner-actions {
-      padding: 1rem 1.35rem;
+    .nav-bar {
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 0.75rem;
-      border-top: 1px solid var(--border);
+    }
+
+    .brand {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--text);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      white-space: nowrap;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.1rem;
+      font-size: 0.86rem;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-links a.nav-portal {
+      color: var(--accent);
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 0.78rem;
+      padding: 0.28rem 0.65rem;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+    }
+
+    .nav-links a.nav-portal:hover {
+      background: rgba(56, 189, 248, 0.2);
+      color: #7dd3fc;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .menu-toggle:hover {
+      border-color: var(--border-hover);
+    }
+
+    /* Bento Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.035);
+      transition: border-color 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: var(--border-hover);
     }
 
     .span-12 { grid-column: span 12; }
+    .span-7 { grid-column: span 7; }
     .span-6 { grid-column: span 6; }
+    .span-5 { grid-column: span 5; }
     .span-4 { grid-column: span 4; }
 
-    @media (max-width: 720px) {
-      .span-6, .span-4 { grid-column: span 12; }
-      .nav-links { gap: 0.7rem; font-size: 0.8rem; }
-      .banner-actions { justify-content: center; }
+    /* Hero Card (Real HTML/CSS — zero CLS, real H1, no watermark) */
+    .hero-card {
+      padding: 2.25rem 2rem 1.75rem;
+      background:
+        radial-gradient(circle at 92% 16%, rgba(56, 189, 248, 0.12), transparent 45%),
+        radial-gradient(circle at 8% 100%, rgba(34, 197, 94, 0.07), transparent 42%),
+        var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
     }
 
-    h2 {
-      font-size: 1.05rem;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-      margin-bottom: 0.85rem;
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
     }
-    p.desc { color: var(--muted); font-size: 0.88rem; }
 
-    .actions { display: flex; flex-wrap: wrap; gap: 0.65rem; }
-    .btn {
+    .hero-eyebrow {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .status-pill {
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
-      padding: 0.55rem 0.95rem;
-      border-radius: 10px;
-      font-size: 0.875rem;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 0.73rem;
+      color: #4ade80;
+      background: var(--green-soft);
+      border: 1px solid var(--green-border);
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+    }
+
+    .hero-content h1 {
+      font-size: clamp(2rem, 4.8vw, 3rem);
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.08;
+      margin-bottom: 0.8rem;
+    }
+
+    .hero-lead {
+      font-size: 1.02rem;
+      color: var(--muted);
+      max-width: 60ch;
+      line-height: 1.6;
+    }
+
+    .hero-lead strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.75rem;
+      padding-top: 1.35rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .hero-stat-label {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--dim);
+    }
+
+    .hero-stat-value {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-top: 0.2rem;
+    }
+
+    /* Typography */
+    h2 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      margin-bottom: 0.75rem;
+    }
+
+    h3.card-title {
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    p.desc {
+      color: var(--muted);
+      font-size: 0.89rem;
+      line-height: 1.6;
+    }
+
+    /* Buttons */
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.56rem 0.98rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
       font-weight: 500;
       text-decoration: none;
       border: 1px solid var(--border);
       color: var(--text);
-      background: #18181b;
-      transition: background 0.15s, border-color 0.15s;
+      background: var(--surface-elevated);
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      font-family: inherit;
     }
-    .btn:hover { background: #27272a; border-color: #52525b; }
-    .btn-primary { background: var(--text); color: #09090b; border-color: var(--text); }
-    .btn-primary:hover { background: #e4e4e7; border-color: #e4e4e7; }
 
-    .tags { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .btn:hover {
+      background: #222229;
+      border-color: #52525b;
+    }
+
+    .btn-primary {
+      background: var(--text);
+      color: #09090b;
+      border-color: var(--text);
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      background: #e4e4e7;
+      border-color: #e4e4e7;
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #082f49;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .btn-accent:hover {
+      background: #7dd3fc;
+      border-color: #7dd3fc;
+    }
+
+    /* Tags */
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
     .tag {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.76rem;
-      padding: 0.3rem 0.6rem;
-      border-radius: 8px;
-      background: #18181b;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 0.74rem;
+      padding: 0.28rem 0.58rem;
+      border-radius: 7px;
+      background: var(--surface-elevated);
       border: 1px solid var(--border);
-      color: #d4d4d8;
+      color: var(--text-soft);
+    }
+
+    .tag.accent {
+      color: var(--accent);
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+    }
+
+    .tag.green {
+      color: #4ade80;
+      border-color: var(--green-border);
+      background: var(--green-soft);
+    }
+
+    /* Section Header & Filters */
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 0.75rem;
+    }
+
+    .section-head h2 {
+      margin: 0;
+    }
+
+    .filters {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 0.74rem;
+      padding: 0.34rem 0.7rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      color: var(--text);
+      border-color: var(--border-hover);
+    }
+
+    .filter-btn.active {
+      background: var(--text);
+      color: #09090b;
+      border-color: var(--text);
+    }
+
+    /* Projects */
+    .project-item {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.9rem;
+    }
+
+    .project-item[hidden] {
+      display: none;
     }
 
     .proj-top {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 0.5rem;
-      margin-bottom: 0.5rem;
+      gap: 0.75rem;
     }
-    .proj-title { font-weight: 600; font-size: 1rem; color: var(--text); }
+
+    .proj-links {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-shrink: 0;
+    }
+
     .proj-link {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
       font-size: 0.75rem;
       color: var(--accent);
       text-decoration: none;
       white-space: nowrap;
     }
-    .proj-link:hover { text-decoration: underline; }
-    .proj-tags { margin-top: 0.85rem; }
 
-    /* Services & Digital Tools */
-    .section-head {
+    .proj-link:hover {
+      text-decoration: underline;
+    }
+
+    .proj-footer {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-top: 0.5rem;
+      gap: 0.65rem;
     }
+
+    /* Highlight Product Card (VaultRedact) */
+    .product-card {
+      background:
+        radial-gradient(circle at 100% 0%, rgba(56, 189, 248, 0.1), transparent 45%),
+        var(--surface);
+      border-color: rgba(56, 189, 248, 0.25);
+    }
+
+    /* Services */
+    .service-card {
+      display: flex;
+      flex-direction: column;
+    }
+
     .service-kicker {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
       font-size: 0.72rem;
       color: var(--accent);
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
       margin-bottom: 0.35rem;
       display: block;
     }
+
     .service-list {
       list-style: none;
-      margin-top: 0.75rem;
+      margin-top: 0.8rem;
       display: flex;
       flex-direction: column;
       gap: 0.4rem;
-      font-size: 0.83rem;
-      color: #d4d4d8;
+      font-size: 0.84rem;
+      color: var(--text-soft);
     }
+
     .service-list li::before {
       content: "→ ";
       color: var(--accent);
-      font-family: 'JetBrains Mono', monospace;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
     }
+
     .service-foot {
-      margin-top: 1rem;
+      margin-top: auto;
+      padding-top: 1rem;
+      margin-bottom: 0;
+    }
+
+    .service-foot-inner {
       padding-top: 0.8rem;
       border-top: 1px solid var(--border);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-family: 'JetBrains Mono', monospace;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
       font-size: 0.75rem;
       color: var(--muted);
     }
 
-    .filters { display: flex; gap: 0.4rem; flex-wrap: wrap; }
-    .filter-btn {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem;
-      padding: 0.3rem 0.65rem;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: transparent;
-      color: var(--muted);
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-    .filter-btn.active, .filter-btn:hover {
-      background: var(--text);
-      color: #09090b;
-      border-color: var(--text);
+    /* GitHub Profile Card (native, reliable, zero 503s) */
+    .gh-card-body {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
     }
 
-    .stats-img {
-      width: 100%;
-      height: auto;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #0d1117;
-      display: block;
-    }
-    .stats-fallback {
-      display: none;
-      padding: 1rem;
-      border-radius: 10px;
-      border: 1px dashed var(--border-hover);
-      background: #18181b;
+    .gh-handle {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
       font-size: 0.84rem;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .gh-handle:hover {
+      text-decoration: underline;
+    }
+
+    .gh-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.65rem;
+    }
+
+    .gh-metric {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 0.75rem;
+    }
+
+    .gh-metric-val {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .gh-metric-label {
+      font-size: 0.72rem;
       color: var(--muted);
+      margin-top: 0.15rem;
+    }
+
+    /* MSME Verification Card (inside .wrap above footer) */
+    .msme-card {
+      display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 1rem;
       flex-wrap: wrap;
-      gap: 0.75rem;
-    }
-    .stats-fallback strong {
-      color: var(--text);
-      display: block;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.82rem;
-      margin-bottom: 0.2rem;
+      background: var(--surface);
     }
 
+    .msme-title {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .msme-meta {
+      color: var(--muted);
+      font-size: 0.83rem;
+      margin-top: 0.25rem;
+    }
+
+    .msme-meta strong {
+      color: var(--text-soft);
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 0.8rem;
+    }
+
+    /* Footer */
     footer {
       margin-top: 1.5rem;
       padding-top: 1.25rem;
@@ -271,57 +623,214 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
+      align-items: center;
       gap: 0.75rem;
       font-size: 0.84rem;
       color: var(--muted);
     }
-    footer a { color: var(--muted); text-decoration: none; }
-    footer a:hover { color: var(--text); }
+
+    .footer-links {
+      display: flex;
+      gap: 0.9rem;
+      flex-wrap: wrap;
+    }
+
+    footer a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    footer a:hover {
+      color: var(--text);
+    }
+
+    /* Responsive */
+    @media (max-width: 760px) {
+      .span-7, .span-6, .span-5, .span-4 {
+        grid-column: span 12;
+      }
+      .hero-card {
+        padding: 1.6rem 1.35rem 1.4rem;
+      }
+      .hero-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .menu-toggle {
+        display: inline-flex;
+      }
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.25rem;
+        margin-top: 0.75rem;
+        padding-top: 0.75rem;
+        border-top: 1px solid var(--border);
+      }
+      .site-nav.open .nav-links {
+        display: flex;
+      }
+      .nav-links a {
+        padding: 0.45rem 0.5rem;
+        border-radius: 8px;
+      }
+      .nav-links a:hover {
+        background: var(--surface-elevated);
+      }
+      .nav-links a.nav-portal {
+        margin-top: 0.25rem;
+        text-align: center;
+      }
+      .proj-top {
+        flex-direction: column;
+      }
+      .gh-metrics {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <nav>
-      <a class="brand" href="#top"><span class="dot"></span>imharshrawat</a>
-      <div class="nav-links">
+    <nav class="site-nav" id="siteNav" aria-label="Primary navigation">
+      <div class="nav-bar">
+        <a class="brand" href="#top"><span class="dot" aria-hidden="true"></span>imharshrawat</a>
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menuToggle"
+          aria-expanded="false"
+          aria-controls="navLinks"
+          aria-label="Toggle navigation menu"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="nav-links" id="navLinks">
         <a href="#projects">Projects</a>
         <a href="#services">Services</a>
+        <a href="#about">About</a>
         <a href="#stack">Stack</a>
         <a href="#contact">Contact</a>
+        <a class="nav-portal" href="https://imharshrawat.github.io/imharshrawat.github.io-nexxxus-portal-/" target="_blank" rel="noopener noreferrer">Client Portal &#8599;</a>
       </div>
     </nav>
 
     <main id="top" class="grid">
-      <section class="card span-12 banner-card">
-        <img class="banner-img" src="hero-banner.png" alt="Harsh Rawat — Founder &amp; Lead Developer, Nexxxus Labs" />
-        <div class="banner-actions">
-          <p class="desc" style="color:var(--text); font-weight:500;">Mobile-First Developer &bull; Python, Web &amp; Automation</p>
-          <div class="actions">
-            <a class="btn btn-primary" href="#services">View Services &rarr;</a>
-            <a class="btn" href="https://github.com/imharshrawat" target="_blank" rel="noopener">GitHub</a>
-            <a class="btn" href="mailto:helloimharsh.rawat@gmail.com">Email Me</a>
+      <!-- Real HTML/CSS Hero (fast load, real H1, clickable CTAs, zero CLS) -->
+      <section class="card span-12 hero-card" aria-labelledby="heroHeading">
+        <div class="hero-top">
+          <span class="hero-eyebrow">Founder &amp; Lead Developer &bull; Nexxxus Labs</span>
+          <span class="status-pill"><span class="dot" aria-hidden="true"></span>Available for Work</span>
+        </div>
+
+        <div class="hero-content">
+          <h1 id="heroHeading">Harsh Rawat</h1>
+          <p class="hero-lead">
+            Building <strong>fast, dark-minimalist websites</strong>, <strong>Python automation</strong>, offline digital tools, and Android APKs&mdash;engineered mobile-first from Termux and shipped cleanly for real-world use.
+          </p>
+        </div>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#services">View Services &rarr;</a>
+          <a class="btn btn-accent" href="https://imharshrawat.github.io/imharshrawat.github.io-nexxxus-portal-/" target="_blank" rel="noopener noreferrer">Client Portal &#8599;</a>
+          <a class="btn" href="https://github.com/imharshrawat" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="btn" href="mailto:helloimharsh.rawat@gmail.com">Email Me</a>
+        </div>
+
+        <div class="hero-stats" aria-label="Highlights">
+          <div>
+            <div class="hero-stat-label">Focus</div>
+            <div class="hero-stat-value">Web, Python &amp; APKs</div>
+          </div>
+          <div>
+            <div class="hero-stat-label">Studio</div>
+            <div class="hero-stat-value">Nexxxus Labs</div>
+          </div>
+          <div>
+            <div class="hero-stat-label">Status</div>
+            <div class="hero-stat-value">MSME Registered</div>
+          </div>
+          <div>
+            <div class="hero-stat-label">Based In</div>
+            <div class="hero-stat-value">India</div>
           </div>
         </div>
       </section>
 
+      <!-- Featured Work -->
       <div id="projects" class="span-12 section-head">
-        <h2 style="margin:0;">Featured Work</h2>
-        <div class="filters">
-          <button class="filter-btn active" data-filter="all">All</button>
-          <button class="filter-btn" data-filter="dev">Dev &amp; Code</button>
-          <button class="filter-btn" data-filter="labs">Nexxxus Labs</button>
+        <h2>Featured Work</h2>
+        <div class="filters" role="group" aria-label="Filter projects">
+          <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="filter-btn" data-filter="dev" aria-pressed="false">Dev &amp; Code</button>
+          <button type="button" class="filter-btn" data-filter="tools" aria-pressed="false">Digital Tools</button>
+          <button type="button" class="filter-btn" data-filter="labs" aria-pressed="false">Nexxxus Labs</button>
         </div>
       </div>
 
-      <article class="card span-6 project-item" data-cat="dev">
-        <div class="proj-top">
-          <div class="proj-title">Offline Web Utilities &amp; APKs</div>
-          <a class="proj-link" href="https://github.com/imharshrawat" target="_blank" rel="noopener">GitHub &nearr;</a>
+      <!-- VaultRedact moved prominently inside Featured Work -->
+      <article class="card span-6 project-item product-card" data-cat="tools">
+        <div>
+          <div class="proj-top">
+            <h3 class="card-title">VaultRedact &mdash; Offline Redactor</h3>
+            <span class="tag accent">$3 &bull; Digital Tool</span>
+          </div>
+          <p class="desc" style="margin-top:0.55rem;">
+            100% offline single-file HTML tool to permanently blur or blackout sensitive info in screenshots and documents. Zero uploads, works on mobile &amp; desktop.
+          </p>
         </div>
-        <p class="desc">
-          Single-file HTML/CSS/JS productivity tools&mdash;including offline PDF viewers and notes apps&mdash;packaged as installable Android APKs using Sketchware Pro.
-        </p>
-        <div class="tags proj-tags">
+        <div class="proj-footer">
+          <div class="tags">
+            <span class="tag">Privacy</span>
+            <span class="tag">Offline</span>
+            <span class="tag">HTML/JS</span>
+          </div>
+          <a class="btn btn-accent" style="padding:0.45rem 0.85rem; font-size:0.8rem;" href="https://harshrawat64.gumroad.com/l/vaultredact" target="_blank" rel="noopener noreferrer">Get on Gumroad &rarr;</a>
+        </div>
+      </article>
+
+      <!-- Live Nexxxus Labs Client Portal -->
+      <article class="card span-6 project-item" data-cat="labs">
+        <div>
+          <div class="proj-top">
+            <h3 class="card-title">Nexxxus Labs Client Portal</h3>
+            <div class="proj-links">
+              <a class="proj-link" href="https://imharshrawat.github.io/imharshrawat.github.io-nexxxus-portal-/" target="_blank" rel="noopener noreferrer">Live &#8599;</a>
+              <a class="proj-link" href="https://github.com/imharshrawat/imharshrawat.github.io-nexxxus-portal-" target="_blank" rel="noopener noreferrer">Source &#8599;</a>
+            </div>
+          </div>
+          <p class="desc" style="margin-top:0.55rem;">
+            Dark-mode client portal for managing projects, milestones, deliverable sign-offs, support requests, itemized printable invoices, global search, and JSON backups.
+          </p>
+        </div>
+        <div class="tags">
+          <span class="tag">React</span>
+          <span class="tag">TypeScript</span>
+          <span class="tag">Vite</span>
+          <span class="tag">GitHub Pages</span>
+        </div>
+      </article>
+
+      <article class="card span-6 project-item" data-cat="dev">
+        <div>
+          <div class="proj-top">
+            <h3 class="card-title">Offline Web Utilities &amp; APKs</h3>
+            <a class="proj-link" href="https://github.com/imharshrawat?tab=repositories" target="_blank" rel="noopener noreferrer">Repos &#8599;</a>
+          </div>
+          <p class="desc" style="margin-top:0.55rem;">
+            Single-file HTML/CSS/JS productivity tools&mdash;including offline PDF viewers and notes apps&mdash;packaged as installable Android APKs using Sketchware Pro.
+          </p>
+        </div>
+        <div class="tags">
           <span class="tag">HTML/JS</span>
           <span class="tag">Android</span>
           <span class="tag">Sketchware Pro</span>
@@ -329,14 +838,16 @@
       </article>
 
       <article class="card span-6 project-item" data-cat="dev">
-        <div class="proj-top">
-          <div class="proj-title">Python &amp; CLI Automation</div>
-          <a class="proj-link" href="https://github.com/imharshrawat" target="_blank" rel="noopener">GitHub &nearr;</a>
+        <div>
+          <div class="proj-top">
+            <h3 class="card-title">Python &amp; CLI Automation</h3>
+            <a class="proj-link" href="https://github.com/imharshrawat?tab=repositories" target="_blank" rel="noopener noreferrer">Repos &#8599;</a>
+          </div>
+          <p class="desc" style="margin-top:0.55rem;">
+            Lightweight automation scripts and bot workflows built in Termux for media clipping, price alerts, CSV processing, and streamlined Git-based deployment.
+          </p>
         </div>
-        <p class="desc">
-          Automation scripts and bot workflows developed in Termux for media clipping, price alerts, and streamlined Git-based deployment.
-        </p>
-        <div class="tags proj-tags">
+        <div class="tags">
           <span class="tag">Python</span>
           <span class="tag">CLI</span>
           <span class="tag">Automation</span>
@@ -345,70 +856,90 @@
 
       <article class="card span-12 project-item" data-cat="labs">
         <div class="proj-top">
-          <div class="proj-title">Nexxxus Labs</div>
-          <a class="proj-link" href="https://t.me/NexXxus_Labs" target="_blank" rel="noopener">@nexxxus_labs &nearr;</a>
+          <h3 class="card-title">Nexxxus Labs &mdash; Digital Services Studio</h3>
+          <div class="proj-links">
+            <a class="proj-link" href="https://t.me/NexXxus_Labs" target="_blank" rel="noopener noreferrer">Telegram &#8599;</a>
+            <a class="proj-link" href="https://instagram.com/nexxxus_labs" target="_blank" rel="noopener noreferrer">Instagram &#8599;</a>
+          </div>
         </div>
         <p class="desc">
-          Independent digital services studio offering web development, AI automation, app builds, SEO, and dark minimalist brand design.
+          Independent MSME-registered studio offering responsive web development, AI automation workflows, custom Android utility builds, SEO setup, and dark-minimalist brand design.
         </p>
-        <div class="tags proj-tags">
+        <div class="tags">
           <span class="tag">Web Dev</span>
-          <span class="tag">AI</span>
+          <span class="tag">AI Workflows</span>
           <span class="tag">Automation</span>
           <span class="tag">Branding</span>
+          <span class="tag green">UDYAM-UP-15-0157264</span>
         </div>
       </article>
 
+      <!-- Services -->
       <div id="services" class="span-12 section-head">
-        <h2 style="margin:0;">Nexxxus Labs &mdash; Services &amp; Digital Tools</h2>
-        <span class="tag" style="color:var(--green); border-color:rgba(34,197,94,0.35);">Available for builds</span>
+        <h2>Nexxxus Labs &mdash; Services &amp; Builds</h2>
+        <span class="tag green">Available for builds</span>
       </div>
 
-      <article class="card span-4" style="display:flex; flex-direction:column;">
+      <article class="card span-4 service-card">
         <span class="service-kicker">01 &bull; Web</span>
-        <div class="proj-title">Single-File Websites</div>
-        <p class="desc" style="margin-top:0.35rem;">Fast, dark-mode portfolios, link-in-bio pages, and client landing pages hosted free on GitHub Pages.</p>
+        <h3 class="card-title">Single-File Websites</h3>
+        <p class="desc" style="margin-top:0.4rem;">Fast, dark-mode portfolios, link-in-bio pages, and client landing pages hosted free on GitHub Pages.</p>
         <ul class="service-list">
           <li>Responsive HTML/CSS/JS</li>
           <li>SEO &amp; Open Graph setup</li>
           <li>GitHub Pages deployment</li>
         </ul>
-        <div class="service-foot" style="margin-top:auto;">
-          <span>Custom quote</span>
-          <a class="proj-link" href="https://t.me/NexXxus_Labs" target="_blank" rel="noopener">Order &nearr;</a>
+        <div class="service-foot">
+          <div class="service-foot-inner">
+            <span>Custom quote</span>
+            <a class="proj-link" href="https://t.me/NexXxus_Labs" target="_blank" rel="noopener noreferrer">Order &#8599;</a>
+          </div>
         </div>
       </article>
 
-      <article class="card span-4" style="display:flex; flex-direction:column;">
+      <article class="card span-4 service-card">
         <span class="service-kicker">02 &bull; Automation</span>
-        <div class="proj-title">Python &amp; Bot Scripts</div>
-        <p class="desc" style="margin-top:0.35rem;">Lightweight scripts built for real-world workflows&mdash;alerts, clipping, scraping, or Telegram bots.</p>
+        <h3 class="card-title">Python &amp; Bot Scripts</h3>
+        <p class="desc" style="margin-top:0.4rem;">Lightweight scripts built for real-world workflows&mdash;alerts, clipping, scraping, or Telegram bots.</p>
         <ul class="service-list">
           <li>Clean, documented Python</li>
           <li>Termux &amp; Linux compatible</li>
           <li>Setup guide included</li>
         </ul>
-        <div class="service-foot" style="margin-top:auto;">
-          <span>Custom quote</span>
-          <a class="proj-link" href="https://t.me/NexXxus_Labs" target="_blank" rel="noopener">Order &nearr;</a>
+        <div class="service-foot">
+          <div class="service-foot-inner">
+            <span>Custom quote</span>
+            <a class="proj-link" href="https://t.me/NexXxus_Labs" target="_blank" rel="noopener noreferrer">Order &#8599;</a>
+          </div>
         </div>
       </article>
 
-      <article class="card span-4" style="display:flex; flex-direction:column;">
+      <article class="card span-4 service-card">
         <span class="service-kicker">03 &bull; Digital Tools</span>
-        <div class="proj-title">Web-to-APK &amp; Templates</div>
-        <p class="desc" style="margin-top:0.35rem;">Ready-to-use offline HTML tools and custom web apps packaged into installable Android APKs.</p>
+        <h3 class="card-title">Web-to-APK &amp; Templates</h3>
+        <p class="desc" style="margin-top:0.4rem;">Ready-to-use offline HTML tools and custom web apps packaged into installable Android APKs.</p>
         <ul class="service-list">
           <li>Installable APK builds</li>
-          <li>Portfolio &amp; card templates</li>
+          <li>Portfolio &amp; portal templates</li>
           <li>Zero-bloat offline mode</li>
         </ul>
-        <div class="service-foot" style="margin-top:auto;">
-          <span>Direct delivery</span>
-          <a class="proj-link" href="mailto:helloimharsh.rawat@gmail.com?subject=Nexxxus%20Labs%20Inquiry">Email &nearr;</a>
+        <div class="service-foot">
+          <div class="service-foot-inner">
+            <span>Direct delivery</span>
+            <a class="proj-link" href="mailto:helloimharsh.rawat@gmail.com?subject=Nexxxus%20Labs%20Inquiry">Email &#8599;</a>
+          </div>
         </div>
       </article>
 
+      <!-- About -->
+      <section id="about" class="card span-12">
+        <h2>About</h2>
+        <p class="desc">
+          I'm Harsh Rawat, a developer and builder based in India who focuses on simple, reliable software with zero unnecessary bloat. I run <strong style="color:var(--text);">Nexxxus Labs</strong>, delivering fast websites, Python automation scripts, and offline-first web/Android utilities&mdash;many built and shipped directly from Termux and GitHub.
+        </p>
+      </section>
+
+      <!-- Tech Stack & GitHub Profile (no flaky third-party image!) -->
       <section id="stack" class="card span-6">
         <h2>Tech Stack</h2>
         <div class="tags">
@@ -416,6 +947,8 @@
           <span class="tag">HTML5</span>
           <span class="tag">CSS3</span>
           <span class="tag">JavaScript</span>
+          <span class="tag">TypeScript</span>
+          <span class="tag">React</span>
           <span class="tag">SQL</span>
           <span class="tag">Git</span>
           <span class="tag">SSH</span>
@@ -426,25 +959,36 @@
         </div>
       </section>
 
-      <section class="card span-6">
-        <h2>GitHub Activity</h2>
-        <img
-          id="gh-stats-img"
-          class="stats-img"
-          src="https://github-readme-stats.vercel.app/api?username=imharshrawat&show_icons=true&theme=dark&bg_color=0d1117&border_color=27272a&title_color=fafafa&icon_color=38bdf8&text_color=a1a1aa"
-          alt="imharshrawat GitHub stats"
-          loading="lazy"
-          onerror="this.style.display='none'; document.getElementById('gh-stats-fallback').style.display='flex';"
-        />
-        <div id="gh-stats-fallback" class="stats-fallback">
-          <div>
-            <strong>@imharshrawat on GitHub</strong>
-            <span>Live stats card is temporarily unavailable.</span>
+      <section class="card span-6" aria-label="GitHub profile summary">
+        <div class="proj-top" style="margin-bottom:0.85rem;">
+          <h2 style="margin:0;">GitHub</h2>
+          <a class="gh-handle" href="https://github.com/imharshrawat" target="_blank" rel="noopener noreferrer">@imharshrawat &#8599;</a>
+        </div>
+        <div class="gh-card-body">
+          <div class="gh-metrics">
+            <div class="gh-metric">
+              <div class="gh-metric-val" id="ghRepos">3</div>
+              <div class="gh-metric-label">Public repos</div>
+            </div>
+            <div class="gh-metric">
+              <div class="gh-metric-val" id="ghFollowers">3</div>
+              <div class="gh-metric-label">Followers</div>
+            </div>
+            <div class="gh-metric">
+              <div class="gh-metric-val" id="ghSince">2020</div>
+              <div class="gh-metric-label">On GitHub</div>
+            </div>
           </div>
-          <a class="btn" href="https://github.com/imharshrawat" target="_blank" rel="noopener">View Profile &rarr;</a>
+          <p class="desc" id="ghBio">
+            Building fast, dark-minimalist websites &amp; Python automation tools. Open for quick web &amp; script gigs.
+          </p>
+          <div>
+            <a class="btn" href="https://github.com/imharshrawat?tab=repositories" target="_blank" rel="noopener noreferrer">Browse Repositories &rarr;</a>
+          </div>
         </div>
       </section>
 
+      <!-- Connect -->
       <section id="contact" class="card span-12">
         <h2>Connect</h2>
         <p class="desc" style="margin-bottom:1rem;">
@@ -452,61 +996,123 @@
         </p>
         <div class="actions">
           <a class="btn btn-primary" href="mailto:helloimharsh.rawat@gmail.com">helloimharsh.rawat@gmail.com</a>
-          <a class="btn" href="https://github.com/imharshrawat" target="_blank" rel="noopener">GitHub</a>
-          <a class="btn" href="https://t.me/NexXxus_Labs" target="_blank" rel="noopener">Telegram</a>
+          <button type="button" class="btn" id="copyEmailBtn">Copy Email</button>
+          <a class="btn" href="https://t.me/NexXxus_Labs" target="_blank" rel="noopener noreferrer">Telegram</a>
+          <a class="btn" href="https://instagram.com/nexxxus_labs" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a class="btn" href="https://github.com/imharshrawat" target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
+      </section>
+
+      <!-- MSME Badge aligned inside .wrap above footer -->
+      <section class="card span-12 msme-card" aria-label="MSME Registration">
+        <div>
+          <div class="msme-title">NEXXXUS LABS &bull; Registered Micro Enterprise (MSME)</div>
+          <div class="msme-meta">
+            Govt. of India Udyam Reg: <strong>UDYAM-UP-15-0157264</strong> &bull; Web-page designing &amp; IT Services (NIC 62012)
+          </div>
+        </div>
+        <span class="tag green">&#10003; MSME Verified</span>
       </section>
     </main>
 
     <footer>
-      <span>&copy; 2026 Harsh Rawat</span>
-      <span>Built &amp; deployed from Termux &bull; <a href="https://github.com/imharshrawat/imharshrawat.github.io" target="_blank" rel="noopener">Source</a></span>
+      <span>&copy; 2026 Harsh Rawat &bull; Nexxxus Labs</span>
+      <div class="footer-links">
+        <a href="https://imharshrawat.github.io/imharshrawat.github.io-nexxxus-portal-/" target="_blank" rel="noopener noreferrer">Client Portal</a>
+        <a href="https://harshrawat64.gumroad.com/l/vaultredact" target="_blank" rel="noopener noreferrer">VaultRedact</a>
+        <a href="https://github.com/imharshrawat/imharshrawat.github.io" target="_blank" rel="noopener noreferrer">Source</a>
+      </div>
     </footer>
   </div>
 
   <script>
-    const buttons = document.querySelectorAll('.filter-btn');
-    const items = document.querySelectorAll('.project-item');
-    buttons.forEach(btn => {
+    // Mobile menu toggle
+    const siteNav = document.getElementById('siteNav');
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    function closeMenu() {
+      siteNav.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+    }
+
+    menuToggle.addEventListener('click', () => {
+      const open = siteNav.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(open));
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', closeMenu);
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeMenu();
+    });
+
+    // Project category filters with aria-pressed
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projectItems = document.querySelectorAll('.project-item');
+    filterButtons.forEach(btn => {
       btn.addEventListener('click', () => {
-        buttons.forEach(b => b.classList.remove('active'));
+        filterButtons.forEach(b => {
+          b.classList.remove('active');
+          b.setAttribute('aria-pressed', 'false');
+        });
         btn.classList.add('active');
+        btn.setAttribute('aria-pressed', 'true');
         const filter = btn.dataset.filter;
-        items.forEach(item => {
-          item.style.display = (filter === 'all' || item.dataset.cat === filter) ? 'block' : 'none';
+        projectItems.forEach(item => {
+          const show = filter === 'all' || item.dataset.cat === filter;
+          item.hidden = !show;
         });
       });
     });
+
+    // Copy email button with legacy fallback
+    const copyBtn = document.getElementById('copyEmailBtn');
+    const emailAddress = 'helloimharsh.rawat@gmail.com';
+    copyBtn.addEventListener('click', async () => {
+      let copied = false;
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(emailAddress);
+          copied = true;
+        } catch {}
+      }
+      if (!copied) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = emailAddress;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          copied = document.execCommand('copy');
+          document.body.removeChild(ta);
+        } catch {}
+      }
+      const prev = copyBtn.textContent;
+      copyBtn.textContent = copied ? 'Copied!' : emailAddress;
+      setTimeout(() => { copyBtn.textContent = prev; }, 2000);
+    });
+
+    // Refresh GitHub profile metrics silently (graceful fallback already rendered)
+    fetch('https://api.github.com/users/imharshrawat')
+      .then(res => (res.ok ? res.json() : null))
+      .then(data => {
+        if (!data) return;
+        if (typeof data.public_repos === 'number') {
+          document.getElementById('ghRepos').textContent = String(data.public_repos);
+        }
+        if (typeof data.followers === 'number') {
+          document.getElementById('ghFollowers').textContent = String(data.followers);
+        }
+        if (typeof data.created_at === 'string' && data.created_at.length >= 4) {
+          document.getElementById('ghSince').textContent = data.created_at.slice(0, 4);
+        }
+      })
+      .catch(() => {});
   </script>
-
-<!-- VaultRedact Product Card -->
-<div class="tool-card" style="background:#141417;border:1px solid #27272a;border-radius:12px;padding:18px;margin:20px auto;max-width:720px;">
-  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
-    <h3 style="margin:0;color:#fafafa;font-size:1.05rem;">VaultRedact — Offline Redactor</h3>
-    <span style="font-size:0.75rem;color:#38bdf8;border:1px solid #27272a;padding:2px 8px;border-radius:999px;">$3 • Digital Tool</span>
-  </div>
-  <p style="color:#a1a1aa;font-size:0.9rem;line-height:1.5;margin:10px 0 14px;">
-    100% offline single-file HTML tool to permanently blur or blackout sensitive info in screenshots and documents. Zero uploads, works on mobile &amp; desktop.
-  </p>
-  <a href="https://harshrawat64.gumroad.com/l/vaultredact" target="_blank" rel="noopener noreferrer"
-     style="display:inline-block;background:#38bdf8;color:#09090b;font-weight:600;font-size:0.85rem;padding:8px 14px;border-radius:8px;text-decoration:none;">
-    Get VaultRedact on Gumroad &rarr;
-  </a>
-</div>
-
-<!-- Udyam MSME Registration Badge -->
-<div class="msme-badge" style="background:#141417;border:1px solid #27272a;border-radius:12px;padding:16px 18px;margin:14px auto 24px;max-width:720px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
-  <div>
-    <div style="color:#fafafa;font-weight:600;font-size:0.95rem;">NEXXXUS LABS &bull; Registered Micro Enterprise (MSME)</div>
-    <div style="color:#a1a1aa;font-size:0.82rem;margin-top:4px;">
-      Govt. of India Udyam Reg: <strong style="color:#e4e4e7;">UDYAM-UP-15-0157264</strong> &bull; Web-page designing &amp; IT Services (NIC 62012)
-    </div>
-  </div>
-  <span style="font-size:0.72rem;color:#22c55e;border:1px solid #166534;background:#052e16;padding:3px 10px;border-radius:999px;font-weight:600;">
-    &#10003; MSME Verified
-  </span>
-</div>
-
 </body>
 </html>
-
