@@ -1993,7 +1993,7 @@
               <textarea id="inqDetails" name="details" required maxlength="1200" placeholder="Briefly describe what you need built, target timeline, or any reference links..."></textarea>
             </div>
             <div>
-              <button type="submit" class="btn btn-primary" id="inqSubmitBtn">Prepare &amp; Send Brief &rarr;</button>
+              <button type="submit" class="btn btn-primary" id="inqSubmitBtn">Send Inquiry &rarr;</button>
             </div>
           </form>
 
@@ -2052,7 +2052,7 @@
 
   <script>
     // Optional config: fill any of these to enable direct integrations automatically.
-    const FORM_ENDPOINT = '';   // Formspree / Web3Forms endpoint for silent POST form submissions
+    const FORM_ENDPOINT = 'https://formspree.io/f/mdezjnbj';
     const WHATSAPP_NUMBER = ''; // e.g., '9198XXXXXXXX' (digits only with country code)
     const CAL_URL = 'https://cal.com/helloimharsh.rawat';
     const EMAIL_ADDRESS = 'helloimharsh.rawat@gmail.com';
@@ -2210,13 +2210,24 @@
         submitBtn.disabled = true;
         submitBtn.textContent = 'Sending...';
         try {
+          const payload = {
+            _subject: `New Inquiry: ${service} — ${name}`,
+            name,
+            contact,
+            service,
+            budget,
+            details
+          };
+          if (contact.includes('@') && contact.includes('.')) {
+            payload.email = contact;
+          }
           const res = await fetch(FORM_ENDPOINT, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-            body: JSON.stringify({ name, contact, service, budget, details })
+            body: JSON.stringify(payload)
           });
           if (res.ok) {
-            briefStatusText.textContent = 'Thanks! Your inquiry was sent. I typically reply within 12–24 hours (IST).';
+            briefStatusText.textContent = 'Thanks! Your inquiry was sent directly to Harsh. Typical reply: 12–24 hours (IST).';
             inquiryForm.reset();
           } else {
             briefStatusText.textContent = 'Could not submit automatically — use Email or Telegram below with your prepared brief.';
@@ -2225,7 +2236,7 @@
           briefStatusText.textContent = 'Could not submit automatically — use Email or Telegram below with your prepared brief.';
         } finally {
           submitBtn.disabled = false;
-          submitBtn.textContent = 'Prepare & Send Brief →';
+          submitBtn.textContent = 'Send Inquiry →';
         }
       } else {
         briefStatusText.textContent = 'Your formatted brief is ready! Send it via Email or Telegram, or copy it below.';
