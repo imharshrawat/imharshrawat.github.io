@@ -76,7 +76,7 @@
 
     /* Ensure sticky navbar never hides anchor headings */
     #top, #projects, #services, #about, #stack, #contact {
-      scroll-margin-top: 5.25rem;
+      scroll-margin-top: 6rem;
     }
 
     .wrap {
@@ -89,6 +89,10 @@
       position: sticky;
       top: 0.75rem;
       z-index: 20;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
       background: rgba(17, 17, 20, 0.88);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
@@ -383,6 +387,8 @@
       background: var(--surface-elevated);
       border: 1px solid var(--border);
       color: var(--text-soft);
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .tag.accent {
@@ -659,6 +665,11 @@
     }
 
     @media (max-width: 600px) {
+      .site-nav {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+      }
       .menu-toggle {
         display: inline-flex;
       }
