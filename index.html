@@ -75,7 +75,7 @@
     }
 
     /* Ensure sticky navbar never hides anchor headings */
-    #top, #projects, #services, #about, #stack, #contact {
+    #top, #projects, #services, #process, #faq, #about, #stack, #contact {
       scroll-margin-top: 6rem;
     }
 
@@ -700,6 +700,373 @@
       .gh-metrics {
         grid-template-columns: repeat(3, minmax(0, 1fr));
       }
+      .process-grid,
+      .inquiry-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Service Pricing & ETA */
+    .price-block {
+      display: flex;
+      flex-direction: column;
+      gap: 0.12rem;
+    }
+
+    .price-amount {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .price-eta {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 0.69rem;
+      color: var(--dim);
+    }
+
+    .services-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      padding: 0 0.2rem;
+      margin-top: -0.25rem;
+    }
+
+    /* How It Works Process Strip */
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+
+    .process-step {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.05rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .step-num {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.06em;
+    }
+
+    .process-step h3 {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .process-step p {
+      font-size: 0.81rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* FAQ Accordion */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .faq-item {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: border-color 0.15s ease;
+    }
+
+    .faq-item[open],
+    .faq-item:hover {
+      border-color: var(--border-hover);
+    }
+
+    .faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 0.95rem 1.15rem;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-item summary::after {
+      content: '+';
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 1.1rem;
+      font-weight: 400;
+      color: var(--accent);
+      transition: transform 0.18s ease;
+      flex-shrink: 0;
+    }
+
+    .faq-item[open] summary::after {
+      content: '−';
+    }
+
+    .faq-answer {
+      padding: 0 1.15rem 1rem;
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* Project Inquiry Form */
+    .inquiry-layout {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    .inquiry-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .inquiry-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.8rem;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .field label {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 0.71rem;
+      color: var(--muted);
+      letter-spacing: 0.03em;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 0.6rem 0.8rem;
+      font-family: inherit;
+      font-size: 0.87rem;
+      color: var(--text);
+      transition: border-color 0.15s ease;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .field textarea {
+      resize: vertical;
+      min-height: 88px;
+    }
+
+    .contact-side {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .reply-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 0.71rem;
+      color: #4ade80;
+    }
+
+    .brief-result {
+      padding: 1rem;
+      border-radius: 11px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      display: none;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .brief-result.show {
+      display: flex;
+    }
+
+    .brief-result p {
+      font-size: 0.83rem;
+      color: var(--text-soft);
+      line-height: 1.5;
+    }
+
+    /* Footer Buttons */
+    .footer-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      font-family: inherit;
+      font-size: 0.84rem;
+      color: var(--muted);
+      cursor: pointer;
+      transition: color 0.15s ease;
+    }
+
+    .footer-btn:hover {
+      color: var(--text);
+    }
+
+    /* Case Study Trigger Button */
+    .link-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+      cursor: pointer;
+      transition: color 0.15s ease;
+    }
+
+    .link-btn:hover {
+      color: var(--text);
+      text-decoration: underline;
+    }
+
+    /* Accessible Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(0, 0, 0, 0.76);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 560px;
+      max-height: calc(100vh - 2rem);
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--border-hover);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+    }
+
+    .modal-head {
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .modal-head h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .modal-close {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 1rem;
+      line-height: 1;
+      display: grid;
+      place-items: center;
+    }
+
+    .modal-close:hover {
+      color: var(--text);
+      border-color: var(--border-hover);
+    }
+
+    .modal-body {
+      padding: 1.25rem;
+      overflow-y: auto;
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.65;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .modal-body h4 {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 0.25rem;
+    }
+
+    .modal-foot {
+      padding: 0.9rem 1.25rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.5rem;
+      background: #0d0d10;
+    }
+
+    @media (max-width: 820px) {
+      .process-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .inquiry-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .process-grid,
+      .inquiry-grid {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
@@ -726,8 +1093,8 @@
       <div class="nav-links" id="navLinks">
         <a href="#projects">Projects</a>
         <a href="#services">Services</a>
-        <a href="#about">About</a>
-        <a href="#stack">Stack</a>
+        <a href="#process">Process</a>
+        <a href="#faq">FAQ</a>
         <a href="#contact">Contact</a>
         <a class="nav-portal" href="https://imharshrawat.github.io/imharshrawat.github.io-nexxxus-portal-/" target="_blank" rel="noopener noreferrer">Client Portal &#8599;</a>
       </div>
@@ -806,10 +1173,10 @@
           </p>
         </div>
         <div class="proj-footer">
-          <div class="tags">
+          <div class="proj-links">
+            <button type="button" class="link-btn" data-modal="cs-vaultredact">Case study</button>
             <span class="tag">Privacy</span>
             <span class="tag">Offline</span>
-            <span class="tag">HTML/JS</span>
           </div>
           <a class="btn btn-accent" style="padding:0.45rem 0.85rem; font-size:0.8rem;" href="https://harshrawat64.gumroad.com/l/vaultredact" target="_blank" rel="noopener noreferrer">Get on Gumroad &rarr;</a>
         </div>
@@ -821,6 +1188,7 @@
           <div class="proj-top">
             <h3 class="card-title">Nexxxus Labs Client Portal</h3>
             <div class="proj-links">
+              <button type="button" class="link-btn" data-modal="cs-portal">Case study</button>
               <a class="proj-link" href="https://imharshrawat.github.io/imharshrawat.github.io-nexxxus-portal-/" target="_blank" rel="noopener noreferrer">Live &#8599;</a>
               <a class="proj-link" href="https://github.com/imharshrawat/imharshrawat.github.io-nexxxus-portal-" target="_blank" rel="noopener noreferrer">Source &#8599;</a>
             </div>
@@ -908,8 +1276,11 @@
         </ul>
         <div class="service-foot">
           <div class="service-foot-inner">
-            <span>Custom quote</span>
-            <a class="proj-link" href="https://t.me/NexXxus_Labs" target="_blank" rel="noopener noreferrer">Order &#8599;</a>
+            <div class="price-block">
+              <span class="price-amount">From &#8377;2,999 ($35)</span>
+              <span class="price-eta">Typical: 2&ndash;5 days</span>
+            </div>
+            <a class="proj-link" href="#contact" data-prefill="Single-File Website">Inquire &rarr;</a>
           </div>
         </div>
       </article>
@@ -925,8 +1296,11 @@
         </ul>
         <div class="service-foot">
           <div class="service-foot-inner">
-            <span>Custom quote</span>
-            <a class="proj-link" href="https://t.me/NexXxus_Labs" target="_blank" rel="noopener noreferrer">Order &#8599;</a>
+            <div class="price-block">
+              <span class="price-amount">From &#8377;1,999 ($25)</span>
+              <span class="price-eta">Typical: 2&ndash;4 days</span>
+            </div>
+            <a class="proj-link" href="#contact" data-prefill="Python / Bot Automation">Inquire &rarr;</a>
           </div>
         </div>
       </article>
@@ -942,11 +1316,78 @@
         </ul>
         <div class="service-foot">
           <div class="service-foot-inner">
-            <span>Direct delivery</span>
-            <a class="proj-link" href="mailto:helloimharsh.rawat@gmail.com?subject=Nexxxus%20Labs%20Inquiry">Email &#8599;</a>
+            <div class="price-block">
+              <span class="price-amount">From &#8377;1,499 ($18)</span>
+              <span class="price-eta">Typical: 1&ndash;3 days</span>
+            </div>
+            <a class="proj-link" href="#contact" data-prefill="Web-to-APK / Digital Tool">Inquire &rarr;</a>
           </div>
         </div>
       </article>
+
+      <p class="span-12 services-note">
+        Starting estimates only &mdash; final quotes depend on exact scope and features. UPI, bank transfer, and international payments accepted.
+      </p>
+
+      <!-- How It Works -->
+      <section id="process" class="card span-12">
+        <div class="proj-top" style="margin-bottom:1rem;">
+          <div>
+            <h2 style="margin-bottom:0.2rem;">How It Works</h2>
+            <p class="desc">A clear, lightweight workflow from initial brief to final handover.</p>
+          </div>
+          <a class="proj-link" href="https://imharshrawat.github.io/imharshrawat.github.io-nexxxus-portal-/" target="_blank" rel="noopener noreferrer">Preview Portal &#8599;</a>
+        </div>
+        <div class="process-grid">
+          <div class="process-step">
+            <span class="step-num">STEP 01</span>
+            <h3>Share Your Brief</h3>
+            <p>Send your goal, references, or requirements via the inquiry form, Telegram, or email.</p>
+          </div>
+          <div class="process-step">
+            <span class="step-num">STEP 02</span>
+            <h3>Quote &amp; Timeline</h3>
+            <p>Get a clear fixed scope, starting estimate, and realistic delivery schedule within 12&ndash;24 hours (IST).</p>
+          </div>
+          <div class="process-step">
+            <span class="step-num">STEP 03</span>
+            <h3>Track &amp; Review</h3>
+            <p>Follow milestones, preview live builds, and request revisions directly in the Client Portal.</p>
+          </div>
+          <div class="process-step">
+            <span class="step-num">STEP 04</span>
+            <h3>Launch &amp; Handover</h3>
+            <p>Deployment, clean source code ownership, documentation, and 14 days of post-launch bug support.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq" class="card span-12">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>How long does a typical project take?</summary>
+            <div class="faq-answer">Most single-file websites and portfolio builds finish in 2&ndash;5 days. Python scripts and Web-to-APK builds usually take 1&ndash;4 days depending on complexity. You get a confirmed timeline before work begins.</div>
+          </details>
+          <details class="faq-item">
+            <summary>How many revisions are included?</summary>
+            <div class="faq-answer">Every custom build includes two structured revision rounds covering layout, copy, styling, and minor adjustments. Larger scope additions are quoted transparently upfront.</div>
+          </details>
+          <details class="faq-item">
+            <summary>What payment methods do you accept?</summary>
+            <div class="faq-answer">For Indian clients, UPI and direct bank transfer are supported. For international clients, payment links and standard digital transfer options can be arranged on inquiry. Larger builds are split into milestones (50% start, 50% on delivery).</div>
+          </details>
+          <details class="faq-item">
+            <summary>Do I own the source code after delivery?</summary>
+            <div class="faq-answer">Yes. Once the final milestone is settled, you receive full ownership of the custom website files, scripts, or APK assets built for your project&mdash;no vendor lock-in or mandatory monthly retainers.</div>
+          </details>
+          <details class="faq-item">
+            <summary>Do you offer post-launch support or updates?</summary>
+            <div class="faq-answer">All custom builds include 14 days of free bug-fix support after handover. Ongoing feature updates, redesigns, or script tweaks can be requested anytime at simple per-task rates.</div>
+          </details>
+        </div>
+      </section>
 
       <!-- About -->
       <section id="about" class="card span-12">
@@ -1005,18 +1446,83 @@
         </div>
       </section>
 
-      <!-- Connect -->
+      <!-- Connect & Project Inquiry -->
       <section id="contact" class="card span-12">
-        <h2>Connect</h2>
-        <p class="desc" style="margin-bottom:1rem;">
-          Interested in collaborating on a web tool, automation script, or AI project? Reach out directly:
-        </p>
-        <div class="actions">
-          <a class="btn btn-primary" href="mailto:helloimharsh.rawat@gmail.com">helloimharsh.rawat@gmail.com</a>
-          <button type="button" class="btn" id="copyEmailBtn">Copy Email</button>
-          <a class="btn" href="https://t.me/NexXxus_Labs" target="_blank" rel="noopener noreferrer">Telegram</a>
-          <a class="btn" href="https://instagram.com/nexxxus_labs" target="_blank" rel="noopener noreferrer">Instagram</a>
-          <a class="btn" href="https://github.com/imharshrawat" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <div class="proj-top" style="margin-bottom:1rem; flex-wrap:wrap;">
+          <div>
+            <h2 style="margin-bottom:0.2rem;">Start a Project</h2>
+            <p class="desc">Send a quick brief or reach out directly&mdash;no long discovery calls required.</p>
+          </div>
+          <span class="reply-badge"><span class="dot" aria-hidden="true"></span>Replies within 12&ndash;24 hrs (IST)</span>
+        </div>
+
+        <div class="inquiry-layout">
+          <div>
+            <form id="inquiryForm" class="inquiry-form">
+              <div class="inquiry-grid">
+                <div class="field">
+                  <label for="inqName">Your Name *</label>
+                  <input id="inqName" name="name" required maxlength="80" placeholder="e.g., Arjun Mehta" />
+                </div>
+                <div class="field">
+                  <label for="inqContact">Email or Telegram *</label>
+                  <input id="inqContact" name="contact" required maxlength="120" placeholder="you@domain.com or @handle" />
+                </div>
+              </div>
+              <div class="inquiry-grid">
+                <div class="field">
+                  <label for="inqService">Service Needed</label>
+                  <select id="inqService" name="service">
+                    <option>Single-File Website</option>
+                    <option>Python / Bot Automation</option>
+                    <option>Web-to-APK / Digital Tool</option>
+                    <option>Custom Client Portal</option>
+                    <option>Other / General Inquiry</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="inqBudget">Estimated Budget</label>
+                  <select id="inqBudget" name="budget">
+                    <option>₹1,500 – ₹3,000 ($18 – $35)</option>
+                    <option selected>₹3,000 – ₹8,000 ($35 – $95)</option>
+                    <option>₹8,000 – ₹20,000 ($95 – $240)</option>
+                    <option>₹20,000+ ($240+)</option>
+                    <option>Not sure yet</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="inqDetails">Project Details *</label>
+                <textarea id="inqDetails" name="details" required maxlength="1200" placeholder="Briefly describe what you need built, target timeline, or any reference links..."></textarea>
+              </div>
+              <div class="actions">
+                <button type="submit" class="btn btn-primary" id="inqSubmitBtn">Prepare &amp; Send Brief &rarr;</button>
+              </div>
+            </form>
+
+            <div id="briefResult" class="brief-result" style="margin-top:0.85rem;" aria-live="polite">
+              <p id="briefStatusText">Your formatted project brief is ready. Send it directly via email or Telegram, or copy it to paste anywhere.</p>
+              <div class="actions">
+                <a class="btn btn-accent" id="briefMailLink" href="mailto:helloimharsh.rawat@gmail.com">Send via Email &#8599;</a>
+                <a class="btn" id="briefTelegramLink" href="https://t.me/NexXxus_Labs" target="_blank" rel="noopener noreferrer">Open Telegram &#8599;</a>
+                <button type="button" class="btn" id="briefCopyBtn">Copy Brief</button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="contact-side" aria-label="Direct contact channels">
+            <div>
+              <h3 class="card-title" style="margin-bottom:0.3rem;">Direct Channels</h3>
+              <p class="desc" style="font-size:0.83rem;">Prefer messaging directly? Reach Harsh Rawat &amp; Nexxxus Labs here:</p>
+            </div>
+            <div class="actions" style="flex-direction:column; align-items:stretch;">
+              <a class="btn btn-primary" href="mailto:helloimharsh.rawat@gmail.com">helloimharsh.rawat@gmail.com</a>
+              <button type="button" class="btn" id="copyEmailBtn">Copy Email</button>
+              <a class="btn" href="https://t.me/NexXxus_Labs" target="_blank" rel="noopener noreferrer">Telegram &bull; @NexXxus_Labs</a>
+              <a class="btn" href="https://instagram.com/nexxxus_labs" target="_blank" rel="noopener noreferrer">Instagram &bull; @nexxxus_labs</a>
+              <a class="btn" href="https://github.com/imharshrawat" target="_blank" rel="noopener noreferrer">GitHub &bull; @imharshrawat</a>
+            </div>
+          </aside>
         </div>
       </section>
 
@@ -1037,12 +1543,54 @@
       <div class="footer-links">
         <a href="https://imharshrawat.github.io/imharshrawat.github.io-nexxxus-portal-/" target="_blank" rel="noopener noreferrer">Client Portal</a>
         <a href="https://harshrawat64.gumroad.com/l/vaultredact" target="_blank" rel="noopener noreferrer">VaultRedact</a>
+        <button type="button" class="footer-btn" data-modal="privacy">Privacy</button>
+        <button type="button" class="footer-btn" data-modal="terms">Terms &amp; Refunds</button>
         <a href="https://github.com/imharshrawat/imharshrawat.github.io" target="_blank" rel="noopener noreferrer">Source</a>
       </div>
     </footer>
   </div>
 
+  <!-- Shared Modal for Case Studies & Legal Policies -->
+  <div class="modal-overlay" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h3 id="infoModalTitle">Details</h3>
+        <button type="button" class="modal-close" id="infoModalClose" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body" id="infoModalBody"></div>
+      <div class="modal-foot" id="infoModalFoot"></div>
+    </div>
+  </div>
+
   <script>
+    // Optional: paste a Formspree or Web3Forms endpoint here to enable silent POST submissions.
+    const FORM_ENDPOINT = '';
+    const EMAIL_ADDRESS = 'helloimharsh.rawat@gmail.com';
+
+    // Shared clipboard helper with legacy fallback
+    async function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch {}
+      }
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return ok;
+      } catch {
+        return false;
+      }
+    }
+
     // Mobile menu toggle
     const siteNav = document.getElementById('siteNav');
     const menuToggle = document.getElementById('menuToggle');
@@ -1060,10 +1608,6 @@
 
     navLinks.querySelectorAll('a').forEach(link => {
       link.addEventListener('click', closeMenu);
-    });
-
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') closeMenu();
     });
 
     // Project category filters with aria-pressed
@@ -1085,33 +1629,199 @@
       });
     });
 
-    // Copy email button with legacy fallback
+    // Service card "Inquire" pre-fills the service dropdown
+    document.querySelectorAll('[data-prefill]').forEach(link => {
+      link.addEventListener('click', () => {
+        const sel = document.getElementById('inqService');
+        const val = link.dataset.prefill;
+        if (sel && val) sel.value = val;
+      });
+    });
+
+    // Copy email button
     const copyBtn = document.getElementById('copyEmailBtn');
-    const emailAddress = 'helloimharsh.rawat@gmail.com';
     copyBtn.addEventListener('click', async () => {
-      let copied = false;
-      if (navigator.clipboard && window.isSecureContext) {
-        try {
-          await navigator.clipboard.writeText(emailAddress);
-          copied = true;
-        } catch {}
-      }
-      if (!copied) {
-        try {
-          const ta = document.createElement('textarea');
-          ta.value = emailAddress;
-          ta.setAttribute('readonly', '');
-          ta.style.position = 'fixed';
-          ta.style.left = '-9999px';
-          document.body.appendChild(ta);
-          ta.select();
-          copied = document.execCommand('copy');
-          document.body.removeChild(ta);
-        } catch {}
-      }
+      const ok = await copyText(EMAIL_ADDRESS);
       const prev = copyBtn.textContent;
-      copyBtn.textContent = copied ? 'Copied!' : emailAddress;
+      copyBtn.textContent = ok ? 'Copied!' : EMAIL_ADDRESS;
       setTimeout(() => { copyBtn.textContent = prev; }, 2000);
+    });
+
+    // Inquiry form handling
+    const inquiryForm = document.getElementById('inquiryForm');
+    const briefResult = document.getElementById('briefResult');
+    const briefStatusText = document.getElementById('briefStatusText');
+    const briefMailLink = document.getElementById('briefMailLink');
+    const briefCopyBtn = document.getElementById('briefCopyBtn');
+    let latestBrief = '';
+
+    inquiryForm.addEventListener('submit', async e => {
+      e.preventDefault();
+      const name = document.getElementById('inqName').value.trim();
+      const contact = document.getElementById('inqContact').value.trim();
+      const service = document.getElementById('inqService').value;
+      const budget = document.getElementById('inqBudget').value;
+      const details = document.getElementById('inqDetails').value.trim();
+      if (!name || !contact || !details) return;
+
+      latestBrief = [
+        `New Nexxxus Labs Inquiry`,
+        `Name: ${name}`,
+        `Contact: ${contact}`,
+        `Service: ${service}`,
+        `Budget: ${budget}`,
+        ``,
+        `Details:`,
+        details
+      ].join('\n');
+
+      const subject = encodeURIComponent(`Project Inquiry: ${service} — ${name}`);
+      const body = encodeURIComponent(latestBrief);
+      briefMailLink.href = `mailto:${EMAIL_ADDRESS}?subject=${subject}&body=${body}`;
+
+      if (FORM_ENDPOINT) {
+        const submitBtn = document.getElementById('inqSubmitBtn');
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending...';
+        try {
+          const res = await fetch(FORM_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify({ name, contact, service, budget, details })
+          });
+          if (res.ok) {
+            briefStatusText.textContent = 'Thanks! Your inquiry was sent. I typically reply within 12–24 hours (IST).';
+            inquiryForm.reset();
+          } else {
+            briefStatusText.textContent = 'Could not submit automatically—use Email or Telegram below with your prepared brief.';
+          }
+        } catch {
+          briefStatusText.textContent = 'Could not submit automatically—use Email or Telegram below with your prepared brief.';
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Prepare & Send Brief →';
+        }
+      } else {
+        briefStatusText.textContent = 'Your formatted brief is ready! Send it via Email or Telegram, or copy it below.';
+      }
+
+      briefResult.classList.add('show');
+    });
+
+    briefCopyBtn.addEventListener('click', async () => {
+      if (!latestBrief) return;
+      const ok = await copyText(latestBrief);
+      const prev = briefCopyBtn.textContent;
+      briefCopyBtn.textContent = ok ? 'Copied!' : 'Copy failed';
+      setTimeout(() => { briefCopyBtn.textContent = prev; }, 1800);
+    });
+
+    document.getElementById('briefTelegramLink').addEventListener('click', () => {
+      if (latestBrief) copyText(latestBrief);
+    });
+
+    // Case Studies & Legal Modals
+    const MODAL_CONTENT = {
+      'cs-vaultredact': {
+        title: 'Case Study — VaultRedact',
+        sections: [
+          ['Problem', 'Most free online image redactors upload sensitive IDs, invoices, and screenshots to unknown third-party servers.'],
+          ['Solution', 'Built a 100% offline single-file HTML/CSS/JS utility that permanently blurs or blacks out regions directly inside the browser canvas with zero network uploads.'],
+          ['Key Features', 'Works on mobile and desktop, zero installation, irreversible pixel flattening on export, and lightweight one-file distribution sold on Gumroad.'],
+          ['Outcome', 'Launched as a self-contained $3 digital product providing true privacy without subscriptions or cloud accounts.']
+        ],
+        cta: { label: 'Get VaultRedact ($3) →', href: 'https://harshrawat64.gumroad.com/l/vaultredact' }
+      },
+      'cs-portal': {
+        title: 'Case Study — Nexxxus Labs Client Portal v2.0',
+        sections: [
+          ['Problem', 'Freelance and small-studio builds often scatter milestones, deliverable previews, revisions, and invoices across messy chat threads.'],
+          ['Solution', 'Engineered a dark-mode React + TypeScript client portal deployed cleanly via GitHub Actions to GitHub Pages.'],
+          ['Key Features', 'Multi-project management, milestone progression, safe URL deliverable reviews, ticket tracker with response notes, itemized printable PDF invoices, Cmd/Ctrl+K search, notifications, and JSON backup import/export.'],
+          ['Outcome', 'Gives every Nexxxus Labs client a single organized hub from kickoff through final handover.']
+        ],
+        cta: { label: 'Open Live Portal ↗', href: 'https://imharshrawat.github.io/imharshrawat.github.io-nexxxus-portal-/' }
+      },
+      'privacy': {
+        title: 'Privacy Policy',
+        sections: [
+          ['Overview', 'Last updated December 2026. This portfolio (imharshrawat.github.io) is operated by Harsh Rawat / Nexxxus Labs.'],
+          ['Data Collection', 'This site does not use advertising cookies, behavioral analytics trackers, or third-party ad networks. Information entered into the inquiry form stays in your browser until you send it via email or Telegram.'],
+          ['Digital Tools', 'Offline tools such as VaultRedact process images locally in your device browser and never upload files to any external server.'],
+          ['Contact', 'For privacy questions, email helloimharsh.rawat@gmail.com.']
+        ],
+        cta: null
+      },
+      'terms': {
+        title: 'Terms & Refund Policy',
+        sections: [
+          ['Custom Client Builds', 'Every project begins after agreeing on scope, timeline, and pricing. Two structured revision rounds and 14 days of post-launch bug-fix support are included. Full source code ownership transfers after final payment.'],
+          ['Payments', 'Larger custom engagements are typically split 50% upfront to reserve development time and 50% upon approved delivery.'],
+          ['Digital Products', 'Downloadable single-file tools (such as VaultRedact) are delivered immediately upon purchase. Because digital files cannot be returned, refunds are handled case-by-case only if a tool fails to function as described and cannot be resolved.'],
+          ['Business Details', 'Nexxxus Labs — MSME Registered Micro Enterprise (Govt. of India Udyam Reg: UDYAM-UP-15-0157264).']
+        ],
+        cta: null
+      }
+    };
+
+    const modalOverlay = document.getElementById('infoModal');
+    const modalTitle = document.getElementById('infoModalTitle');
+    const modalBody = document.getElementById('infoModalBody');
+    const modalFoot = document.getElementById('infoModalFoot');
+
+    function openInfoModal(key) {
+      const data = MODAL_CONTENT[key];
+      if (!data) return;
+      modalTitle.textContent = data.title;
+      modalBody.textContent = '';
+      data.sections.forEach(([heading, copy]) => {
+        const block = document.createElement('div');
+        const h4 = document.createElement('h4');
+        h4.textContent = heading;
+        const p = document.createElement('p');
+        p.textContent = copy;
+        block.appendChild(h4);
+        block.appendChild(p);
+        modalBody.appendChild(block);
+      });
+      modalFoot.textContent = '';
+      const closeBtn = document.createElement('button');
+      closeBtn.type = 'button';
+      closeBtn.className = 'btn';
+      closeBtn.textContent = 'Close';
+      closeBtn.addEventListener('click', closeInfoModal);
+      modalFoot.appendChild(closeBtn);
+      if (data.cta) {
+        const a = document.createElement('a');
+        a.className = 'btn btn-accent';
+        a.href = data.cta.href;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.textContent = data.cta.label;
+        modalFoot.appendChild(a);
+      }
+      modalOverlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeInfoModal() {
+      modalOverlay.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    document.querySelectorAll('[data-modal]').forEach(el => {
+      el.addEventListener('click', () => openInfoModal(el.dataset.modal));
+    });
+    document.getElementById('infoModalClose').addEventListener('click', closeInfoModal);
+    modalOverlay.addEventListener('mousedown', e => {
+      if (e.target === modalOverlay) closeInfoModal();
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        closeMenu();
+        closeInfoModal();
+      }
     });
 
     // Refresh GitHub profile metrics silently (graceful fallback already rendered)
