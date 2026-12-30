@@ -114,7 +114,7 @@
       outline-offset: 2px;
     }
 
-    #top, #projects, #services, #process, #about, #faq, #contact {
+    #top, #projects, #services, #estimator, #process, #about, #faq, #contact {
       scroll-margin-top: 5.5rem;
     }
 
@@ -1174,7 +1174,294 @@
     .mobile-portal-link {
       display: none;
     }
+    /* Studio Pulse & Live IST Clock */
+    .pulse-bar {
+      margin-top: 1.5rem;
+      padding: 0.78rem 1.15rem;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--surface-card);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-size: 0.82rem;
+    }
+
+    .pulse-left {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      color: var(--ink-soft);
+      min-width: 0;
+    }
+
+    .pulse-tag {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--green);
+      background: var(--green-bg);
+      border: 1px solid var(--green-line);
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .ist-clock {
+      font-family: var(--mono);
+      font-size: 0.73rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    /* Interactive VaultRedact Demo */
+    .vr-demo-card {
+      margin-top: 2rem;
+      background: var(--surface-card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 1.5rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .vr-stage {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      padding: 1.2rem 1.25rem;
+      min-height: 152px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.5rem;
+      user-select: none;
+    }
+
+    .vr-receipt-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      color: var(--dim);
+      border-bottom: 1px dashed var(--line-strong);
+      padding-bottom: 0.45rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .vr-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--ink);
+    }
+
+    .vr-mask {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 56%;
+      background: rgba(18, 18, 22, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-left: 2px solid var(--blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .vr-mask-label {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: #7dd3fc;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    .vr-slider-row {
+      margin-top: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .vr-slider-row input[type="range"] {
+      flex: 1;
+      accent-color: var(--ink);
+      cursor: pointer;
+    }
+
+    /* Quote Calculator */
+    .estimator-card {
+      background: var(--surface-card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 1.75rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+      gap: 1.75rem;
+      align-items: stretch;
+    }
+
+    .est-group {
+      margin-bottom: 1.15rem;
+    }
+
+    .est-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .est-label {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.55rem;
+    }
+
+    .est-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .est-chip {
+      font-family: var(--mono);
+      font-size: 0.73rem;
+      padding: 0.42rem 0.82rem;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: var(--bg);
+      color: var(--ink-soft);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .est-chip:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    .est-chip.active {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+
+    .est-output {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.1rem;
+    }
+
+    .est-price {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 3.6vw, 2.75rem);
+      line-height: 1.05;
+      color: var(--ink);
+      margin-top: 0.3rem;
+    }
+
+    .est-breakdown {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.55;
+      border-top: 1px solid var(--line);
+      padding-top: 0.8rem;
+    }
+
+    /* Subtle Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .reveal.in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .vr-demo-card,
+      .estimator-card {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
   </style>
+
+  <!-- JSON-LD Structured Data for Search Engines -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Person",
+          "name": "Harsh Rawat",
+          "alternateName": "imharshrawat",
+          "url": "https://imharshrawat.github.io/",
+          "email": "mailto:helloimharsh.rawat@gmail.com",
+          "jobTitle": "Founder & Lead Developer",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "IN"
+          },
+          "sameAs": [
+            "https://github.com/imharshrawat",
+            "https://t.me/NexXxus_Labs",
+            "https://instagram.com/nexxxus_labs"
+          ]
+        },
+        {
+          "@type": "Organization",
+          "name": "Nexxxus Labs",
+          "url": "https://imharshrawat.github.io/",
+          "email": "helloimharsh.rawat@gmail.com",
+          "founder": { "@type": "Person", "name": "Harsh Rawat" },
+          "identifier": "UDYAM-UP-15-0157264",
+          "description": "MSME-registered digital product studio offering websites, Python automation, offline tools, and Android APKs.",
+          "sameAs": [
+            "https://t.me/NexXxus_Labs",
+            "https://instagram.com/nexxxus_labs",
+            "https://github.com/imharshrawat"
+          ]
+        }
+      ]
+    }
+  </script>
 </head>
 <body>
   <header class="site-header" id="siteHeader">
@@ -1200,8 +1487,8 @@
       <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
         <a href="#projects">Work</a>
         <a href="#services">Services</a>
-        <a href="#process">Process</a>
-        <a href="#about">About</a>
+        <a href="#estimator">Estimator</a>
+        <a href="tools.html">Free Tools</a>
         <a href="#faq">FAQ</a>
         <a href="#contact">Contact</a>
         <a class="pill-btn portal mobile-portal-link" href="https://imharshrawat.github.io/imharshrawat.github.io-nexxxus-portal-/" target="_blank" rel="noopener noreferrer">Client Portal &#8599;</a>
@@ -1247,6 +1534,14 @@
           <span>Web &bull; Python &bull; Termux &bull; Android APKs</span>
         </figcaption>
       </figure>
+
+      <div class="pulse-bar" aria-label="Studio status">
+        <div class="pulse-left">
+          <span class="pulse-tag">Now</span>
+          <span>Dec 2026: Shipped <strong>Client Portal v2.0</strong> &amp; free offline mini-tools &mdash; booking Jan 2027 slots.</span>
+        </div>
+        <div class="ist-clock" id="istClock">IST &bull; India</div>
+      </div>
     </section>
 
     <!-- Selected Work (Numbered Editorial Rows) -->
@@ -1338,6 +1633,52 @@
             <a class="pill-btn" href="https://t.me/NexXxus_Labs" target="_blank" rel="noopener noreferrer">Telegram &#8599;</a>
           </div>
         </article>
+        <article class="work-row" data-cat="tools">
+          <span class="work-num">06</span>
+          <div>
+            <h3 class="work-title">Free Mini-Tools</h3>
+            <div class="work-meta">UPI Link &bull; JSON Formatter &bull; Password Gen</div>
+          </div>
+          <p class="work-desc">
+            Three free single-file browser utilities built for daily developer and freelance tasks. 100% offline with zero uploads.
+          </p>
+          <div class="work-actions">
+            <a class="pill-btn portal" href="tools.html">Open Tools &rarr;</a>
+          </div>
+        </article>
+      </div>
+
+      <!-- Interactive VaultRedact Before/After Demo -->
+      <div class="vr-demo-card reveal" aria-label="Interactive VaultRedact preview">
+        <div>
+          <span class="eyebrow">Live Preview &bull; VaultRedact ($3)</span>
+          <h3 class="serif" style="font-size:1.9rem;font-weight:400;line-height:1.1;margin:0.35rem 0 0.55rem;">
+            Drag to redact sensitive data offline.
+          </h3>
+          <p style="font-size:0.88rem;color:var(--muted);line-height:1.6;margin-bottom:1rem;">
+            A quick demo of how VaultRedact permanently blacks out UPI IDs, PAN numbers, and invoice totals directly inside your browser &mdash; zero cloud uploads.
+          </p>
+          <a class="btn btn-sm btn-primary" href="https://harshrawat64.gumroad.com/l/vaultredact" target="_blank" rel="noopener noreferrer">Get VaultRedact on Gumroad &#8599;</a>
+        </div>
+        <div>
+          <div class="vr-stage">
+            <div class="vr-receipt-top">
+              <span>DEMO RECEIPT</span>
+              <span>#NL-DEMO-04</span>
+            </div>
+            <div class="vr-line"><span>UPI ID</span><span>harsh@examplebank</span></div>
+            <div class="vr-line"><span>PAN</span><span>ABCDE1234F</span></div>
+            <div class="vr-line"><span>Amount</span><span>&#8377;48,000.00</span></div>
+            <div class="vr-mask" id="vrMask">
+              <span class="vr-mask-label" id="vrMaskLabel">REDACTED</span>
+            </div>
+          </div>
+          <div class="vr-slider-row">
+            <span>Original</span>
+            <input type="range" id="vrSlider" min="0" max="100" value="56" aria-label="Drag to adjust VaultRedact demo coverage" />
+            <span>Redacted</span>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1413,6 +1754,61 @@
       <p class="services-note">
         Starting estimates only &mdash; final quotes depend on exact scope and complexity. UPI, bank transfer, and international payments accepted.
       </p>
+    </section>
+
+    <!-- Instant Project Quote Calculator -->
+    <section id="estimator" class="section reveal">
+      <div class="section-top">
+        <div>
+          <span class="eyebrow">Instant Estimate</span>
+          <h2 class="section-title">Project Quote Calculator</h2>
+        </div>
+        <div class="eyebrow" style="color:var(--muted);">Synced with &#8377; / $ switch above</div>
+      </div>
+
+      <div class="estimator-card">
+        <div>
+          <div class="est-group">
+            <span class="est-label">1. Project Type</span>
+            <div class="est-chips" id="estTypeGroup">
+              <button type="button" class="est-chip active" data-type="Single-File Website" data-inr="2999" data-usd="35" data-days="3">Single-File Website</button>
+              <button type="button" class="est-chip" data-type="Python / Bot Automation" data-inr="1999" data-usd="25" data-days="3">Python / Bot Script</button>
+              <button type="button" class="est-chip" data-type="Web-to-APK / Digital Tool" data-inr="1499" data-usd="18" data-days="2">Web-to-APK / Tool</button>
+              <button type="button" class="est-chip" data-type="Custom Client Portal" data-inr="7999" data-usd="95" data-days="7">Client Portal</button>
+            </div>
+          </div>
+
+          <div class="est-group">
+            <span class="est-label">2. Scope / Complexity</span>
+            <div class="est-chips" id="estScopeGroup">
+              <button type="button" class="est-chip active" data-scope="Starter" data-mult="1" data-days="0">Starter</button>
+              <button type="button" class="est-chip" data-scope="Standard" data-mult="1.65" data-days="2">Standard (multi-section)</button>
+              <button type="button" class="est-chip" data-scope="Full Custom" data-mult="2.4" data-days="4">Full Custom</button>
+            </div>
+          </div>
+
+          <div class="est-group">
+            <span class="est-label">3. Optional Add-Ons</span>
+            <div class="est-chips" id="estAddonGroup">
+              <button type="button" class="est-chip" data-addon="SEO + Analytics Setup" data-inr="999" data-usd="12" data-days="1">+ SEO &amp; Analytics</button>
+              <button type="button" class="est-chip" data-addon="Priority 48h Rush" data-inr="1499" data-usd="18" data-days="-1">+ Rush Delivery</button>
+              <button type="button" class="est-chip" data-addon="Full Docs & Walkthrough" data-inr="799" data-usd="10" data-days="1">+ Docs &amp; Guide</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="est-output">
+          <div>
+            <span class="est-label" style="margin-bottom:0;">Estimated Starting Range</span>
+            <div class="est-price" id="estPrice">&#8377;2,999 &ndash; &#8377;3,999</div>
+            <div class="mono" style="font-size:0.74rem;color:var(--green);margin-top:0.35rem;" id="estTimeline">Estimated delivery: ~2&ndash;4 days</div>
+            <div class="est-breakdown" id="estBreakdown">
+              Single-File Website &bull; Starter scope. Exact quote confirmed after reviewing your brief.
+            </div>
+          </div>
+          <a class="btn btn-primary" href="#contact" id="estSendBtn" style="width:100%;">Use This Estimate in Form &rarr;</a>
+        </div>
+      </div>
     </section>
 
     <!-- How It Works -->
@@ -1631,6 +2027,7 @@
     <footer>
       <span>&copy; 2026 Harsh Rawat &bull; Nexxxus Labs&reg;</span>
       <div class="footer-links">
+        <a href="tools.html">Free Tools</a>
         <a href="https://imharshrawat.github.io/imharshrawat.github.io-nexxxus-portal-/" target="_blank" rel="noopener noreferrer">Client Portal</a>
         <a href="https://harshrawat64.gumroad.com/l/vaultredact" target="_blank" rel="noopener noreferrer">VaultRedact</a>
         <button type="button" class="footer-btn" data-modal="privacy">Privacy</button>
@@ -1653,9 +2050,12 @@
   </div>
 
   <script>
-    // Optional: paste a Formspree or Web3Forms endpoint here to enable silent POST submissions.
-    const FORM_ENDPOINT = '';
+    // Optional config: fill any of these to enable direct integrations automatically.
+    const FORM_ENDPOINT = '';   // Formspree / Web3Forms endpoint for silent POST form submissions
+    const WHATSAPP_NUMBER = ''; // e.g., '9198XXXXXXXX' (digits only with country code)
+    const CAL_URL = '';         // e.g., 'https://cal.com/imharshrawat/15min'
     const EMAIL_ADDRESS = 'helloimharsh.rawat@gmail.com';
+    let activeCurrency = 'INR';
 
     // Theme toggle (Light Paper / Dark Mode)
     const themeToggle = document.getElementById('themeToggle');
@@ -1742,15 +2142,16 @@
     const priceEls = document.querySelectorAll('.price-amount');
     currButtons.forEach(btn => {
       btn.addEventListener('click', () => {
-        const curr = btn.dataset.curr;
+        activeCurrency = btn.dataset.curr;
         currButtons.forEach(b => {
           const active = b === btn;
           b.classList.toggle('active', active);
           b.setAttribute('aria-pressed', String(active));
         });
         priceEls.forEach(el => {
-          el.textContent = curr === 'USD' ? el.dataset.usd : el.dataset.inr;
+          el.textContent = activeCurrency === 'USD' ? el.dataset.usd : el.dataset.inr;
         });
+        if (typeof updateEstimate === 'function') updateEstimate();
       });
     });
 
@@ -1964,6 +2365,167 @@
         }
       })
       .catch(() => {});
+    // Live IST Clock in Studio Pulse bar
+    const istClockEl = document.getElementById('istClock');
+    function updateIstClock() {
+      if (!istClockEl) return;
+      try {
+        const now = new Date();
+        const timeStr = now.toLocaleTimeString('en-IN', {
+          timeZone: 'Asia/Kolkata',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: true
+        });
+        const hourIst = Number(now.toLocaleString('en-GB', { timeZone: 'Asia/Kolkata', hour: '2-digit', hour12: false }));
+        const online = hourIst >= 9 && hourIst < 22;
+        istClockEl.textContent = `${timeStr.toUpperCase()} IST • ${online ? 'Active' : 'Replies next morning'}`;
+      } catch (e) {
+        istClockEl.textContent = 'India (IST)';
+      }
+    }
+    updateIstClock();
+    setInterval(updateIstClock, 30000);
+
+    // Interactive VaultRedact Before/After Slider
+    const vrSlider = document.getElementById('vrSlider');
+    const vrMask = document.getElementById('vrMask');
+    const vrMaskLabel = document.getElementById('vrMaskLabel');
+    if (vrSlider && vrMask) {
+      const syncMask = () => {
+        const val = Number(vrSlider.value);
+        vrMask.style.width = val + '%';
+        if (vrMaskLabel) vrMaskLabel.textContent = val > 22 ? 'REDACTED' : '';
+      };
+      vrSlider.addEventListener('input', syncMask);
+      syncMask();
+    }
+
+    // Instant Project Quote Calculator
+    const estPriceEl = document.getElementById('estPrice');
+    const estTimelineEl = document.getElementById('estTimeline');
+    const estBreakdownEl = document.getElementById('estBreakdown');
+    const estSendBtn = document.getElementById('estSendBtn');
+    let lastEstSummary = '';
+
+    function fmtAmt(val) {
+      const rounded = activeCurrency === 'USD' ? Math.round(val / 5) * 5 : Math.round(val / 100) * 100;
+      return activeCurrency === 'USD'
+        ? '$' + rounded.toLocaleString('en-US')
+        : '₹' + rounded.toLocaleString('en-IN');
+    }
+
+    function updateEstimate() {
+      const typeBtn = document.querySelector('#estTypeGroup .est-chip.active');
+      const scopeBtn = document.querySelector('#estScopeGroup .est-chip.active');
+      const addonBtns = Array.from(document.querySelectorAll('#estAddonGroup .est-chip.active'));
+      if (!typeBtn || !scopeBtn || !estPriceEl) return;
+
+      const base = activeCurrency === 'USD' ? Number(typeBtn.dataset.usd) : Number(typeBtn.dataset.inr);
+      const mult = Number(scopeBtn.dataset.mult) || 1;
+      const addonsCost = addonBtns.reduce(
+        (sum, b) => sum + Number(activeCurrency === 'USD' ? b.dataset.usd : b.dataset.inr),
+        0
+      );
+      const low = base * mult + addonsCost;
+      const high = low * 1.32;
+      const baseDays = Number(typeBtn.dataset.days) + Number(scopeBtn.dataset.days) +
+        addonBtns.reduce((s, b) => s + Number(b.dataset.days), 0);
+      const minDays = Math.max(1, baseDays);
+      const maxDays = Math.max(minDays + 1, minDays + 2);
+
+      const rangeText = `${fmtAmt(low)} – ${fmtAmt(high)}`;
+      estPriceEl.textContent = rangeText;
+      estTimelineEl.textContent = `Estimated delivery: ~${minDays}–${maxDays} days`;
+
+      const addonNames = addonBtns.map(b => b.dataset.addon);
+      estBreakdownEl.textContent = `${typeBtn.dataset.type} • ${scopeBtn.dataset.scope} scope` +
+        (addonNames.length ? ` • + ${addonNames.join(', ')}` : '') +
+        '. Final quote confirmed after reviewing your brief.';
+
+      lastEstSummary = {
+        service: typeBtn.dataset.type,
+        scope: scopeBtn.dataset.scope,
+        addons: addonNames,
+        range: rangeText,
+        days: `${minDays}–${maxDays} days`,
+        lowInr: activeCurrency === 'USD' ? low * 84 : low
+      };
+    }
+
+    document.querySelectorAll('#estTypeGroup .est-chip, #estScopeGroup .est-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        btn.parentElement.querySelectorAll('.est-chip').forEach(c => c.classList.remove('active'));
+        btn.classList.add('active');
+        updateEstimate();
+      });
+    });
+
+    document.querySelectorAll('#estAddonGroup .est-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        btn.classList.toggle('active');
+        updateEstimate();
+      });
+    });
+
+    if (estSendBtn) {
+      estSendBtn.addEventListener('click', () => {
+        if (!lastEstSummary) return;
+        const sel = document.getElementById('inqService');
+        if (sel) sel.value = lastEstSummary.service;
+        const bSel = document.getElementById('inqBudget');
+        if (bSel) {
+          if (lastEstSummary.lowInr < 3000) bSel.selectedIndex = 0;
+          else if (lastEstSummary.lowInr < 8000) bSel.selectedIndex = 1;
+          else if (lastEstSummary.lowInr < 20000) bSel.selectedIndex = 2;
+          else bSel.selectedIndex = 3;
+        }
+        const details = document.getElementById('inqDetails');
+        if (details) {
+          const addonText = lastEstSummary.addons.length ? ` + ${lastEstSummary.addons.join(', ')}` : '';
+          details.value = `Estimate from calculator: ${lastEstSummary.service} (${lastEstSummary.scope}${addonText}) — ${lastEstSummary.range}, target ~${lastEstSummary.days}.\n\nMy project details: `;
+          details.focus();
+        }
+      });
+    }
+    updateEstimate();
+
+    // Optional WhatsApp & Cal.com links (only displayed once configured)
+    const directList = document.querySelector('.direct-list');
+    if (directList && WHATSAPP_NUMBER) {
+      const wa = document.createElement('a');
+      wa.className = 'btn';
+      wa.href = 'https://wa.me/' + WHATSAPP_NUMBER.replace(/\D/g, '');
+      wa.target = '_blank';
+      wa.rel = 'noopener noreferrer';
+      wa.textContent = 'WhatsApp Chat ↗';
+      directList.appendChild(wa);
+    }
+    if (directList && CAL_URL) {
+      const cal = document.createElement('a');
+      cal.className = 'btn';
+      cal.href = CAL_URL;
+      cal.target = '_blank';
+      cal.rel = 'noopener noreferrer';
+      cal.textContent = 'Book 15-min Call ↗';
+      directList.appendChild(cal);
+    }
+
+    // Subtle Scroll Reveal Animation
+    const revealEls = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window && revealEls.length) {
+      const io = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      revealEls.forEach(el => io.observe(el));
+    } else {
+      revealEls.forEach(el => el.classList.add('in'));
+    }
   </script>
 </body>
 </html>

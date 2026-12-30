@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Offline Tools — Nexxxus Labs®</title>
+  <meta name="description" content="Free single-file browser utilities by Harsh Rawat / Nexxxus Labs: UPI Payment Link Generator, JSON Formatter, and Secure Password Generator. 100% offline, zero uploads." />
+  <link rel="canonical" href="https://imharshrawat.github.io/tools.html" />
+  <meta name="theme-color" content="#f7f5f0" id="themeColorMeta" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2318181b'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='28' fill='%23f7f5f0'%3ENL%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('nexxxus_editorial_theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #f7f5f0;
+      --surface: #efece4;
+      --surface-card: #fcfbf8;
+      --ink: #18181b;
+      --ink-soft: #3f3f46;
+      --muted: #57534e;
+      --dim: #78716c;
+      --line: #ddd8cc;
+      --line-strong: #c4beb0;
+      --green: #15803d;
+      --green-bg: rgba(21, 128, 61, 0.1);
+      --green-line: rgba(21, 128, 61, 0.28);
+      --blue: #0369a1;
+      --blue-bg: rgba(3, 105, 161, 0.08);
+      --blue-line: rgba(3, 105, 161, 0.25);
+      --red: #b91c1c;
+      --nav-bg: rgba(247, 245, 240, 0.9);
+      --serif: 'Instrument Serif', Georgia, Cambria, serif;
+      --sans: 'Inter', system-ui, -apple-system, sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+    html.dark {
+      --bg: #111110;
+      --surface: #191917;
+      --surface-card: #161614;
+      --ink: #f4f2ec;
+      --ink-soft: #d6d3cb;
+      --muted: #a8a29e;
+      --dim: #78716c;
+      --line: #2a2925;
+      --line-strong: #3d3b35;
+      --green: #4ade80;
+      --green-bg: rgba(74, 222, 128, 0.1);
+      --green-line: rgba(74, 222, 128, 0.3);
+      --blue: #7dd3fc;
+      --blue-bg: rgba(56, 189, 248, 0.1);
+      --blue-line: rgba(56, 189, 248, 0.28);
+      --red: #fca5a5;
+      --nav-bg: rgba(17, 17, 16, 0.9);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    .mono { font-family: var(--mono); }
+    .container { max-width: 1000px; margin: 0 auto; padding: 0 1.25rem; }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: var(--nav-bg); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .head-inner {
+      max-width: 1000px; margin: 0 auto; padding: 0.85rem 1.25rem;
+      display: flex; justify-content: space-between; align-items: center; gap: 0.75rem;
+    }
+    .brand {
+      text-decoration: none; color: var(--ink); font-weight: 700; font-size: 0.84rem;
+      letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .pill-btn {
+      font-family: var(--mono); font-size: 0.73rem; font-weight: 500;
+      padding: 0.38rem 0.85rem; border-radius: 999px;
+      border: 1px solid var(--line-strong); background: var(--surface-card);
+      color: var(--ink); text-decoration: none; cursor: pointer; white-space: nowrap;
+    }
+    .pill-btn:hover { background: var(--surface); border-color: var(--ink); }
+    .hero { padding: 3rem 0 2rem; border-bottom: 1px solid var(--line); }
+    .eyebrow {
+      font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.09em;
+      text-transform: uppercase; color: var(--muted);
+    }
+    h1 {
+      font-family: var(--serif); font-size: clamp(2.25rem, 5vw, 3.6rem);
+      font-weight: 400; line-height: 1.05; margin: 0.5rem 0 0.75rem;
+    }
+    .lead { color: var(--muted); max-width: 58ch; font-size: 0.96rem; }
+    .tabs {
+      display: flex; flex-wrap: wrap; gap: 0.5rem;
+      margin: 1.75rem 0 1.25rem;
+    }
+    .tab-btn {
+      font-family: var(--mono); font-size: 0.76rem; font-weight: 500;
+      padding: 0.5rem 1rem; border-radius: 999px;
+      border: 1px solid var(--line-strong); background: transparent;
+      color: var(--muted); cursor: pointer;
+    }
+    .tab-btn.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+    .tool-panel {
+      display: none;
+      background: var(--surface-card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 1.5rem;
+      margin-bottom: 1.75rem;
+    }
+    .tool-panel.active { display: block; }
+    .tool-panel h2 {
+      font-family: var(--serif); font-size: 1.8rem; font-weight: 400; margin-bottom: 0.3rem;
+    }
+    .tool-sub { color: var(--muted); font-size: 0.88rem; margin-bottom: 1.25rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.85rem; }
+    .field { display: flex; flex-direction: column; gap: 0.32rem; margin-bottom: 0.85rem; min-width: 0; }
+    label {
+      font-family: var(--mono); font-size: 0.7rem; text-transform: uppercase;
+      letter-spacing: 0.05em; color: var(--muted);
+    }
+    input[type="text"], input[type="number"], textarea {
+      width: 100%; background: var(--bg); border: 1px solid var(--line-strong);
+      border-radius: 10px; padding: 0.65rem 0.85rem;
+      font-family: inherit; font-size: 0.9rem; color: var(--ink);
+    }
+    textarea { font-family: var(--mono); font-size: 0.82rem; min-height: 150px; resize: vertical; }
+    input:focus, textarea:focus { outline: none; border-color: var(--ink); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+      padding: 0.58rem 1.15rem; border-radius: 999px;
+      border: 1px solid var(--line-strong); background: var(--surface);
+      color: var(--ink); font-family: inherit; font-size: 0.84rem; font-weight: 600;
+      text-decoration: none; cursor: pointer;
+    }
+    .btn-primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+    .btn-primary:hover { opacity: 0.88; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.55rem; align-items: center; }
+    .output-box {
+      margin-top: 1rem; padding: 0.95rem 1rem; border-radius: 12px;
+      background: var(--surface); border: 1px solid var(--line);
+      font-family: var(--mono); font-size: 0.82rem; word-break: break-all;
+      color: var(--ink);
+    }
+    .status-msg { font-family: var(--mono); font-size: 0.76rem; margin-top: 0.6rem; }
+    .status-msg.ok { color: var(--green); }
+    .status-msg.err { color: var(--red); }
+    .checks { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-bottom: 1rem; font-size: 0.85rem; color: var(--ink-soft); }
+    .checks label { font-family: var(--sans); text-transform: none; letter-spacing: 0; font-size: 0.86rem; color: var(--ink-soft); display: flex; align-items: center; gap: 0.4rem; cursor: pointer; }
+    .promo {
+      background: var(--blue-bg); border: 1px solid var(--blue-line);
+      border-radius: 16px; padding: 1.4rem 1.5rem;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+    .promo h3 { font-family: var(--serif); font-size: 1.55rem; font-weight: 400; }
+    .promo p { font-size: 0.86rem; color: var(--muted); max-width: 52ch; }
+    footer {
+      border-top: 1px solid var(--line); padding: 1.5rem 0 2.5rem;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem;
+      font-size: 0.82rem; color: var(--muted);
+    }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--ink); }
+    @media (max-width: 640px) { .grid-2 { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="head-inner">
+      <a class="brand" href="index.html">&larr; Nexxxus Labs&reg;</a>
+      <div class="actions">
+        <button type="button" class="pill-btn" id="themeToggle">Dark Mode</button>
+        <a class="pill-btn" href="index.html#contact">Hire Us</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="eyebrow">Free Browser Utilities &bull; Zero Uploads</span>
+      <h1>Mini-Tools by Nexxxus Labs</h1>
+      <p class="lead">
+        Fast, privacy-first single-file utilities that run 100% locally in your browser. No sign-ups, no tracking, no server uploads.
+      </p>
+    </section>
+
+    <div class="tabs" role="tablist" aria-label="Free tools">
+      <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="upi">UPI Link Generator</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="json">JSON Formatter</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="pass">Password Generator</button>
+    </div>
+
+    <!-- UPI Link Generator -->
+    <section class="tool-panel active" id="panel-upi">
+      <h2>UPI Payment Link Generator</h2>
+      <p class="tool-sub">Create a ready-to-share <span class="mono">upi://pay</span> deep link for Indian invoices, WhatsApp, or bio pages.</p>
+      <div class="grid-2">
+        <div class="field">
+          <label for="upiId">UPI ID (VPA) *</label>
+          <input id="upiId" type="text" placeholder="name@okaxis" />
+        </div>
+        <div class="field">
+          <label for="upiName">Payee Name *</label>
+          <input id="upiName" type="text" placeholder="Nexxxus Labs" />
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label for="upiAmount">Amount (₹, optional)</label>
+          <input id="upiAmount" type="number" min="0" step="0.01" placeholder="2999" />
+        </div>
+        <div class="field">
+          <label for="upiNote">Note / Invoice # (optional)</label>
+          <input id="upiNote" type="text" placeholder="INV-1001" />
+        </div>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn btn-primary" id="upiGenBtn">Generate Link</button>
+        <button type="button" class="btn" id="upiCopyBtn">Copy Link</button>
+        <a class="btn" id="upiOpenLink" href="#" style="display:none;">Open in UPI App &#8599;</a>
+      </div>
+      <div class="output-box" id="upiOutput">Fill your UPI ID and name, then click Generate Link.</div>
+      <div class="status-msg" id="upiStatus"></div>
+    </section>
+
+    <!-- JSON Formatter -->
+    <section class="tool-panel" id="panel-json">
+      <h2>JSON Formatter &amp; Validator</h2>
+      <p class="tool-sub">Beautify, minify, and catch syntax errors locally without sending payloads to external sites.</p>
+      <div class="field">
+        <label for="jsonInput">Paste JSON</label>
+        <textarea id="jsonInput" placeholder='{"studio":"Nexxxus Labs","tools":["VaultRedact","Portal"]}'></textarea>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn btn-primary" id="jsonFormatBtn">Format (2 spaces)</button>
+        <button type="button" class="btn" id="jsonMinifyBtn">Minify</button>
+        <button type="button" class="btn" id="jsonCopyBtn">Copy</button>
+        <button type="button" class="btn" id="jsonClearBtn">Clear</button>
+      </div>
+      <div class="status-msg" id="jsonStatus"></div>
+    </section>
+
+    <!-- Password Generator -->
+    <section class="tool-panel" id="panel-pass">
+      <h2>Secure Password Generator</h2>
+      <p class="tool-sub">Uses your browser's <span class="mono">crypto.getRandomValues()</span> API for strong, unpredictable passwords and tokens.</p>
+      <div class="field">
+        <label for="passLen">Length: <span id="passLenVal">20</span> characters</label>
+        <input id="passLen" type="range" min="8" max="64" value="20" style="accent-color:var(--ink);" />
+      </div>
+      <div class="checks">
+        <label><input type="checkbox" id="chkUpper" checked /> Uppercase (A–Z)</label>
+        <label><input type="checkbox" id="chkLower" checked /> Lowercase (a–z)</label>
+        <label><input type="checkbox" id="chkNum" checked /> Numbers (0–9)</label>
+        <label><input type="checkbox" id="chkSym" checked /> Symbols (!@#$%)</label>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn btn-primary" id="passGenBtn">Generate Password</button>
+        <button type="button" class="btn" id="passCopyBtn">Copy</button>
+      </div>
+      <div class="output-box" id="passOutput"></div>
+      <div class="status-msg" id="passStatus"></div>
+    </section>
+
+    <!-- VaultRedact Funnel -->
+    <section class="promo">
+      <div>
+        <h3>Need permanent offline screenshot redaction?</h3>
+        <p>Check out <strong>VaultRedact ($3)</strong> — our single-file HTML tool that permanently blacks out or blurs sensitive details inside screenshots with zero uploads.</p>
+      </div>
+      <a class="btn btn-primary" href="https://harshrawat64.gumroad.com/l/vaultredact" target="_blank" rel="noopener noreferrer">Get VaultRedact &#8599;</a>
+    </section>
+
+    <footer>
+      <span>&copy; 2026 Harsh Rawat &bull; Nexxxus Labs&reg;</span>
+      <div class="actions">
+        <a href="index.html">Portfolio Home</a>
+        <a href="https://imharshrawat.github.io/imharshrawat.github.io-nexxxus-portal-/" target="_blank" rel="noopener noreferrer">Client Portal</a>
+        <a href="index.html#contact">Request a Custom Tool</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const themeToggle = document.getElementById('themeToggle');
+    const themeMeta = document.getElementById('themeColorMeta');
+    function syncTheme() {
+      const dark = document.documentElement.classList.contains('dark');
+      themeToggle.textContent = dark ? 'Light Paper' : 'Dark Mode';
+      themeMeta.setAttribute('content', dark ? '#111110' : '#f7f5f0');
+    }
+    themeToggle.addEventListener('click', () => {
+      const dark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('nexxxus_editorial_theme', dark ? 'dark' : 'light'); } catch (e) {}
+      syncTheme();
+    });
+    syncTheme();
+
+    async function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        try { await navigator.clipboard.writeText(text); return true; } catch (e) {}
+      }
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text; ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed'; ta.style.left = '-9999px';
+        document.body.appendChild(ta); ta.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta); return ok;
+      } catch (e) { return false; }
+    }
+
+    // Tabs
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const panels = document.querySelectorAll('.tool-panel');
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabBtns.forEach(b => {
+          b.classList.toggle('active', b === btn);
+          b.setAttribute('aria-selected', String(b === btn));
+        });
+        panels.forEach(p => p.classList.toggle('active', p.id === 'panel-' + btn.dataset.tab));
+      });
+    });
+
+    // UPI Link Generator
+    let latestUpi = '';
+    const upiStatus = document.getElementById('upiStatus');
+    document.getElementById('upiGenBtn').addEventListener('click', () => {
+      const pa = document.getElementById('upiId').value.trim();
+      const pn = document.getElementById('upiName').value.trim();
+      const am = document.getElementById('upiAmount').value.trim();
+      const tn = document.getElementById('upiNote').value.trim();
+      if (!pa || !pa.includes('@') || !pn) {
+        upiStatus.className = 'status-msg err';
+        upiStatus.textContent = 'Enter a valid UPI ID (containing @) and payee name.';
+        return;
+      }
+      const params = new URLSearchParams({ pa, pn, cu: 'INR' });
+      if (am && Number(am) > 0) params.set('am', Number(am).toFixed(2));
+      if (tn) params.set('tn', tn);
+      latestUpi = 'upi://pay?' + params.toString();
+      document.getElementById('upiOutput').textContent = latestUpi;
+      const openEl = document.getElementById('upiOpenLink');
+      openEl.href = latestUpi;
+      openEl.style.display = 'inline-flex';
+      upiStatus.className = 'status-msg ok';
+      upiStatus.textContent = 'UPI link ready to share or embed.';
+    });
+    document.getElementById('upiCopyBtn').addEventListener('click', async () => {
+      if (!latestUpi) return;
+      const ok = await copyText(latestUpi);
+      upiStatus.className = ok ? 'status-msg ok' : 'status-msg err';
+      upiStatus.textContent = ok ? 'Copied UPI link to clipboard.' : 'Could not copy automatically.';
+    });
+
+    // JSON Formatter
+    const jsonInput = document.getElementById('jsonInput');
+    const jsonStatus = document.getElementById('jsonStatus');
+    document.getElementById('jsonFormatBtn').addEventListener('click', () => {
+      try {
+        jsonInput.value = JSON.stringify(JSON.parse(jsonInput.value), null, 2);
+        jsonStatus.className = 'status-msg ok';
+        jsonStatus.textContent = 'Valid JSON formatted cleanly.';
+      } catch (err) {
+        jsonStatus.className = 'status-msg err';
+        jsonStatus.textContent = 'Invalid JSON: ' + err.message;
+      }
+    });
+    document.getElementById('jsonMinifyBtn').addEventListener('click', () => {
+      try {
+        jsonInput.value = JSON.stringify(JSON.parse(jsonInput.value));
+        jsonStatus.className = 'status-msg ok';
+        jsonStatus.textContent = 'Minified valid JSON.';
+      } catch (err) {
+        jsonStatus.className = 'status-msg err';
+        jsonStatus.textContent = 'Invalid JSON: ' + err.message;
+      }
+    });
+    document.getElementById('jsonCopyBtn').addEventListener('click', async () => {
+      if (!jsonInput.value.trim()) return;
+      const ok = await copyText(jsonInput.value);
+      jsonStatus.className = ok ? 'status-msg ok' : 'status-msg err';
+      jsonStatus.textContent = ok ? 'Copied JSON.' : 'Copy failed.';
+    });
+    document.getElementById('jsonClearBtn').addEventListener('click', () => {
+      jsonInput.value = '';
+      jsonStatus.textContent = '';
+    });
+
+    // Secure Password Generator
+    const passLen = document.getElementById('passLen');
+    const passLenVal = document.getElementById('passLenVal');
+    const passOutput = document.getElementById('passOutput');
+    const passStatus = document.getElementById('passStatus');
+    function generatePassword() {
+      const len = Number(passLen.value) || 20;
+      passLenVal.textContent = String(len);
+      let charset = '';
+      if (document.getElementById('chkUpper').checked) charset += 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+      if (document.getElementById('chkLower').checked) charset += 'abcdefghijklmnopqrstuvwxyz';
+      if (document.getElementById('chkNum').checked) charset += '0123456789';
+      if (document.getElementById('chkSym').checked) charset += '!@#$%^&*()-_=+[]{}';
+      if (!charset) {
+        passOutput.textContent = '';
+        passStatus.className = 'status-msg err';
+        passStatus.textContent = 'Select at least one character type.';
+        return;
+      }
+      const arr = new Uint32Array(len);
+      crypto.getRandomValues(arr);
+      let out = '';
+      for (let i = 0; i < len; i++) out += charset[arr[i] % charset.length];
+      passOutput.textContent = out;
+      passStatus.textContent = '';
+    }
+    passLen.addEventListener('input', generatePassword);
+    ['chkUpper', 'chkLower', 'chkNum', 'chkSym'].forEach(id => {
+      document.getElementById(id).addEventListener('change', generatePassword);
+    });
+    document.getElementById('passGenBtn').addEventListener('click', generatePassword);
+    document.getElementById('passCopyBtn').addEventListener('click', async () => {
+      if (!passOutput.textContent) return;
+      const ok = await copyText(passOutput.textContent);
+      passStatus.className = ok ? 'status-msg ok' : 'status-msg err';
+      passStatus.textContent = ok ? 'Password copied!' : 'Copy failed.';
+    });
+    generatePassword();
+  </script>
+</body>
+</html>
