@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6209231547925872"
+     crossorigin="anonymous"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <title>GST Calculator India (Inclusive &amp; Exclusive) — Nexxxus Labs®</title>
+  <meta name="description" content="Calculate GST inclusive and exclusive amounts in India with 5%, 12%, 18%, and 28% presets. Instant CGST, SGST, and IGST split breakdown in ₹ INR — 100% offline." />
+  <link rel="canonical" href="https://imharshrawat.github.io/tools/gst-calculator-india.html" />
+  <meta property="og:title" content="GST Calculator India — Nexxxus Labs®" />
+  <meta property="og:description" content="Fast GST inclusive/exclusive calculator with CGST, SGST, and IGST breakdown in ₹." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://imharshrawat.github.io/tools/gst-calculator-india.html" />
+  <meta name="theme-color" content="#f7f5f0" id="themeColorMeta" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2318181b'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='28' fill='%23f7f5f0'%3ENL%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is the difference between GST Exclusive and GST Inclusive?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "GST Exclusive adds tax on top of your base price (e.g., ₹1,000 + 18% = ₹1,180). GST Inclusive extracts the tax already included inside a total amount (e.g., ₹1,180 includes ₹180 GST and ₹1,000 base value)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How are CGST, SGST, and IGST split?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "For intra-state supplies within the same Indian state, GST is split equally into CGST and SGST (e.g., 9% + 9% for 18% GST). For inter-state supplies, the full rate is charged as IGST (18%)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Are my invoice numbers or amounts uploaded anywhere?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. All GST calculations run 100% locally inside your browser with zero server calls."
+        }
+      }
+    ]
+  }
+  </script>
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('nexxxus_editorial_theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f7f5f0; --surface: #efece4; --surface-card: #fcfbf8;
+      --ink: #18181b; --ink-soft: #3f3f46; --muted: #57534e;
+      --line: #ddd8cc; --line-strong: #c4beb0;
+      --green: #15803d; --green-bg: rgba(21, 128, 61, 0.1);
+      --nav-bg: rgba(247, 245, 240, 0.92);
+      --serif: 'Instrument Serif', Georgia, Cambria, serif;
+      --sans: 'Inter', system-ui, -apple-system, sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+    html.dark {
+      color-scheme: dark;
+      --bg: #111110; --surface: #191917; --surface-card: #161614;
+      --ink: #f4f2ec; --ink-soft: #d6d3cb; --muted: #a8a29e;
+      --line: #2a2925; --line-strong: #3d3b35;
+      --green: #4ade80; --green-bg: rgba(74, 222, 128, 0.1);
+      --nav-bg: rgba(17, 17, 16, 0.92);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--ink); font-family: var(--sans); line-height: 1.65; -webkit-font-smoothing: antialiased; transition: background-color 0.25s ease, color 0.25s ease; }
+    .container { max-width: 920px; margin: 0 auto; padding: 0 1.25rem; }
+    header { position: sticky; top: 0; z-index: 20; background: var(--nav-bg); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+    .head-inner { max-width: 1000px; margin: 0 auto; padding: 0.85rem 1.25rem; display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; }
+    .brand { text-decoration: none; color: var(--ink); font-weight: 700; font-size: 0.84rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.55rem; align-items: center; }
+    .pill-btn { font-family: var(--mono); font-size: 0.73rem; font-weight: 500; padding: 0.38rem 0.85rem; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface-card); color: var(--ink); text-decoration: none; cursor: pointer; white-space: nowrap; }
+    .pill-btn:hover { background: var(--surface); border-color: var(--ink); }
+    .pill-btn.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+    .hero { padding: 2.5rem 0 1.5rem; }
+    .eyebrow { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+    h1 { font-family: var(--serif); font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 400; line-height: 1.05; margin: 0.45rem 0 0.6rem; }
+    .lead { color: var(--muted); max-width: 62ch; font-size: 0.96rem; }
+    .card { background: var(--surface-card); border: 1px solid var(--line); border-radius: 16px; padding: 1.5rem; margin: 1.25rem 0 1.75rem; }
+    .mode-tabs { display: inline-flex; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 0.2rem; margin-bottom: 1.15rem; }
+    .mode-btn { font-family: var(--mono); font-size: 0.75rem; font-weight: 600; padding: 0.42rem 1rem; border-radius: 999px; border: none; background: transparent; color: var(--muted); cursor: pointer; }
+    .mode-btn.active { background: var(--ink); color: var(--bg); }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .field { margin-bottom: 1rem; }
+    label.field-label { display: block; font-family: var(--mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-bottom: 0.35rem; }
+    input[type="number"] { width: 100%; background: var(--bg); border: 1px solid var(--line-strong); border-radius: 10px; padding: 0.7rem 0.9rem; font-family: var(--mono); font-size: 1rem; color: var(--ink); }
+    input[type="number"]:focus { outline: none; border-color: var(--ink); }
+    .rate-pills { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .results { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.85rem; margin: 1.25rem 0 1rem; }
+    .res-box { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 1rem; }
+    .res-box.total { background: var(--green-bg); border-color: var(--green); }
+    .res-label { font-family: var(--mono); font-size: 0.7rem; text-transform: uppercase; color: var(--muted); }
+    .res-val { font-family: var(--mono); font-size: 1.35rem; font-weight: 700; margin-top: 0.25rem; color: var(--ink); }
+    .breakdown { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 0.95rem 1.1rem; font-family: var(--mono); font-size: 0.82rem; color: var(--ink-soft); display: flex; flex-direction: column; gap: 0.35rem; margin-bottom: 1rem; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; padding: 0.55rem 1.15rem; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font-family: inherit; font-size: 0.84rem; font-weight: 600; cursor: pointer; }
+    .btn-primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+    .copy-tip { font-family: var(--mono); font-size: 0.74rem; color: var(--green); opacity: 0; transition: opacity 0.15s ease; }
+    .copy-tip.show { opacity: 1; }
+    .content-section { background: var(--surface-card); border: 1px solid var(--line); border-radius: 16px; padding: 1.5rem; margin-bottom: 1.75rem; }
+    .content-section h2 { font-family: var(--serif); font-size: 1.75rem; font-weight: 400; margin-bottom: 0.6rem; }
+    .content-section h3 { font-size: 0.96rem; font-weight: 600; margin: 1.05rem 0 0.25rem; }
+    .content-section p { font-size: 0.92rem; color: var(--ink-soft); margin-bottom: 0.55rem; }
+    .related-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.85rem; margin-bottom: 2rem; }
+    .rel-card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 1rem 1.15rem; text-decoration: none; color: inherit; }
+    .rel-card:hover { border-color: var(--ink); }
+    .rel-card strong { display: block; font-family: var(--serif); font-size: 1.3rem; font-weight: 400; }
+    .rel-card span { font-size: 0.8rem; color: var(--muted); }
+    footer { border-top: 1px solid var(--line); padding: 1.5rem 0 2.5rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; font-size: 0.82rem; color: var(--muted); }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--ink); }
+    @media (max-width: 700px) { .grid-2, .results, .related-grid { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="head-inner">
+      <a class="brand" href="../tools.html">&larr; All Free Tools</a>
+      <div class="actions">
+        <button type="button" class="pill-btn" id="themeToggle">Dark Mode</button>
+        <a class="pill-btn" href="../index.html#contact">Hire Us</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="eyebrow">India Business Utility &bull; INR (₹) &bull; 100% Offline</span>
+      <h1>GST Calculator India</h1>
+      <p class="lead">Add or remove GST instantly with 5%, 12%, 18%, and 28% presets (or any custom rate). Shows exact CGST/SGST intra-state and IGST inter-state splits formatted in Indian rupees.</p>
+    </section>
+
+    <section class="card" aria-label="GST Calculator workspace">
+      <div class="mode-tabs" role="tablist">
+        <button type="button" class="mode-btn active" id="modeExcl">Add GST (Exclusive)</button>
+        <button type="button" class="mode-btn" id="modeIncl">Remove GST (Inclusive)</button>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label class="field-label" for="amountInput" id="amountLabel">Base Amount (₹)</label>
+          <input id="amountInput" type="number" min="0" step="0.01" value="10000" />
+        </div>
+        <div class="field">
+          <label class="field-label" for="rateInput">GST Rate (%)</label>
+          <input id="rateInput" type="number" min="0" max="100" step="0.1" value="18" />
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="field-label" style="display:block;font-family:var(--mono);font-size:0.7rem;text-transform:uppercase;color:var(--muted);margin-bottom:0.4rem;">Quick Rate Slabs</span>
+        <div class="rate-pills">
+          <button type="button" class="pill-btn" data-rate="0">0%</button>
+          <button type="button" class="pill-btn" data-rate="3">3%</button>
+          <button type="button" class="pill-btn" data-rate="5">5%</button>
+          <button type="button" class="pill-btn" data-rate="12">12%</button>
+          <button type="button" class="pill-btn active" data-rate="18">18%</button>
+          <button type="button" class="pill-btn" data-rate="28">28%</button>
+        </div>
+      </div>
+
+      <div class="results">
+        <div class="res-box">
+          <div class="res-label">Net / Base Price</div>
+          <div class="res-val" id="resBase">₹10,000.00</div>
+        </div>
+        <div class="res-box">
+          <div class="res-label" id="taxLabel">GST Amount (18%)</div>
+          <div class="res-val" id="resGst">₹1,800.00</div>
+        </div>
+        <div class="res-box total">
+          <div class="res-label">Total Invoice Amount</div>
+          <div class="res-val" id="resTotal">₹11,800.00</div>
+        </div>
+      </div>
+
+      <div class="breakdown" id="breakdownBox"></div>
+
+      <div class="actions">
+        <button type="button" class="btn btn-primary" id="btnCopySummary">Copy Invoice Breakdown</button>
+        <span class="copy-tip" id="copyTip" role="status"></span>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <h2>Frequently Asked Questions</h2>
+      <h3>What is the difference between GST Exclusive and GST Inclusive?</h3>
+      <p><strong>Exclusive</strong> adds GST on top of your base price (e.g., ₹10,000 + 18% = ₹11,800). <strong>Inclusive</strong> extracts the GST already inside a final bill (e.g., ₹11,800 has ₹1,800 GST and ₹10,000 base price).</p>
+      <h3>How do CGST, SGST, and IGST work?</h3>
+      <p>Intra-state sales (same state) split GST equally between <strong>CGST</strong> and <strong>SGST</strong> (9% + 9% for 18%). Inter-state sales charge the full 18% as <strong>IGST</strong>.</p>
+      <p style="font-size:0.82rem;color:var(--muted);"><em>Disclaimer:</em> For quick invoice estimation only. Always verify applicable HSN/SAC tax rates with your CA or the official GST portal.</p>
+    </section>
+
+    <h2 style="font-family:var(--mono);font-size:0.72rem;letter-spacing:0.09em;text-transform:uppercase;color:var(--muted);margin-bottom:0.85rem;">Related Free Tools</h2>
+    <section class="related-grid">
+      <a class="rel-card" href="upi-link-generator.html"><strong>UPI Link &amp; QR</strong><span>Generate payment links &amp; QR PNGs &rarr;</span></a>
+      <a class="rel-card" href="word-character-counter.html"><strong>Word &amp; Script Timer</strong><span>Estimate Reel &amp; VO durations &rarr;</span></a>
+      <a class="rel-card" href="password-generator.html"><strong>Password Generator</strong><span>Strong offline passwords &amp; passphrases &rarr;</span></a>
+    </section>
+
+    <footer>
+      <span>&copy; 2027 Harsh Rawat &bull; Nexxxus Labs&reg;</span>
+      <div class="actions">
+        <a href="../index.html">Portfolio Home</a>
+        <a href="../tools.html">All Tools</a>
+        <a href="../privacy.html">Privacy Policy</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const themeToggle = document.getElementById('themeToggle');
+    const themeMeta = document.getElementById('themeColorMeta');
+    function syncTheme() {
+      const dark = document.documentElement.classList.contains('dark');
+      themeToggle.textContent = dark ? 'Light Paper' : 'Dark Mode';
+      themeMeta.setAttribute('content', dark ? '#111110' : '#f7f5f0');
+    }
+    themeToggle.addEventListener('click', () => {
+      const dark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('nexxxus_editorial_theme', dark ? 'dark' : 'light'); } catch (e) {}
+      syncTheme();
+    });
+    syncTheme();
+
+    const inr = n => '₹' + Number(n).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    let inclusive = false;
+    let lastSummary = '';
+
+    const amtEl = document.getElementById('amountInput');
+    const rateEl = document.getElementById('rateInput');
+    const amtLabel = document.getElementById('amountLabel');
+    const taxLabel = document.getElementById('taxLabel');
+    const resBase = document.getElementById('resBase');
+    const resGst = document.getElementById('resGst');
+    const resTotal = document.getElementById('resTotal');
+    const breakdownBox = document.getElementById('breakdownBox');
+    const copyTip = document.getElementById('copyTip');
+
+    function calc() {
+      const amt = Math.max(0, Number(amtEl.value) || 0);
+      const rate = Math.max(0, Math.min(100, Number(rateEl.value) || 0));
+      let base, gst, total;
+      if (!inclusive) {
+        base = amt;
+        gst = base * (rate / 100);
+        total = base + gst;
+      } else {
+        total = amt;
+        base = total / (1 + rate / 100);
+        gst = total - base;
+      }
+      const half = gst / 2;
+      const halfRate = rate / 2;
+
+      resBase.textContent = inr(base);
+      resGst.textContent = inr(gst);
+      resTotal.textContent = inr(total);
+      taxLabel.textContent = `GST Amount (${rate}%)`;
+
+      breakdownBox.innerHTML = '';
+      [
+        `Intra-state split: CGST (${halfRate}%) = ${inr(half)}  +  SGST (${halfRate}%) = ${inr(half)}`,
+        `Inter-state supply: IGST (${rate}%) = ${inr(gst)}`,
+        `Grand Total: ${inr(total)} (${inclusive ? 'GST inclusive' : 'GST exclusive'})`
+      ].forEach(line => {
+        const d = document.createElement('div'); d.textContent = line; breakdownBox.appendChild(d);
+      });
+
+      lastSummary = [
+        `Base Amount: ${inr(base)}`,
+        `CGST (${halfRate}%): ${inr(half)}`,
+        `SGST (${halfRate}%): ${inr(half)}`,
+        `IGST (${rate}%): ${inr(gst)}`,
+        `Total: ${inr(total)}`
+      ].join('\n');
+
+      document.querySelectorAll('[data-rate]').forEach(b => b.classList.toggle('active', Number(b.dataset.rate) === rate));
+    }
+
+    document.getElementById('modeExcl').addEventListener('click', () => {
+      inclusive = false;
+      document.getElementById('modeExcl').classList.add('active');
+      document.getElementById('modeIncl').classList.remove('active');
+      amtLabel.textContent = 'Base Amount (₹)';
+      calc();
+    });
+    document.getElementById('modeIncl').addEventListener('click', () => {
+      inclusive = true;
+      document.getElementById('modeIncl').classList.add('active');
+      document.getElementById('modeExcl').classList.remove('active');
+      amtLabel.textContent = 'Total GST-Inclusive Amount (₹)';
+      calc();
+    });
+    document.querySelectorAll('[data-rate]').forEach(btn => {
+      btn.addEventListener('click', () => { rateEl.value = btn.dataset.rate; calc(); });
+    });
+    amtEl.addEventListener('input', calc);
+    rateEl.addEventListener('input', calc);
+    document.getElementById('btnCopySummary').addEventListener('click', () => {
+      const done = ok => {
+        copyTip.textContent = ok ? 'Copied' : 'Copy failed';
+        copyTip.className = 'copy-tip show';
+        setTimeout(() => { copyTip.className = 'copy-tip'; copyTip.textContent = ''; }, 1800);
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(lastSummary).then(() => done(true)).catch(() => done(false));
+      } else {
+        const ta = Object.assign(document.createElement('textarea'), { value: lastSummary });
+        ta.style.cssText = 'position:fixed;opacity:0'; document.body.append(ta); ta.select();
+        try { done(document.execCommand('copy')); } finally { ta.remove(); }
+      }
+    });
+    calc();
+  </script>
+</body>
+</html>
