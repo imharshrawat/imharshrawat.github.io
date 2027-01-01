@@ -7,7 +7,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light dark" />
   <title>Free Offline Tools — Nexxxus Labs®</title>
-  <meta name="description" content="Free privacy-first browser tools by Harsh Rawat / Nexxxus Labs®: UPI Payment Link & QR Generator, JSON Formatter & Validator, and Secure Password & Passphrase Generator. 100% offline, zero uploads." />
+  <meta name="description" content="8 free privacy-first browser tools by Harsh Rawat / Nexxxus Labs®: UPI QR Generator, JSON Formatter, Password Generator, JWT Decoder, Regex Tester, Image Compressor, Base64/URL Encoder &amp; Diff Checker." />
   <link rel="canonical" href="https://imharshrawat.github.io/tools.html" />
   <meta property="og:title" content="Free Offline Tools — Nexxxus Labs®" />
   <meta property="og:description" content="Fast, single-file browser utilities with zero uploads and no sign-ups." />
@@ -61,23 +61,15 @@
     .hero { padding: 3.25rem 0 2rem; border-bottom: 1px solid var(--line); }
     .eyebrow { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
     h1 { font-family: var(--serif); font-size: clamp(2.35rem, 5.2vw, 3.8rem); font-weight: 400; line-height: 1.05; margin: 0.5rem 0 0.75rem; text-wrap: balance; }
-    .lead { color: var(--muted); max-width: 60ch; font-size: 0.98rem; }
+    .lead { color: var(--muted); max-width: 62ch; font-size: 0.98rem; }
     .section-title { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); margin: 2.25rem 0 1rem; }
-    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
-    .card {
-      display: flex; flex-direction: column; justify-content: space-between; gap: 1rem;
-      background: var(--surface-card); border: 1px solid var(--line); border-radius: 16px;
-      padding: 1.35rem; text-decoration: none; color: inherit;
-      transition: transform 0.18s ease, border-color 0.18s ease;
-    }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+    .card { display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; background: var(--surface-card); border: 1px solid var(--line); border-radius: 16px; padding: 1.35rem; text-decoration: none; color: inherit; transition: transform 0.18s ease, border-color 0.18s ease; }
     .card:hover { transform: translateY(-2px); border-color: var(--ink); }
-    .tag {
-      align-self: flex-start; font-family: var(--mono); font-size: 0.68rem; font-weight: 600;
-      letter-spacing: 0.05em; text-transform: uppercase; padding: 0.24rem 0.6rem;
-      border-radius: 999px; background: var(--green-bg); color: var(--green); border: 1px solid var(--green-line);
-    }
+    .tag { align-self: flex-start; font-family: var(--mono); font-size: 0.68rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; padding: 0.24rem 0.6rem; border-radius: 999px; background: var(--green-bg); color: var(--green); border: 1px solid var(--green-line); }
+    .tag-blue { background: var(--blue-bg); color: var(--blue); border-color: var(--blue-line); }
     .tag-soon { background: var(--surface); color: var(--muted); border-color: var(--line-strong); }
-    .card h2 { font-family: var(--serif); font-size: 1.65rem; font-weight: 400; line-height: 1.12; margin-top: 0.55rem; }
+    .card h2 { font-family: var(--serif); font-size: 1.62rem; font-weight: 400; line-height: 1.12; margin-top: 0.55rem; }
     .card p { font-size: 0.87rem; color: var(--muted); margin-top: 0.45rem; }
     .card-link { font-family: var(--mono); font-size: 0.76rem; font-weight: 600; color: var(--ink); }
     .upcoming { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.85rem; margin-bottom: 2rem; }
@@ -86,7 +78,6 @@
     .up-card p { font-size: 0.84rem; color: var(--muted); margin-top: 0.25rem; }
     .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; padding: 0.58rem 1.15rem; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font-family: inherit; font-size: 0.84rem; font-weight: 600; text-decoration: none; cursor: pointer; }
     .btn-primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-    .btn-primary:hover { opacity: 0.88; }
     .promo { background: var(--blue-bg); border: 1px solid var(--blue-line); border-radius: 16px; padding: 1.4rem 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin: 2rem 0 2.5rem; }
     .promo h3 { font-family: var(--serif); font-size: 1.55rem; font-weight: 400; }
     .promo p { font-size: 0.86rem; color: var(--muted); max-width: 52ch; }
@@ -110,20 +101,66 @@
 
   <main class="container">
     <section class="hero">
-      <span class="eyebrow">Free Browser Utilities &bull; 100% Offline &bull; Zero Uploads</span>
+      <span class="eyebrow">8 Free Browser Utilities &bull; 100% Offline &bull; Zero Uploads</span>
       <h1>Free Mini-Tools by Nexxxus Labs</h1>
-      <p class="lead">
-        Fast, privacy-first utilities that run completely inside your browser. Every tool has its own lightweight page — no sign-ups, no file uploads, no waiting.
-      </p>
+      <p class="lead">Fast, privacy-first utilities that run completely inside your browser. Every tool has its own lightweight page — no sign-ups, no file uploads, no waiting.</p>
     </section>
 
-    <h2 class="section-title">Available Now &bull; Wave 1</h2>
-    <section class="grid" aria-label="Available free tools">
+    <h2 class="section-title">Developer &amp; Media Tools &bull; Wave 2</h2>
+    <section class="grid" aria-label="Wave 2 developer and media tools">
+      <a class="card" href="tools/jwt-decoder.html">
+        <div>
+          <span class="tag tag-blue">Developers &bull; Auth</span>
+          <h2>JWT Decoder</h2>
+          <p>Decode JWT header, payload, and Unix expiry claims locally with zero token uploads.</p>
+        </div>
+        <span class="card-link">Open Tool &rarr;</span>
+      </a>
+
+      <a class="card" href="tools/regex-tester.html">
+        <div>
+          <span class="tag tag-blue">Developers</span>
+          <h2>Regex Tester</h2>
+          <p>Test JavaScript regular expressions with live highlights, flags, capture groups, and presets.</p>
+        </div>
+        <span class="card-link">Open Tool &rarr;</span>
+      </a>
+
+      <a class="card" href="tools/image-compressor.html">
+        <div>
+          <span class="tag tag-blue">Media &bull; WebP</span>
+          <h2>Offline Image Compressor</h2>
+          <p>Shrink and resize JPG, PNG, and WebP images right in your browser with live size savings.</p>
+        </div>
+        <span class="card-link">Open Tool &rarr;</span>
+      </a>
+
+      <a class="card" href="tools/base64-url-encoder.html">
+        <div>
+          <span class="tag tag-blue">Developers</span>
+          <h2>Base64 &amp; URL Encoder</h2>
+          <p>UTF-8 safe Base64, Base64URL, and URL percent-encoding with instant swap &amp; copy.</p>
+        </div>
+        <span class="card-link">Open Tool &rarr;</span>
+      </a>
+
+      <a class="card" href="tools/text-diff-checker.html">
+        <div>
+          <span class="tag tag-blue">Developers</span>
+          <h2>Text &amp; JSON Diff Checker</h2>
+          <p>Compare text blocks or JSON line by line with added/removed highlights locally.</p>
+        </div>
+        <span class="card-link">Open Tool &rarr;</span>
+      </a>
+    </section>
+
+    <h2 class="section-title">Core &amp; Security Tools &bull; Wave 1</h2>
+    <section class="grid" aria-label="Wave 1 core tools">
       <a class="card" href="tools/upi-link-generator.html">
         <div>
           <span class="tag">India &bull; Payments</span>
           <h2>UPI Payment Link &amp; QR Generator</h2>
-          <p>Generate instant <code>upi://pay</code> deep links and scannable QR PNG images for invoices, WhatsApp, and bio pages.</p>
+          <p>Generate instant <code>upi://pay</code> deep links and scannable QR PNG images for invoices and WhatsApp.</p>
         </div>
         <span class="card-link">Open Tool &rarr;</span>
       </a>
@@ -132,7 +169,7 @@
         <div>
           <span class="tag">Developers</span>
           <h2>JSON Formatter &amp; Validator</h2>
-          <p>Beautify, minify, validate syntax errors with line hints, and download clean JSON — zero data leaves your device.</p>
+          <p>Beautify, minify, validate syntax errors with line hints, and download clean JSON.</p>
         </div>
         <span class="card-link">Open Tool &rarr;</span>
       </a>
@@ -141,23 +178,23 @@
         <div>
           <span class="tag">Security</span>
           <h2>Password &amp; Passphrase Generator</h2>
-          <p>Cryptographically random passwords and memorable passphrases with entropy bits, crack-time estimates, and ambiguous-char filtering.</p>
+          <p>Cryptographically random passwords and passphrases with entropy bits and crack-time stats.</p>
         </div>
         <span class="card-link">Open Tool &rarr;</span>
       </a>
     </section>
 
-    <h2 class="section-title">Coming Next &bull; Wave 2 &amp; 3</h2>
-    <section class="upcoming" aria-label="Upcoming tools">
-      <div class="up-card">
-        <span class="tag tag-soon">Next &bull; Dev Tools</span>
-        <h3>Offline JWT Decoder &amp; Image Compressor</h3>
-        <p>Inspect JWT payloads privately without uploading tokens, and compress JPG/WebP images directly in the browser.</p>
-      </div>
+    <h2 class="section-title">Coming Next &bull; Wave 3</h2>
+    <section class="upcoming" aria-label="Upcoming creator and India tools">
       <div class="up-card">
         <span class="tag tag-soon">Next &bull; Creator Tools</span>
         <h3>Reels Safe-Zone Checker &amp; Script Timer</h3>
-        <p>Preview Instagram Reels UI margins before posting and estimate Hinglish/English voiceover duration instantly.</p>
+        <p>Preview Instagram Reels UI margins before posting and estimate Hinglish/English voiceover seconds.</p>
+      </div>
+      <div class="up-card">
+        <span class="tag tag-soon">Next &bull; India &amp; Social</span>
+        <h3>GST Calculator &amp; Caption Formatter</h3>
+        <p>Instant CGST/SGST/IGST breakdown and clean Instagram line-break + hashtag counter.</p>
       </div>
     </section>
 
