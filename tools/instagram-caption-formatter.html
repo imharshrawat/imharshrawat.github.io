@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6209231547925872"
+     crossorigin="anonymous"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Instagram Caption Line-Break Formatter — Nexxxus Labs®</title>
+  <meta name="description" content="Format clean Instagram Reels &amp; post captions with proper line breaks, live 2,200-char limit, 30-hashtag counter, and 125-char hook preview. 100% offline." />
+  <link rel="canonical" href="https://imharshrawat.github.io/tools/instagram-caption-formatter.html" />
+  <meta property="og:title" content="Instagram Caption Formatter & Hashtag Counter — Nexxxus Labs®" />
+  <meta property="og:description" content="Fix collapsed Instagram line breaks, preview your hook, and count hashtags offline." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://imharshrawat.github.io/tools/instagram-caption-formatter.html" />
+  <meta name="theme-color" content="#f7f5f0" id="themeColorMeta" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2318181b'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='28' fill='%23f7f5f0'%3ENL%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Why do blank lines disappear in Instagram captions?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Instagram trims empty lines and trailing spaces on paste. Inserting an invisible separator character preserves crisp paragraph spacing."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How many hashtags and characters does Instagram allow?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Instagram captions allow up to 2,200 characters and up to 30 hashtags per post. Only the first ~125 characters usually show before the 'more' tap."
+        }
+      }
+    ]
+  }
+  </script>
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('nexxxus_editorial_theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f7f5f0; --surface: #efece4; --surface-card: #fcfbf8;
+      --ink: #18181b; --ink-soft: #3f3f46; --muted: #57534e;
+      --line: #ddd8cc; --line-strong: #c4beb0;
+      --green: #15803d; --amber: #b45309; --red: #b91c1c;
+      --nav-bg: rgba(247, 245, 240, 0.92);
+      --serif: 'Instrument Serif', Georgia, Cambria, serif;
+      --sans: 'Inter', system-ui, -apple-system, sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+    html.dark {
+      color-scheme: dark;
+      --bg: #111110; --surface: #191917; --surface-card: #161614;
+      --ink: #f4f2ec; --ink-soft: #d6d3cb; --muted: #a8a29e;
+      --line: #2a2925; --line-strong: #3d3b35;
+      --green: #4ade80; --amber: #fbbf24; --red: #fca5a5;
+      --nav-bg: rgba(17, 17, 16, 0.92);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--ink); font-family: var(--sans); line-height: 1.65; -webkit-font-smoothing: antialiased; transition: background-color 0.25s ease, color 0.25s ease; }
+    .container { max-width: 920px; margin: 0 auto; padding: 0 1.25rem; }
+    header { position: sticky; top: 0; z-index: 20; background: var(--nav-bg); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+    .head-inner { max-width: 1000px; margin: 0 auto; padding: 0.85rem 1.25rem; display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; }
+    .brand { text-decoration: none; color: var(--ink); font-weight: 700; font-size: 0.84rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.55rem; align-items: center; }
+    .pill-btn { font-family: var(--mono); font-size: 0.73rem; font-weight: 500; padding: 0.38rem 0.85rem; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface-card); color: var(--ink); text-decoration: none; cursor: pointer; white-space: nowrap; }
+    .hero { padding: 2.5rem 0 1.5rem; }
+    .eyebrow { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+    h1 { font-family: var(--serif); font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 400; line-height: 1.05; margin: 0.45rem 0 0.6rem; }
+    .lead { color: var(--muted); max-width: 62ch; font-size: 0.96rem; }
+    .card { background: var(--surface-card); border: 1px solid var(--line); border-radius: 16px; padding: 1.5rem; margin: 1.25rem 0 1.75rem; }
+    label.field-label { display: block; font-family: var(--mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-bottom: 0.35rem; }
+    textarea { width: 100%; min-height: 220px; background: var(--bg); border: 1px solid var(--line-strong); border-radius: 12px; padding: 0.9rem 1rem; font-family: var(--sans); font-size: 0.94rem; line-height: 1.6; color: var(--ink); resize: vertical; }
+    textarea:focus { outline: none; border-color: var(--ink); }
+    .stats { display: flex; flex-wrap: wrap; gap: 1rem; margin: 0.85rem 0 1rem; font-family: var(--mono); font-size: 0.78rem; color: var(--muted); }
+    .stats strong { color: var(--ink); }
+    .hook-preview { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 0.95rem 1.05rem; margin: 0.85rem 0 1.1rem; font-size: 0.9rem; color: var(--ink-soft); }
+    .hook-preview strong { color: var(--ink); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; padding: 0.55rem 1.15rem; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font-family: inherit; font-size: 0.84rem; font-weight: 600; cursor: pointer; }
+    .btn-primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+    .copy-tip { font-family: var(--mono); font-size: 0.74rem; color: var(--green); opacity: 0; transition: opacity 0.15s ease; }
+    .copy-tip.show { opacity: 1; }
+    .content-section { background: var(--surface-card); border: 1px solid var(--line); border-radius: 16px; padding: 1.5rem; margin-bottom: 1.75rem; }
+    .content-section h2 { font-family: var(--serif); font-size: 1.75rem; font-weight: 400; margin-bottom: 0.6rem; }
+    .content-section h3 { font-size: 0.96rem; font-weight: 600; margin: 1.05rem 0 0.25rem; }
+    .content-section p { font-size: 0.92rem; color: var(--ink-soft); margin-bottom: 0.55rem; }
+    .related-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.85rem; margin-bottom: 2rem; }
+    .rel-card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 1rem 1.15rem; text-decoration: none; color: inherit; }
+    .rel-card:hover { border-color: var(--ink); }
+    .rel-card strong { display: block; font-family: var(--serif); font-size: 1.3rem; font-weight: 400; }
+    .rel-card span { font-size: 0.8rem; color: var(--muted); }
+    footer { border-top: 1px solid var(--line); padding: 1.5rem 0 2.5rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; font-size: 0.82rem; color: var(--muted); }
+    footer a { color: var(--muted); text-decoration: none; }
+    @media (max-width: 720px) { .related-grid { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="head-inner">
+      <a class="brand" href="../tools.html">&larr; All Free Tools</a>
+      <div class="actions">
+        <button type="button" class="pill-btn" id="themeToggle">Dark Mode</button>
+        <a class="pill-btn" href="../index.html#contact">Hire Us</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="eyebrow">Creator Utility &bull; Instagram Reels &amp; Posts &bull; 100% Offline</span>
+      <h1>Instagram Caption Formatter</h1>
+      <p class="lead">Keep clean paragraph breaks in your Reels and post captions, preview the first 125-character hook before "...more", and check hashtag &amp; character limits locally.</p>
+    </section>
+
+    <section class="card" aria-label="Instagram Caption Formatter workspace">
+      <label class="field-label" for="capInput">Write or paste your caption</label>
+      <textarea id="capInput" placeholder="5 free tools jo paid apps replace kar sakte hain 🚀
+
+1. ArtCraft
+2. LibreOffice
+3. Open Source Alternatives
+
+Save karo aur follow karo @luckydecode!
+
+#aitools #freetools #techindia"></textarea>
+
+      <div class="stats">
+        <span>Chars: <strong id="stChars">0</strong> / 2,200</span>
+        <span>Hashtags: <strong id="stTags">0</strong> / 30</span>
+        <span>Words: <strong id="stWords">0</strong></span>
+        <span>Blank lines preserved: <strong id="stBreaks">0</strong></span>
+      </div>
+
+      <div class="hook-preview" id="hookPreview">
+        <strong>Feed Hook Preview (~125 chars):</strong> <span id="hookText">Start typing to preview your hook...</span>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn btn-primary" id="btnCopyIg">Copy IG-Ready Caption</button>
+        <span class="copy-tip" id="copyTip" role="status"></span>
+        <label style="display:inline-flex;align-items:center;gap:0.4rem;font-size:0.86rem;cursor:pointer;">
+          <input type="checkbox" id="chkSpacer" checked style="accent-color:var(--ink);" /> Insert invisible blank-line spacer
+        </label>
+        <button type="button" class="btn" id="btnClear">Clear</button>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <h2>Frequently Asked Questions</h2>
+      <h3>Why do blank lines disappear on Instagram?</h3>
+      <p>Instagram strips completely empty lines on paste. Enabling the invisible separator character (<code>U+2063</code>) keeps your paragraphs cleanly separated.</p>
+      <h3>How many hashtags should I use?</h3>
+      <p>Instagram permits up to 30 hashtags per post, though 3–8 targeted, niche-relevant hashtags typically look cleaner and avoid clutter.</p>
+    </section>
+
+    <h2 style="font-family:var(--mono);font-size:0.72rem;letter-spacing:0.09em;text-transform:uppercase;color:var(--muted);margin-bottom:0.85rem;">Related Free Tools</h2>
+    <section class="related-grid">
+      <a class="rel-card" href="reels-safe-zone-checker.html"><strong>Reels Safe-Zone Checker</strong><span>Check UI overlays before posting &rarr;</span></a>
+      <a class="rel-card" href="word-character-counter.html"><strong>Word &amp; Script Timer</strong><span>Estimate voiceover duration &rarr;</span></a>
+      <a class="rel-card" href="youtube-title-thumbnail-preview.html"><strong>YT Title &amp; Thumb Preview</strong><span>Check truncation &amp; contrast &rarr;</span></a>
+    </section>
+
+    <footer>
+      <span>&copy; 2027 Harsh Rawat &bull; Nexxxus Labs&reg;</span>
+      <div class="actions">
+        <a href="../index.html">Portfolio Home</a>
+        <a href="../tools.html">All Tools</a>
+        <a href="../privacy.html">Privacy Policy</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const themeToggle = document.getElementById('themeToggle');
+    const themeMeta = document.getElementById('themeColorMeta');
+    function syncTheme() {
+      const dark = document.documentElement.classList.contains('dark');
+      themeToggle.textContent = dark ? 'Light Paper' : 'Dark Mode';
+      themeMeta.setAttribute('content', dark ? '#111110' : '#f7f5f0');
+    }
+    themeToggle.addEventListener('click', () => {
+      const dark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('nexxxus_editorial_theme', dark ? 'dark' : 'light'); } catch (e) {}
+      syncTheme();
+    });
+    syncTheme();
+
+    const capEl = document.getElementById('capInput');
+    const stChars = document.getElementById('stChars');
+    const stTags = document.getElementById('stTags');
+    const stWords = document.getElementById('stWords');
+    const stBreaks = document.getElementById('stBreaks');
+    const hookText = document.getElementById('hookText');
+    const chkSpacer = document.getElementById('chkSpacer');
+    const copyTip = document.getElementById('copyTip');
+
+    function update() {
+      const raw = capEl.value;
+      const tags = (raw.match(/(^|\s)#[a-zA-Z0-9_]+/g) || []).length;
+      const words = raw.trim() ? raw.trim().split(/\s+/).length : 0;
+      const lines = raw.split('\n');
+      const blanks = lines.filter(l => l.trim() === '').length;
+
+      stChars.textContent = String(raw.length);
+      stChars.style.color = raw.length > 2200 ? 'var(--red)' : 'var(--ink)';
+      stTags.textContent = String(tags);
+      stTags.style.color = tags > 30 ? 'var(--red)' : tags > 15 ? 'var(--amber)' : 'var(--ink)';
+      stWords.textContent = String(words);
+      stBreaks.textContent = String(blanks);
+
+      const flat = raw.replace(/\s+/g, ' ').trim();
+      if (!flat) hookText.textContent = 'Start typing to preview your hook...';
+      else if (flat.length > 125) hookText.textContent = flat.slice(0, 125) + '… more';
+      else hookText.textContent = flat;
+    }
+
+    function formatForIg() {
+      const spacer = '\u2063';
+      return capEl.value.split('\n').map(line => {
+        const trimmed = line.replace(/\s+$/g, '');
+        return chkSpacer.checked && trimmed === '' ? spacer : trimmed;
+      }).join('\n');
+    }
+
+    capEl.addEventListener('input', update);
+    document.getElementById('btnClear').addEventListener('click', () => { capEl.value = ''; update(); });
+    document.getElementById('btnCopyIg').addEventListener('click', () => {
+      const out = formatForIg();
+      if (!out) return;
+      const done = ok => {
+        copyTip.textContent = ok ? 'Copied IG-ready!' : 'Copy failed';
+        copyTip.className = 'copy-tip show';
+        setTimeout(() => { copyTip.className = 'copy-tip'; copyTip.textContent = ''; }, 2000);
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(out).then(() => done(true)).catch(() => done(false));
+      } else {
+        const ta = Object.assign(document.createElement('textarea'), { value: out });
+        ta.style.cssText = 'position:fixed;opacity:0'; document.body.append(ta); ta.select();
+        try { done(document.execCommand('copy')); } finally { ta.remove(); }
+      }
+    });
+    update();
+  </script>
+</body>
+</html>
