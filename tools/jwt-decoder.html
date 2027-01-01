@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6209231547925872"
+     crossorigin="anonymous"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <title>JWT Decoder (100% Offline, No Upload) — Nexxxus Labs®</title>
+  <meta name="description" content="Decode JSON Web Tokens (JWT) header and payload 100% offline in your browser. Inspect exp, iat, and nbf timestamps securely with zero server uploads." />
+  <link rel="canonical" href="https://imharshrawat.github.io/tools/jwt-decoder.html" />
+  <meta property="og:title" content="Offline JWT Decoder (No Upload) — Nexxxus Labs®" />
+  <meta property="og:description" content="Inspect JWT headers, payloads, and expiry timestamps locally in your browser." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://imharshrawat.github.io/tools/jwt-decoder.html" />
+  <meta name="theme-color" content="#f7f5f0" id="themeColorMeta" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2318181b'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='28' fill='%23f7f5f0'%3ENL%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is it safe to paste real JWT tokens into this decoder?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Decoding runs 100% locally in your browser using Base64URL decoding with zero network requests. Still, avoid sharing sensitive production tokens unnecessarily."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does this tool verify the JWT signature?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. It decodes and inspects the Header, Payload, and timestamp claims (exp, iat, nbf). Cryptographic signature verification must be performed on your backend using your secret or public key."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How are exp, iat, and nbf timestamps displayed?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Unix epoch seconds are converted into both your local device timezone and UTC, plus a live Expired / Valid status badge for the exp claim."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I decode Base64URL tokens with missing padding?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. The decoder normalizes URL-safe characters (- and _) and restores missing = padding automatically."
+        }
+      }
+    ]
+  }
+  </script>
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('nexxxus_editorial_theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f7f5f0; --surface: #efece4; --surface-card: #fcfbf8;
+      --ink: #18181b; --ink-soft: #3f3f46; --muted: #57534e;
+      --line: #ddd8cc; --line-strong: #c4beb0;
+      --green: #15803d; --green-bg: rgba(21, 128, 61, 0.1); --green-line: rgba(21, 128, 61, 0.28);
+      --blue: #0369a1; --red: #b91c1c; --red-bg: rgba(185, 28, 28, 0.08); --red-line: rgba(185, 28, 28, 0.28);
+      --nav-bg: rgba(247, 245, 240, 0.92);
+      --serif: 'Instrument Serif', Georgia, Cambria, serif;
+      --sans: 'Inter', system-ui, -apple-system, sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+    html.dark {
+      color-scheme: dark;
+      --bg: #111110; --surface: #191917; --surface-card: #161614;
+      --ink: #f4f2ec; --ink-soft: #d6d3cb; --muted: #a8a29e;
+      --line: #2a2925; --line-strong: #3d3b35;
+      --green: #4ade80; --green-bg: rgba(74, 222, 128, 0.1); --green-line: rgba(74, 222, 128, 0.3);
+      --blue: #7dd3fc; --red: #fca5a5; --red-bg: rgba(252, 165, 165, 0.1); --red-line: rgba(252, 165, 165, 0.3);
+      --nav-bg: rgba(17, 17, 16, 0.92);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--ink); font-family: var(--sans); line-height: 1.65; -webkit-font-smoothing: antialiased; transition: background-color 0.25s ease, color 0.25s ease; }
+    .container { max-width: 980px; margin: 0 auto; padding: 0 1.25rem; }
+    header { position: sticky; top: 0; z-index: 20; background: var(--nav-bg); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+    .head-inner { max-width: 1000px; margin: 0 auto; padding: 0.85rem 1.25rem; display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; }
+    .brand { text-decoration: none; color: var(--ink); font-weight: 700; font-size: 0.84rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.55rem; align-items: center; }
+    .pill-btn { font-family: var(--mono); font-size: 0.73rem; font-weight: 500; padding: 0.38rem 0.85rem; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface-card); color: var(--ink); text-decoration: none; cursor: pointer; white-space: nowrap; }
+    .pill-btn:hover { background: var(--surface); border-color: var(--ink); }
+    .hero { padding: 2.5rem 0 1.5rem; }
+    .eyebrow { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+    h1 { font-family: var(--serif); font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 400; line-height: 1.05; margin: 0.45rem 0 0.6rem; text-wrap: balance; }
+    .lead { color: var(--muted); max-width: 64ch; font-size: 0.96rem; }
+    .card { background: var(--surface-card); border: 1px solid var(--line); border-radius: 16px; padding: 1.4rem; margin: 1.25rem 0 1.5rem; }
+    label.field-label { display: block; font-family: var(--mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-bottom: 0.35rem; }
+    textarea { width: 100%; min-height: 120px; background: var(--bg); border: 1px solid var(--line-strong); border-radius: 12px; padding: 0.85rem 1rem; font-family: var(--mono); font-size: 0.81rem; line-height: 1.5; color: var(--ink); resize: vertical; word-break: break-all; }
+    textarea:focus { outline: none; border-color: var(--ink); }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.15rem; }
+    .out-head { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.45rem; }
+    pre { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 0.9rem 1rem; font-family: var(--mono); font-size: 0.8rem; line-height: 1.55; overflow-x: auto; min-height: 180px; color: var(--ink); }
+    .badge { display: inline-flex; font-family: var(--mono); font-size: 0.72rem; font-weight: 600; padding: 0.25rem 0.65rem; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--muted); }
+    .badge.ok { background: var(--green-bg); border-color: var(--green-line); color: var(--green); }
+    .badge.err { background: var(--red-bg); border-color: var(--red-line); color: var(--red); }
+    .claims { margin-top: 1rem; padding-top: 0.9rem; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 0.35rem; font-family: var(--mono); font-size: 0.78rem; color: var(--ink-soft); }
+    .status-msg { font-family: var(--mono); font-size: 0.78rem; margin-top: 0.65rem; min-height: 1.2em; }
+    .status-msg.ok { color: var(--green); }
+    .status-msg.err { color: var(--red); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; padding: 0.48rem 1rem; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font-family: inherit; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
+    .btn-primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+    .copy-tip { font-family: var(--mono); font-size: 0.72rem; color: var(--green); opacity: 0; transition: opacity 0.15s ease; }
+    .copy-tip.show { opacity: 1; }
+    .content-section { background: var(--surface-card); border: 1px solid var(--line); border-radius: 16px; padding: 1.5rem; margin: 1.5rem 0 1.75rem; }
+    .content-section h2 { font-family: var(--serif); font-size: 1.75rem; font-weight: 400; margin-bottom: 0.6rem; }
+    .content-section h3 { font-size: 0.96rem; font-weight: 600; margin: 1.05rem 0 0.25rem; }
+    .content-section p { font-size: 0.92rem; color: var(--ink-soft); margin-bottom: 0.55rem; }
+    .related-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.85rem; margin-bottom: 2rem; }
+    .rel-card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 1rem 1.15rem; text-decoration: none; color: inherit; }
+    .rel-card:hover { border-color: var(--ink); }
+    .rel-card strong { display: block; font-family: var(--serif); font-size: 1.3rem; font-weight: 400; }
+    .rel-card span { font-size: 0.8rem; color: var(--muted); }
+    footer { border-top: 1px solid var(--line); padding: 1.5rem 0 2.5rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; font-size: 0.82rem; color: var(--muted); }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--ink); }
+    @media (max-width: 760px) { .grid-2, .related-grid { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="head-inner">
+      <a class="brand" href="../tools.html">&larr; All Free Tools</a>
+      <div class="actions">
+        <button type="button" class="pill-btn" id="themeToggle">Dark Mode</button>
+        <a class="pill-btn" href="../index.html#contact">Hire Us</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="eyebrow">Developer Security &bull; 100% Offline &bull; Zero Uploads</span>
+      <h1>JWT Decoder</h1>
+      <p class="lead">Decode JSON Web Token headers, payloads, and Unix expiry claims right inside your browser. Zero server requests, zero token logging — built for developers debugging auth safely.</p>
+    </section>
+
+    <section class="card" aria-label="JWT Decoder workspace">
+      <div class="out-head">
+        <label class="field-label" for="jwtInput" style="margin:0;">Encoded JWT Token</label>
+        <div class="actions">
+          <button type="button" class="pill-btn" id="btnSample">Load Sample JWT</button>
+          <button type="button" class="pill-btn" id="btnClear">Clear</button>
+        </div>
+      </div>
+      <textarea id="jwtInput" spellcheck="false" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."></textarea>
+      <div class="status-msg" id="jwtStatus" role="status"></div>
+
+      <div class="grid-2">
+        <div>
+          <div class="out-head">
+            <span class="field-label" style="margin:0;">Header (Algorithm &amp; Type)</span>
+            <span class="actions">
+              <span class="copy-tip" id="tipHeader" role="status"></span>
+              <button type="button" class="pill-btn" id="copyHeader">Copy</button>
+            </span>
+          </div>
+          <pre id="outHeader">{}</pre>
+        </div>
+        <div>
+          <div class="out-head">
+            <span class="field-label" style="margin:0;">Payload (Claims)</span>
+            <span class="actions">
+              <span class="copy-tip" id="tipPayload" role="status"></span>
+              <button type="button" class="pill-btn" id="copyPayload">Copy</button>
+            </span>
+          </div>
+          <pre id="outPayload">{}</pre>
+        </div>
+      </div>
+
+      <div class="claims" id="claimsSummary">
+        <div><span class="badge" id="expBadge">Paste a JWT to inspect timestamps</span></div>
+        <div id="claimDetails"></div>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <h2>How Offline JWT Decoding Works</h2>
+      <p>A standard JSON Web Token contains three Base64URL-encoded segments separated by dots: <code>header.payload.signature</code>. Because the header and payload are encoded (not encrypted), your browser can safely decode them locally without sending credentials over the internet.</p>
+      <h2>Frequently Asked Questions</h2>
+      <h3>Is it safe to paste real JWT tokens into this decoder?</h3>
+      <p>All decoding happens 100% locally via JavaScript inside your tab with zero network requests.</p>
+      <h3>Does this tool verify the JWT signature?</h3>
+      <p>No. Signature verification requires your signing secret or public key and must happen on a trusted server.</p>
+      <h3>Why do I see both UTC and Local time for <code>exp</code>?</h3>
+      <p>JWT timestamps are Unix epoch seconds (UTC). Showing both UTC and your device's local timezone helps catch expiry bugs immediately.</p>
+    </section>
+
+    <h2 style="font-family:var(--mono);font-size:0.72rem;letter-spacing:0.09em;text-transform:uppercase;color:var(--muted);margin-bottom:0.85rem;">Related Free Tools</h2>
+    <section class="related-grid">
+      <a class="rel-card" href="base64-url-encoder.html">
+        <strong>Base64 &amp; URL Encoder</strong>
+        <span>UTF-8 safe Base64, Base64URL &amp; URI encoding &rarr;</span>
+      </a>
+      <a class="rel-card" href="json-formatter.html">
+        <strong>JSON Formatter &amp; Validator</strong>
+        <span>Beautify, minify, validate &amp; download JSON &rarr;</span>
+      </a>
+      <a class="rel-card" href="password-generator.html">
+        <strong>Password Generator</strong>
+        <span>Generate random secrets &amp; passphrases offline &rarr;</span>
+      </a>
+    </section>
+
+    <footer>
+      <span>&copy; 2027 Harsh Rawat &bull; Nexxxus Labs&reg;</span>
+      <div class="actions">
+        <a href="../index.html">Portfolio Home</a>
+        <a href="../tools.html">All Tools</a>
+        <a href="../privacy.html">Privacy Policy</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const themeToggle = document.getElementById('themeToggle');
+    const themeMeta = document.getElementById('themeColorMeta');
+    function syncTheme() {
+      const dark = document.documentElement.classList.contains('dark');
+      themeToggle.textContent = dark ? 'Light Paper' : 'Dark Mode';
+      themeMeta.setAttribute('content', dark ? '#111110' : '#f7f5f0');
+    }
+    themeToggle.addEventListener('click', () => {
+      const dark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('nexxxus_editorial_theme', dark ? 'dark' : 'light'); } catch (e) {}
+      syncTheme();
+    });
+    syncTheme();
+
+    const jwtInput = document.getElementById('jwtInput');
+    const jwtStatus = document.getElementById('jwtStatus');
+    const outHeader = document.getElementById('outHeader');
+    const outPayload = document.getElementById('outPayload');
+    const expBadge = document.getElementById('expBadge');
+    const claimDetails = document.getElementById('claimDetails');
+
+    function b64UrlDecode(str) {
+      let norm = str.replace(/-/g, '+').replace(/_/g, '/');
+      while (norm.length % 4) norm += '=';
+      const bin = atob(norm);
+      const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+      return new TextDecoder().decode(bytes);
+    }
+
+    function fmtEpoch(sec) {
+      const d = new Date(sec * 1000);
+      return `${d.toLocaleString()} (Local) • ${d.toISOString().replace('T', ' ').slice(0, 19)} UTC`;
+    }
+
+    function decodeJwt() {
+      const raw = jwtInput.value.trim().replace(/^Bearer\s+/i, '');
+      claimDetails.textContent = '';
+      if (!raw) {
+        outHeader.textContent = '{}';
+        outPayload.textContent = '{}';
+        jwtStatus.textContent = '';
+        expBadge.className = 'badge';
+        expBadge.textContent = 'Paste a JWT to inspect timestamps';
+        return;
+      }
+      const parts = raw.split('.');
+      if (parts.length !== 3) {
+        jwtStatus.className = 'status-msg err';
+        jwtStatus.textContent = `Expected 3 dot-separated parts (header.payload.signature), got ${parts.length}.`;
+        expBadge.className = 'badge err';
+        expBadge.textContent = 'Invalid JWT structure';
+        return;
+      }
+      try {
+        const header = JSON.parse(b64UrlDecode(parts[0]));
+        const payload = JSON.parse(b64UrlDecode(parts[1]));
+        outHeader.textContent = JSON.stringify(header, null, 2);
+        outPayload.textContent = JSON.stringify(payload, null, 2);
+        jwtStatus.className = 'status-msg ok';
+        jwtStatus.textContent = `Decoded locally (alg: ${header.alg || 'unknown'}). Signature is NOT verified client-side.`;
+
+        const lines = [];
+        const now = Math.floor(Date.now() / 1000);
+        if (typeof payload.iat === 'number') lines.push(`iat (issued): ${fmtEpoch(payload.iat)}`);
+        if (typeof payload.nbf === 'number') lines.push(`nbf (not before): ${fmtEpoch(payload.nbf)}`);
+        if (typeof payload.exp === 'number') {
+          const diff = payload.exp - now;
+          lines.push(`exp (expires): ${fmtEpoch(payload.exp)}`);
+          if (diff < 0) {
+            expBadge.className = 'badge err';
+            expBadge.textContent = `EXPIRED (${Math.abs(Math.round(diff / 3600))}h ago)`;
+          } else {
+            expBadge.className = 'badge ok';
+            expBadge.textContent = diff > 86400 ? `VALID (${Math.round(diff / 86400)}d left)` : `VALID (${Math.round(diff / 60)}m left)`;
+          }
+        } else {
+          expBadge.className = 'badge';
+          expBadge.textContent = 'No exp claim present';
+        }
+        claimDetails.innerHTML = '';
+        lines.forEach(t => {
+          const div = document.createElement('div');
+          div.textContent = t;
+          claimDetails.appendChild(div);
+        });
+      } catch (err) {
+        jwtStatus.className = 'status-msg err';
+        jwtStatus.textContent = 'Could not decode JWT: ' + err.message;
+        expBadge.className = 'badge err';
+        expBadge.textContent = 'Decode error';
+      }
+    }
+
+    function makeSample() {
+      const b64u = obj => btoa(JSON.stringify(obj)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      const now = Math.floor(Date.now() / 1000);
+      return [
+        b64u({ alg: 'HS256', typ: 'JWT' }),
+        b64u({ sub: 'user_1042', name: 'Harsh Rawat', studio: 'Nexxxus Labs', iat: now - 1800, exp: now + 7200 }),
+        'sample-signature-not-verified-offline'
+      ].join('.');
+    }
+
+    function copyWithTip(text, tipEl) {
+      const show = ok => {
+        tipEl.textContent = ok ? 'Copied' : 'Failed';
+        tipEl.className = 'copy-tip show';
+        setTimeout(() => { tipEl.className = 'copy-tip'; tipEl.textContent = ''; }, 1800);
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => show(true)).catch(() => show(false));
+      } else {
+        const ta = Object.assign(document.createElement('textarea'), { value: text });
+        ta.style.cssText = 'position:fixed;opacity:0';
+        document.body.append(ta); ta.select();
+        try { show(document.execCommand('copy')); } finally { ta.remove(); }
+      }
+    }
+
+    jwtInput.addEventListener('input', decodeJwt);
+    document.getElementById('btnSample').addEventListener('click', () => { jwtInput.value = makeSample(); decodeJwt(); });
+    document.getElementById('btnClear').addEventListener('click', () => { jwtInput.value = ''; decodeJwt(); });
+    document.getElementById('copyHeader').addEventListener('click', () => copyWithTip(outHeader.textContent, document.getElementById('tipHeader')));
+    document.getElementById('copyPayload').addEventListener('click', () => copyWithTip(outPayload.textContent, document.getElementById('tipPayload')));
+  </script>
+</body>
+</html>

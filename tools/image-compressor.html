@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6209231547925872"
+     crossorigin="anonymous"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Offline Image Compressor (JPG &amp; WebP) — Nexxxus Labs®</title>
+  <meta name="description" content="Compress and resize JPG, PNG, and WebP images 100% offline inside your browser using Canvas API. Live before/after size comparison and zero file uploads." />
+  <link rel="canonical" href="https://imharshrawat.github.io/tools/image-compressor.html" />
+  <meta property="og:title" content="Offline Image Compressor (No Upload) — Nexxxus Labs®" />
+  <meta property="og:description" content="Shrink JPG, PNG, and WebP images right inside your browser with zero uploads." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://imharshrawat.github.io/tools/image-compressor.html" />
+  <meta name="theme-color" content="#f7f5f0" id="themeColorMeta" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2318181b'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='28' fill='%23f7f5f0'%3ENL%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Are my images uploaded to any server to be compressed?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Compression runs 100% locally inside your browser using the HTML5 Canvas API. Your photos never leave your device."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Should I export as WebP or JPEG?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "WebP typically produces 25–35% smaller files at similar visual quality for websites, while JPEG is universally compatible with older tools and forms."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why did my tiny PNG get slightly larger?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "If an already-optimized small graphic is re-encoded at high quality, the output can grow. Lower the quality slider slightly or switch to WebP."
+        }
+      }
+    ]
+  }
+  </script>
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('nexxxus_editorial_theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f7f5f0; --surface: #efece4; --surface-card: #fcfbf8;
+      --ink: #18181b; --ink-soft: #3f3f46; --muted: #57534e;
+      --line: #ddd8cc; --line-strong: #c4beb0;
+      --green: #15803d; --green-bg: rgba(21, 128, 61, 0.1); --red: #b91c1c;
+      --nav-bg: rgba(247, 245, 240, 0.92);
+      --serif: 'Instrument Serif', Georgia, Cambria, serif;
+      --sans: 'Inter', system-ui, -apple-system, sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+    html.dark {
+      color-scheme: dark;
+      --bg: #111110; --surface: #191917; --surface-card: #161614;
+      --ink: #f4f2ec; --ink-soft: #d6d3cb; --muted: #a8a29e;
+      --line: #2a2925; --line-strong: #3d3b35;
+      --green: #4ade80; --green-bg: rgba(74, 222, 128, 0.1); --red: #fca5a5;
+      --nav-bg: rgba(17, 17, 16, 0.92);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--ink); font-family: var(--sans); line-height: 1.65; -webkit-font-smoothing: antialiased; transition: background-color 0.25s ease, color 0.25s ease; }
+    .container { max-width: 960px; margin: 0 auto; padding: 0 1.25rem; }
+    header { position: sticky; top: 0; z-index: 20; background: var(--nav-bg); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+    .head-inner { max-width: 1000px; margin: 0 auto; padding: 0.85rem 1.25rem; display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; }
+    .brand { text-decoration: none; color: var(--ink); font-weight: 700; font-size: 0.84rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.55rem; align-items: center; }
+    .pill-btn { font-family: var(--mono); font-size: 0.73rem; font-weight: 500; padding: 0.38rem 0.85rem; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface-card); color: var(--ink); text-decoration: none; cursor: pointer; white-space: nowrap; }
+    .pill-btn:hover { background: var(--surface); border-color: var(--ink); }
+    .hero { padding: 2.5rem 0 1.5rem; }
+    .eyebrow { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+    h1 { font-family: var(--serif); font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 400; line-height: 1.05; margin: 0.45rem 0 0.6rem; }
+    .lead { color: var(--muted); max-width: 62ch; font-size: 0.96rem; }
+    .card { background: var(--surface-card); border: 1px solid var(--line); border-radius: 16px; padding: 1.4rem; margin: 1.25rem 0 1.75rem; }
+    .drop-zone { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.45rem; padding: 2rem 1rem; border: 2px dashed var(--line-strong); border-radius: 14px; background: var(--bg); text-align: center; cursor: pointer; transition: border-color 0.15s ease; }
+    .drop-zone:hover, .drop-zone.drag { border-color: var(--ink); }
+    .drop-zone strong { font-size: 0.98rem; }
+    .drop-zone span { font-size: 0.82rem; color: var(--muted); }
+    .controls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 1.25rem 0; align-items: end; }
+    .field label { display: block; font-family: var(--mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-bottom: 0.35rem; }
+    select { width: 100%; background: var(--bg); border: 1px solid var(--line-strong); border-radius: 10px; padding: 0.55rem 0.75rem; font-family: inherit; font-size: 0.9rem; color: var(--ink); }
+    input[type="range"] { width: 100%; accent-color: var(--ink); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; padding: 0.55rem 1.15rem; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font-family: inherit; font-size: 0.84rem; font-weight: 600; cursor: pointer; text-decoration: none; }
+    .btn-primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+    .btn:disabled { opacity: 0.42; cursor: not-allowed; }
+    .preview-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.25rem; }
+    .pv-box { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 0.85rem; display: flex; flex-direction: column; gap: 0.5rem; }
+    .pv-box img { width: 100%; max-height: 290px; object-fit: contain; border-radius: 8px; background: var(--surface); }
+    .pv-meta { font-family: var(--mono); font-size: 0.76rem; color: var(--muted); }
+    .pv-meta strong { color: var(--ink); }
+    .savings { font-family: var(--mono); font-size: 0.86rem; font-weight: 600; color: var(--green); }
+    .hidden { display: none; }
+    .content-section { background: var(--surface-card); border: 1px solid var(--line); border-radius: 16px; padding: 1.5rem; margin-bottom: 1.75rem; }
+    .content-section h2 { font-family: var(--serif); font-size: 1.75rem; font-weight: 400; margin-bottom: 0.6rem; }
+    .content-section h3 { font-size: 0.96rem; font-weight: 600; margin: 1.05rem 0 0.25rem; }
+    .content-section p { font-size: 0.92rem; color: var(--ink-soft); margin-bottom: 0.55rem; }
+    .related-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.85rem; margin-bottom: 2rem; }
+    .rel-card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 1rem 1.15rem; text-decoration: none; color: inherit; }
+    .rel-card:hover { border-color: var(--ink); }
+    .rel-card strong { display: block; font-family: var(--serif); font-size: 1.3rem; font-weight: 400; }
+    .rel-card span { font-size: 0.8rem; color: var(--muted); }
+    footer { border-top: 1px solid var(--line); padding: 1.5rem 0 2.5rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; font-size: 0.82rem; color: var(--muted); }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--ink); }
+    @media (max-width: 720px) { .controls, .preview-grid, .related-grid { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="head-inner">
+      <a class="brand" href="../tools.html">&larr; All Free Tools</a>
+      <div class="actions">
+        <button type="button" class="pill-btn" id="themeToggle">Dark Mode</button>
+        <a class="pill-btn" href="../index.html#contact">Hire Us</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="eyebrow">Media Utility &bull; HTML5 Canvas API &bull; 100% Offline</span>
+      <h1>Offline Image Compressor</h1>
+      <p class="lead">Shrink JPG, PNG, and WebP file sizes and resize dimensions directly in your browser. Zero uploads, zero watermarks, instant side-by-side comparison.</p>
+    </section>
+
+    <section class="card" aria-label="Image Compressor workspace">
+      <label class="drop-zone" id="dropZone" for="fileInput">
+        <strong>Click to choose an image or drag &amp; drop here</strong>
+        <span>Supports JPG, PNG, WebP — processed locally inside your browser</span>
+        <input id="fileInput" type="file" accept="image/jpeg,image/png,image/webp" class="hidden" />
+      </label>
+
+      <div class="controls">
+        <div class="field">
+          <label for="formatSel">Output Format</label>
+          <select id="formatSel">
+            <option value="image/webp">WebP (Smallest)</option>
+            <option value="image/jpeg">JPEG (Universal)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="qualityRange">Quality: <strong id="qualityVal">78%</strong></label>
+          <input id="qualityRange" type="range" min="20" max="95" value="78" />
+        </div>
+        <div class="field">
+          <label for="maxWidthSel">Max Width</label>
+          <select id="maxWidthSel">
+            <option value="0">Original Size</option>
+            <option value="1920">1920 px (Full HD)</option>
+            <option value="1280">1280 px (Web Hero)</option>
+            <option value="800">800 px (Thumb / Blog)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn btn-primary" id="btnDownload" disabled>Download Compressed Image</button>
+        <span class="savings" id="savingsMsg" role="status"></span>
+      </div>
+
+      <div class="preview-grid hidden" id="previewGrid">
+        <div class="pv-box">
+          <span class="pv-meta">Original: <strong id="origMeta">—</strong></span>
+          <img id="origImg" alt="Original uploaded image preview" />
+        </div>
+        <div class="pv-box">
+          <span class="pv-meta">Compressed: <strong id="compMeta">—</strong></span>
+          <img id="compImg" alt="Compressed output image preview" />
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <h2>Frequently Asked Questions</h2>
+      <h3>Are my images uploaded to any server?</h3>
+      <p>Never. Decoding, resizing, and re-encoding happen strictly inside your browser using the HTML5 Canvas API.</p>
+      <h3>WebP vs. JPEG — which should I pick?</h3>
+      <p>Pick <strong>WebP</strong> for websites and fast Core Web Vitals (often 25–35% smaller), or <strong>JPEG</strong> for universal compatibility with upload portals and forms.</p>
+    </section>
+
+    <h2 style="font-family:var(--mono);font-size:0.72rem;letter-spacing:0.09em;text-transform:uppercase;color:var(--muted);margin-bottom:0.85rem;">Related Free Tools</h2>
+    <section class="related-grid">
+      <a class="rel-card" href="upi-link-generator.html"><strong>UPI Link &amp; QR</strong><span>Create instant payment links &amp; PNG QRs &rarr;</span></a>
+      <a class="rel-card" href="json-formatter.html"><strong>JSON Formatter</strong><span>Beautify, minify &amp; validate JSON offline &rarr;</span></a>
+      <a class="rel-card" href="text-diff-checker.html"><strong>Text Diff Checker</strong><span>Compare two text blocks locally &rarr;</span></a>
+    </section>
+
+    <footer>
+      <span>&copy; 2027 Harsh Rawat &bull; Nexxxus Labs&reg;</span>
+      <div class="actions">
+        <a href="../index.html">Portfolio Home</a>
+        <a href="../tools.html">All Tools</a>
+        <a href="../privacy.html">Privacy Policy</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const themeToggle = document.getElementById('themeToggle');
+    const themeMeta = document.getElementById('themeColorMeta');
+    function syncTheme() {
+      const dark = document.documentElement.classList.contains('dark');
+      themeToggle.textContent = dark ? 'Light Paper' : 'Dark Mode';
+      themeMeta.setAttribute('content', dark ? '#111110' : '#f7f5f0');
+    }
+    themeToggle.addEventListener('click', () => {
+      const dark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('nexxxus_editorial_theme', dark ? 'dark' : 'light'); } catch (e) {}
+      syncTheme();
+    });
+    syncTheme();
+
+    const fileInput = document.getElementById('fileInput');
+    const dropZone = document.getElementById('dropZone');
+    const formatSel = document.getElementById('formatSel');
+    const qualityRange = document.getElementById('qualityRange');
+    const qualityVal = document.getElementById('qualityVal');
+    const maxWidthSel = document.getElementById('maxWidthSel');
+    const btnDownload = document.getElementById('btnDownload');
+    const savingsMsg = document.getElementById('savingsMsg');
+    const previewGrid = document.getElementById('previewGrid');
+    const origImg = document.getElementById('origImg');
+    const compImg = document.getElementById('compImg');
+    const origMeta = document.getElementById('origMeta');
+    const compMeta = document.getElementById('compMeta');
+
+    let sourceFile = null;
+    let sourceImage = null;
+    let origUrl = '';
+    let compUrl = '';
+    let compBlob = null;
+
+    function fmtBytes(b) {
+      if (b < 1024) return `${b} B`;
+      if (b < 1048576) return `${(b / 1024).toFixed(1)} KB`;
+      return `${(b / 1048576).toFixed(2)} MB`;
+    }
+
+    function compress() {
+      if (!sourceImage || !sourceFile) return;
+      const q = Number(qualityRange.value) / 100;
+      qualityVal.textContent = `${qualityRange.value}%`;
+      const mime = formatSel.value;
+      const maxW = Number(maxWidthSel.value);
+
+      let w = sourceImage.naturalWidth;
+      let h = sourceImage.naturalHeight;
+      if (maxW > 0 && w > maxW) {
+        h = Math.round(h * (maxW / w));
+        w = maxW;
+      }
+
+      const canvas = document.createElement('canvas');
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      if (mime === 'image/jpeg') {
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, w, h);
+      }
+      ctx.drawImage(sourceImage, 0, 0, w, h);
+
+      canvas.toBlob(blob => {
+        if (!blob) return;
+        if (compUrl) URL.revokeObjectURL(compUrl);
+        compBlob = blob;
+        compUrl = URL.createObjectURL(blob);
+        compImg.src = compUrl;
+        compMeta.textContent = `${fmtBytes(blob.size)} • ${w}×${h}`;
+        const pct = Math.round((1 - blob.size / sourceFile.size) * 100);
+        savingsMsg.textContent = pct >= 0
+          ? `Saved ${pct}% (${fmtBytes(sourceFile.size - blob.size)} smaller)`
+          : `Output is ${Math.abs(pct)}% larger — lower quality or switch to WebP`;
+        savingsMsg.style.color = pct >= 0 ? 'var(--green)' : 'var(--red)';
+        btnDownload.disabled = false;
+      }, mime, q);
+    }
+
+    function loadFile(file) {
+      if (!file || !file.type.startsWith('image/')) return;
+      sourceFile = file;
+      if (origUrl) URL.revokeObjectURL(origUrl);
+      origUrl = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        sourceImage = img;
+        origImg.src = origUrl;
+        origMeta.textContent = `${fmtBytes(file.size)} • ${img.naturalWidth}×${img.naturalHeight}`;
+        previewGrid.classList.remove('hidden');
+        compress();
+      };
+      img.src = origUrl;
+    }
+
+    fileInput.addEventListener('change', e => loadFile(e.target.files[0]));
+    ['dragenter', 'dragover'].forEach(ev => dropZone.addEventListener(ev, e => { e.preventDefault(); dropZone.classList.add('drag'); }));
+    ['dragleave', 'drop'].forEach(ev => dropZone.addEventListener(ev, e => { e.preventDefault(); dropZone.classList.remove('drag'); }));
+    dropZone.addEventListener('drop', e => { if (e.dataTransfer.files[0]) loadFile(e.dataTransfer.files[0]); });
+
+    qualityRange.addEventListener('input', compress);
+    formatSel.addEventListener('change', compress);
+    maxWidthSel.addEventListener('change', compress);
+
+    btnDownload.addEventListener('click', () => {
+      if (!compBlob || !sourceFile) return;
+      const ext = formatSel.value === 'image/webp' ? 'webp' : 'jpg';
+      const base = sourceFile.name.replace(/\.[^.]+$/, '');
+      const a = Object.assign(document.createElement('a'), { href: compUrl, download: `${base}-compressed.${ext}` });
+      document.body.appendChild(a); a.click(); a.remove();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6209231547925872"
+     crossorigin="anonymous"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Text &amp; JSON Diff Checker (Offline) — Nexxxus Labs®</title>
+  <meta name="description" content="Compare two text blocks, code snippets, or JSON configs line by line 100% offline in your browser. Instant added/removed highlights with zero uploads." />
+  <link rel="canonical" href="https://imharshrawat.github.io/tools/text-diff-checker.html" />
+  <meta property="og:title" content="Text & JSON Diff Checker (100% Offline) — Nexxxus Labs®" />
+  <meta property="og:description" content="Highlight added, removed, and unchanged lines locally with zero server uploads." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://imharshrawat.github.io/tools/text-diff-checker.html" />
+  <meta name="theme-color" content="#f7f5f0" id="themeColorMeta" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2318181b'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='28' fill='%23f7f5f0'%3ENL%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is my code or text sent to a server for comparison?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. The line-by-line diff runs completely inside your browser tab using JavaScript with zero network requests."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I ignore leading and trailing whitespace differences?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Enable the Ignore whitespace toggle to trim each line before comparing."
+        }
+      }
+    ]
+  }
+  </script>
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('nexxxus_editorial_theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f7f5f0; --surface: #efece4; --surface-card: #fcfbf8;
+      --ink: #18181b; --ink-soft: #3f3f46; --muted: #57534e;
+      --line: #ddd8cc; --line-strong: #c4beb0;
+      --add-bg: rgba(21, 128, 61, 0.13); --add-ink: #14532d;
+      --del-bg: rgba(185, 28, 28, 0.11); --del-ink: #7f1d1d;
+      --nav-bg: rgba(247, 245, 240, 0.92);
+      --serif: 'Instrument Serif', Georgia, Cambria, serif;
+      --sans: 'Inter', system-ui, -apple-system, sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+    html.dark {
+      color-scheme: dark;
+      --bg: #111110; --surface: #191917; --surface-card: #161614;
+      --ink: #f4f2ec; --ink-soft: #d6d3cb; --muted: #a8a29e;
+      --line: #2a2925; --line-strong: #3d3b35;
+      --add-bg: rgba(74, 222, 128, 0.15); --add-ink: #bbf7d0;
+      --del-bg: rgba(248, 113, 113, 0.16); --del-ink: #fecaca;
+      --nav-bg: rgba(17, 17, 16, 0.92);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--ink); font-family: var(--sans); line-height: 1.65; -webkit-font-smoothing: antialiased; transition: background-color 0.25s ease, color 0.25s ease; }
+    .container { max-width: 980px; margin: 0 auto; padding: 0 1.25rem; }
+    header { position: sticky; top: 0; z-index: 20; background: var(--nav-bg); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+    .head-inner { max-width: 1000px; margin: 0 auto; padding: 0.85rem 1.25rem; display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; }
+    .brand { text-decoration: none; color: var(--ink); font-weight: 700; font-size: 0.84rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.55rem; align-items: center; }
+    .pill-btn { font-family: var(--mono); font-size: 0.73rem; font-weight: 500; padding: 0.38rem 0.85rem; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface-card); color: var(--ink); text-decoration: none; cursor: pointer; white-space: nowrap; }
+    .pill-btn:hover { background: var(--surface); border-color: var(--ink); }
+    .hero { padding: 2.5rem 0 1.5rem; }
+    .eyebrow { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+    h1 { font-family: var(--serif); font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 400; line-height: 1.05; margin: 0.45rem 0 0.6rem; }
+    .lead { color: var(--muted); max-width: 62ch; font-size: 0.96rem; }
+    .card { background: var(--surface-card); border: 1px solid var(--line); border-radius: 16px; padding: 1.4rem; margin: 1.25rem 0 1.75rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    label.field-label { display: block; font-family: var(--mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-bottom: 0.35rem; }
+    textarea { width: 100%; min-height: 190px; background: var(--bg); border: 1px solid var(--line-strong); border-radius: 12px; padding: 0.85rem 1rem; font-family: var(--mono); font-size: 0.82rem; line-height: 1.5; color: var(--ink); resize: vertical; }
+    textarea:focus { outline: none; border-color: var(--ink); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; padding: 0.52rem 1.1rem; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font-family: inherit; font-size: 0.84rem; font-weight: 600; cursor: pointer; }
+    .btn-primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+    .stats { display: flex; flex-wrap: wrap; gap: 1rem; font-family: var(--mono); font-size: 0.78rem; color: var(--muted); margin: 1rem 0 0.6rem; }
+    .stats .add { color: var(--add-ink); font-weight: 700; }
+    .stats .del { color: var(--del-ink); font-weight: 700; }
+    .diff-out { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; font-family: var(--mono); font-size: 0.8rem; line-height: 1.55; }
+    .diff-line { padding: 0.2rem 0.85rem; white-space: pre-wrap; word-break: break-word; border-bottom: 1px solid var(--line); }
+    .diff-line:last-child { border-bottom: none; }
+    .diff-line.add { background: var(--add-bg); color: var(--add-ink); }
+    .diff-line.del { background: var(--del-bg); color: var(--del-ink); }
+    .diff-line.same { color: var(--muted); }
+    .content-section { background: var(--surface-card); border: 1px solid var(--line); border-radius: 16px; padding: 1.5rem; margin-bottom: 1.75rem; }
+    .content-section h2 { font-family: var(--serif); font-size: 1.75rem; font-weight: 400; margin-bottom: 0.6rem; }
+    .content-section h3 { font-size: 0.96rem; font-weight: 600; margin: 1.05rem 0 0.25rem; }
+    .content-section p { font-size: 0.92rem; color: var(--ink-soft); margin-bottom: 0.55rem; }
+    .related-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.85rem; margin-bottom: 2rem; }
+    .rel-card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 1rem 1.15rem; text-decoration: none; color: inherit; }
+    .rel-card:hover { border-color: var(--ink); }
+    .rel-card strong { display: block; font-family: var(--serif); font-size: 1.3rem; font-weight: 400; }
+    .rel-card span { font-size: 0.8rem; color: var(--muted); }
+    footer { border-top: 1px solid var(--line); padding: 1.5rem 0 2.5rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; font-size: 0.82rem; color: var(--muted); }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--ink); }
+    @media (max-width: 720px) { .grid-2, .related-grid { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="head-inner">
+      <a class="brand" href="../tools.html">&larr; All Free Tools</a>
+      <div class="actions">
+        <button type="button" class="pill-btn" id="themeToggle">Dark Mode</button>
+        <a class="pill-btn" href="../index.html#contact">Hire Us</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="eyebrow">Developer Utility &bull; Line-by-Line LCS Diff &bull; 100% Offline</span>
+      <h1>Text &amp; JSON Diff Checker</h1>
+      <p class="lead">Compare two text snippets, config files, or formatted JSON payloads locally and spot every added or removed line immediately.</p>
+    </section>
+
+    <section class="card" aria-label="Text Diff Checker workspace">
+      <div class="grid-2">
+        <div>
+          <label class="field-label" for="leftText">Original Text</label>
+          <textarea id="leftText" spellcheck="false" placeholder="Paste original version..."></textarea>
+        </div>
+        <div>
+          <label class="field-label" for="rightText">Modified Text</label>
+          <textarea id="rightText" spellcheck="false" placeholder="Paste updated version..."></textarea>
+        </div>
+      </div>
+
+      <div class="actions" style="margin-top: 1rem;">
+        <button type="button" class="btn btn-primary" id="btnDiff">Compare</button>
+        <button type="button" class="btn" id="btnSwap">Swap</button>
+        <button type="button" class="btn" id="btnSample">Load Sample</button>
+        <label style="display:inline-flex;align-items:center;gap:0.4rem;font-size:0.86rem;cursor:pointer;">
+          <input type="checkbox" id="chkTrim" style="accent-color:var(--ink);" /> Ignore whitespace
+        </label>
+      </div>
+
+      <div class="stats" id="diffStats"></div>
+      <div class="diff-out" id="diffOut"></div>
+    </section>
+
+    <section class="content-section">
+      <h2>Frequently Asked Questions</h2>
+      <h3>Is my code or text sent to any server?</h3>
+      <p>No. The comparison algorithm runs 100% inside your browser tab using JavaScript with safe text-node rendering.</p>
+      <h3>Best way to compare JSON?</h3>
+      <p>Format both JSON objects using our <a href="json-formatter.html" style="color:var(--ink);">JSON Formatter</a> first, then paste them here for crystal-clear line diffs.</p>
+    </section>
+
+    <h2 style="font-family:var(--mono);font-size:0.72rem;letter-spacing:0.09em;text-transform:uppercase;color:var(--muted);margin-bottom:0.85rem;">Related Free Tools</h2>
+    <section class="related-grid">
+      <a class="rel-card" href="json-formatter.html"><strong>JSON Formatter</strong><span>Beautify JSON before diffing &rarr;</span></a>
+      <a class="rel-card" href="regex-tester.html"><strong>Regex Tester</strong><span>Test JS patterns with live highlights &rarr;</span></a>
+      <a class="rel-card" href="base64-url-encoder.html"><strong>Base64 &amp; URL Encoder</strong><span>Encode &amp; decode strings offline &rarr;</span></a>
+    </section>
+
+    <footer>
+      <span>&copy; 2027 Harsh Rawat &bull; Nexxxus Labs&reg;</span>
+      <div class="actions">
+        <a href="../index.html">Portfolio Home</a>
+        <a href="../tools.html">All Tools</a>
+        <a href="../privacy.html">Privacy Policy</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const themeToggle = document.getElementById('themeToggle');
+    const themeMeta = document.getElementById('themeColorMeta');
+    function syncTheme() {
+      const dark = document.documentElement.classList.contains('dark');
+      themeToggle.textContent = dark ? 'Light Paper' : 'Dark Mode';
+      themeMeta.setAttribute('content', dark ? '#111110' : '#f7f5f0');
+    }
+    themeToggle.addEventListener('click', () => {
+      const dark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('nexxxus_editorial_theme', dark ? 'dark' : 'light'); } catch (e) {}
+      syncTheme();
+    });
+    syncTheme();
+
+    const leftEl = document.getElementById('leftText');
+    const rightEl = document.getElementById('rightText');
+    const chkTrim = document.getElementById('chkTrim');
+    const diffOut = document.getElementById('diffOut');
+    const diffStats = document.getElementById('diffStats');
+
+    function computeDiff(aLines, bLines, trim) {
+      const norm = s => (trim ? s.trim() : s);
+      const n = aLines.length;
+      const m = bLines.length;
+      const dp = Array.from({ length: n + 1 }, () => new Uint32Array(m + 1));
+      for (let i = n - 1; i >= 0; i--) {
+        for (let j = m - 1; j >= 0; j--) {
+          if (norm(aLines[i]) === norm(bLines[j])) dp[i][j] = dp[i + 1][j + 1] + 1;
+          else dp[i][j] = Math.max(dp[i + 1][j], dp[i][j + 1]);
+        }
+      }
+      const ops = [];
+      let i = 0, j = 0;
+      while (i < n && j < m) {
+        if (norm(aLines[i]) === norm(bLines[j])) { ops.push({ t: 'same', text: bLines[j] }); i++; j++; }
+        else if (dp[i + 1][j] >= dp[i][j + 1]) { ops.push({ t: 'del', text: aLines[i] }); i++; }
+        else { ops.push({ t: 'add', text: bLines[j] }); j++; }
+      }
+      while (i < n) ops.push({ t: 'del', text: aLines[i++] });
+      while (j < m) ops.push({ t: 'add', text: bLines[j++] });
+      return ops;
+    }
+
+    function run() {
+      const a = leftEl.value.split('\n');
+      const b = rightEl.value.split('\n');
+      diffOut.textContent = '';
+      if (a.length > 500 || b.length > 500) {
+        diffStats.textContent = 'Limit: max 500 lines per side for instant offline diffing.';
+        return;
+      }
+      const ops = computeDiff(a, b, chkTrim.checked);
+      let adds = 0, dels = 0, sames = 0;
+      const frag = document.createDocumentFragment();
+      for (const op of ops) {
+        if (op.t === 'add') adds++;
+        else if (op.t === 'del') dels++;
+        else sames++;
+        const row = document.createElement('div');
+        row.className = `diff-line ${op.t}`;
+        const prefix = op.t === 'add' ? '+ ' : op.t === 'del' ? '- ' : '  ';
+        row.textContent = prefix + op.text;
+        frag.appendChild(row);
+      }
+      diffOut.appendChild(frag);
+      diffStats.innerHTML = `<span class="add">+${adds} added</span><span class="del">-${dels} removed</span><span>${sames} unchanged</span>`;
+    }
+
+    function loadSample() {
+      leftEl.value = '{\n  "site": "imharshrawat.github.io",\n  "tools": 3,\n  "adsTxt": false,\n  "wave": "Wave 1"\n}';
+      rightEl.value = '{\n  "site": "imharshrawat.github.io",\n  "tools": 8,\n  "adsTxt": true,\n  "wave": "Wave 2",\n  "offline": true\n}';
+      run();
+    }
+
+    document.getElementById('btnDiff').addEventListener('click', run);
+    document.getElementById('btnSwap').addEventListener('click', () => {
+      const tmp = leftEl.value; leftEl.value = rightEl.value; rightEl.value = tmp; run();
+    });
+    document.getElementById('btnSample').addEventListener('click', loadSample);
+    chkTrim.addEventListener('change', run);
+    loadSample();
+  </script>
+</body>
+</html>

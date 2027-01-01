@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6209231547925872"
+     crossorigin="anonymous"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Regex Tester &amp; Playground (Offline JS) — Nexxxus Labs®</title>
+  <meta name="description" content="Test JavaScript regular expressions online or offline with live match highlighting, capture groups, flags toggles, and ready presets (email, Indian phone, URL)." />
+  <link rel="canonical" href="https://imharshrawat.github.io/tools/regex-tester.html" />
+  <meta property="og:title" content="JavaScript Regex Tester (100% Offline) — Nexxxus Labs®" />
+  <meta property="og:description" content="Live regex match highlighting, capture groups, and common pattern presets." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://imharshrawat.github.io/tools/regex-tester.html" />
+  <meta name="theme-color" content="#f7f5f0" id="themeColorMeta" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2318181b'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='28' fill='%23f7f5f0'%3ENL%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Which regex engine does this tester use?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It uses your browser's native JavaScript RegExp engine, so every match and capture group matches real JS/Node.js behavior."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What do the g, i, m, and s flags mean?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "g finds all matches, i ignores case, m lets ^ and $ match each line, and s lets the dot (.) match newline characters."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is my test string uploaded anywhere?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Regex evaluation and highlighting execute 100% locally inside your browser."
+        }
+      }
+    ]
+  }
+  </script>
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('nexxxus_editorial_theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f7f5f0; --surface: #efece4; --surface-card: #fcfbf8;
+      --ink: #18181b; --ink-soft: #3f3f46; --muted: #57534e;
+      --line: #ddd8cc; --line-strong: #c4beb0;
+      --green: #15803d; --red: #b91c1c;
+      --hl-bg: #fde68a; --hl-ink: #18181b;
+      --nav-bg: rgba(247, 245, 240, 0.92);
+      --serif: 'Instrument Serif', Georgia, Cambria, serif;
+      --sans: 'Inter', system-ui, -apple-system, sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+    html.dark {
+      color-scheme: dark;
+      --bg: #111110; --surface: #191917; --surface-card: #161614;
+      --ink: #f4f2ec; --ink-soft: #d6d3cb; --muted: #a8a29e;
+      --line: #2a2925; --line-strong: #3d3b35;
+      --green: #4ade80; --red: #fca5a5;
+      --hl-bg: #fbbf24; --hl-ink: #111110;
+      --nav-bg: rgba(17, 17, 16, 0.92);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--ink); font-family: var(--sans); line-height: 1.65; -webkit-font-smoothing: antialiased; transition: background-color 0.25s ease, color 0.25s ease; }
+    .container { max-width: 960px; margin: 0 auto; padding: 0 1.25rem; }
+    header { position: sticky; top: 0; z-index: 20; background: var(--nav-bg); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+    .head-inner { max-width: 1000px; margin: 0 auto; padding: 0.85rem 1.25rem; display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; }
+    .brand { text-decoration: none; color: var(--ink); font-weight: 700; font-size: 0.84rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.55rem; align-items: center; }
+    .pill-btn { font-family: var(--mono); font-size: 0.73rem; font-weight: 500; padding: 0.38rem 0.85rem; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface-card); color: var(--ink); text-decoration: none; cursor: pointer; white-space: nowrap; }
+    .pill-btn:hover { background: var(--surface); border-color: var(--ink); }
+    .hero { padding: 2.5rem 0 1.5rem; }
+    .eyebrow { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+    h1 { font-family: var(--serif); font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 400; line-height: 1.05; margin: 0.45rem 0 0.6rem; }
+    .lead { color: var(--muted); max-width: 62ch; font-size: 0.96rem; }
+    .card { background: var(--surface-card); border: 1px solid var(--line); border-radius: 16px; padding: 1.4rem; margin: 1.25rem 0 1.75rem; }
+    .presets { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; margin-bottom: 1rem; }
+    .pattern-row { display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap; margin-bottom: 0.85rem; }
+    .regex-box { flex: 1; min-width: 240px; display: flex; align-items: center; background: var(--bg); border: 1px solid var(--line-strong); border-radius: 10px; padding: 0 0.75rem; }
+    .regex-box span { font-family: var(--mono); color: var(--muted); font-size: 1rem; }
+    .regex-box input { flex: 1; border: none; background: transparent; padding: 0.65rem 0.45rem; font-family: var(--mono); font-size: 0.9rem; color: var(--ink); outline: none; }
+    .flags { display: flex; gap: 0.4rem; }
+    .flags label { display: inline-flex; align-items: center; gap: 0.25rem; font-family: var(--mono); font-size: 0.8rem; padding: 0.42rem 0.65rem; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); cursor: pointer; }
+    .flags input { accent-color: var(--ink); }
+    label.field-label { display: block; font-family: var(--mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin: 0.85rem 0 0.35rem; }
+    textarea { width: 100%; min-height: 140px; background: var(--bg); border: 1px solid var(--line-strong); border-radius: 12px; padding: 0.85rem 1rem; font-family: var(--mono); font-size: 0.84rem; line-height: 1.55; color: var(--ink); resize: vertical; }
+    textarea:focus { outline: none; border-color: var(--ink); }
+    .highlight-out { margin-top: 0.5rem; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 0.9rem 1rem; font-family: var(--mono); font-size: 0.84rem; line-height: 1.65; white-space: pre-wrap; word-break: break-word; min-height: 90px; }
+    mark { background: var(--hl-bg); color: var(--hl-ink); border-radius: 4px; padding: 0 2px; font-weight: 600; }
+    .status-msg { font-family: var(--mono); font-size: 0.78rem; margin-top: 0.65rem; }
+    .status-msg.ok { color: var(--green); }
+    .status-msg.err { color: var(--red); }
+    .match-list { margin-top: 0.85rem; display: flex; flex-direction: column; gap: 0.4rem; font-family: var(--mono); font-size: 0.78rem; color: var(--ink-soft); }
+    .match-item { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 0.45rem 0.75rem; }
+    .content-section { background: var(--surface-card); border: 1px solid var(--line); border-radius: 16px; padding: 1.5rem; margin-bottom: 1.75rem; }
+    .content-section h2 { font-family: var(--serif); font-size: 1.75rem; font-weight: 400; margin-bottom: 0.6rem; }
+    .content-section h3 { font-size: 0.96rem; font-weight: 600; margin: 1.05rem 0 0.25rem; }
+    .content-section p { font-size: 0.92rem; color: var(--ink-soft); margin-bottom: 0.55rem; }
+    .related-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.85rem; margin-bottom: 2rem; }
+    .rel-card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 1rem 1.15rem; text-decoration: none; color: inherit; }
+    .rel-card:hover { border-color: var(--ink); }
+    .rel-card strong { display: block; font-family: var(--serif); font-size: 1.3rem; font-weight: 400; }
+    .rel-card span { font-size: 0.8rem; color: var(--muted); }
+    footer { border-top: 1px solid var(--line); padding: 1.5rem 0 2.5rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; font-size: 0.82rem; color: var(--muted); }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--ink); }
+    @media (max-width: 720px) { .related-grid { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="head-inner">
+      <a class="brand" href="../tools.html">&larr; All Free Tools</a>
+      <div class="actions">
+        <button type="button" class="pill-btn" id="themeToggle">Dark Mode</button>
+        <a class="pill-btn" href="../index.html#contact">Hire Us</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="eyebrow">Developer Utility &bull; Native JS RegExp &bull; 100% Offline</span>
+      <h1>Regex Tester &amp; Playground</h1>
+      <p class="lead">Build and debug JavaScript regular expressions with instant safe highlighting, capture group breakdowns, flag toggles, and ready-to-use pattern presets.</p>
+    </section>
+
+    <section class="card" aria-label="Regex Tester workspace">
+      <div class="presets">
+        <span style="font-family:var(--mono);font-size:0.7rem;color:var(--muted);text-transform:uppercase;">Presets:</span>
+        <button type="button" class="pill-btn" data-preset="email">Email</button>
+        <button type="button" class="pill-btn" data-preset="phone">Indian Phone</button>
+        <button type="button" class="pill-btn" data-preset="url">URL</button>
+        <button type="button" class="pill-btn" data-preset="hex">Hex Color</button>
+        <button type="button" class="pill-btn" data-preset="upi">UPI ID</button>
+      </div>
+
+      <div class="pattern-row">
+        <div class="regex-box">
+          <span>/</span>
+          <input id="pattern" type="text" value="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}" aria-label="Regular expression pattern" />
+          <span>/</span>
+        </div>
+        <div class="flags" aria-label="Regex flags">
+          <label><input type="checkbox" value="g" checked /> g</label>
+          <label><input type="checkbox" value="i" /> i</label>
+          <label><input type="checkbox" value="m" /> m</label>
+          <label><input type="checkbox" value="s" /> s</label>
+        </div>
+      </div>
+
+      <label class="field-label" for="testText">Test String</label>
+      <textarea id="testText" spellcheck="false">Contact hello@nexxxuslabs.in or team@example.com for builds. Phone: +91 9876543210. UPI: demo@okaxis</textarea>
+
+      <label class="field-label">Highlighted Matches</label>
+      <div class="highlight-out" id="highlightOut"></div>
+      <div class="status-msg" id="regexStatus" role="status"></div>
+      <div class="match-list" id="matchList"></div>
+    </section>
+
+    <section class="content-section">
+      <h2>Quick Regex Flag Guide</h2>
+      <p>Use <strong>g</strong> (global) to find every match instead of stopping at the first, <strong>i</strong> for case-insensitive matching, <strong>m</strong> for multi-line <code>^</code> and <code>$</code> anchors, and <strong>s</strong> (dotAll) when <code>.</code> should cross line breaks.</p>
+      <h2>Frequently Asked Questions</h2>
+      <h3>Which regex engine does this tester use?</h3>
+      <p>It runs your browser's native JavaScript <code>RegExp</code> engine, matching Node.js and frontend behavior.</p>
+      <h3>Is my test text safe from XSS or server uploads?</h3>
+      <p>Yes. All rendering uses safe DOM text nodes (no raw HTML injection) and executes 100% locally in your browser.</p>
+    </section>
+
+    <h2 style="font-family:var(--mono);font-size:0.72rem;letter-spacing:0.09em;text-transform:uppercase;color:var(--muted);margin-bottom:0.85rem;">Related Free Tools</h2>
+    <section class="related-grid">
+      <a class="rel-card" href="text-diff-checker.html"><strong>Text Diff Checker</strong><span>Compare two text or JSON snippets locally &rarr;</span></a>
+      <a class="rel-card" href="json-formatter.html"><strong>JSON Formatter</strong><span>Format, minify &amp; validate JSON offline &rarr;</span></a>
+      <a class="rel-card" href="base64-url-encoder.html"><strong>Base64 &amp; URL Encoder</strong><span>Encode &amp; decode strings safely &rarr;</span></a>
+    </section>
+
+    <footer>
+      <span>&copy; 2027 Harsh Rawat &bull; Nexxxus Labs&reg;</span>
+      <div class="actions">
+        <a href="../index.html">Portfolio Home</a>
+        <a href="../tools.html">All Tools</a>
+        <a href="../privacy.html">Privacy Policy</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const themeToggle = document.getElementById('themeToggle');
+    const themeMeta = document.getElementById('themeColorMeta');
+    function syncTheme() {
+      const dark = document.documentElement.classList.contains('dark');
+      themeToggle.textContent = dark ? 'Light Paper' : 'Dark Mode';
+      themeMeta.setAttribute('content', dark ? '#111110' : '#f7f5f0');
+    }
+    themeToggle.addEventListener('click', () => {
+      const dark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('nexxxus_editorial_theme', dark ? 'dark' : 'light'); } catch (e) {}
+      syncTheme();
+    });
+    syncTheme();
+
+    const patEl = document.getElementById('pattern');
+    const textEl = document.getElementById('testText');
+    const outEl = document.getElementById('highlightOut');
+    const statusEl = document.getElementById('regexStatus');
+    const listEl = document.getElementById('matchList');
+    const flagInputs = Array.from(document.querySelectorAll('.flags input'));
+
+    const PRESETS = {
+      email: { p: '[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}', t: 'Contact hello@nexxxuslabs.in or team@example.com for builds.' },
+      phone: { p: '(?:\\+91[\\s-]?)?[6-9]\\d{9}', t: 'Call +91 9876543210 or 9123456789 (not 12345).' },
+      url: { p: 'https?:\\/\\/[^\\s]+', t: 'Visit https://imharshrawat.github.io/tools.html and http://example.com' },
+      hex: { p: '#(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{3})\\b', t: 'Paper #f7f5f0, ink #18181b, short #fff, invalid #zzzzzz.' },
+      upi: { p: '[a-zA-Z0-9._-]{2,}@[a-zA-Z]{2,}', t: 'UPI IDs: studio@okaxis, pay.harsh@ybl, 9876543210@upi' }
+    };
+
+    function run() {
+      outEl.textContent = '';
+      listEl.textContent = '';
+      const pat = patEl.value;
+      const str = textEl.value;
+      const flags = flagInputs.filter(c => c.checked).map(c => c.value).join('');
+      if (!pat) {
+        outEl.textContent = str;
+        statusEl.className = 'status-msg';
+        statusEl.textContent = 'Enter a regex pattern above.';
+        return;
+      }
+      let re;
+      try {
+        re = new RegExp(pat, flags);
+      } catch (err) {
+        outEl.textContent = str;
+        statusEl.className = 'status-msg err';
+        statusEl.textContent = 'Invalid regex: ' + err.message;
+        return;
+      }
+
+      const matches = [];
+      let m;
+      const MAX_MATCHES = 200;
+      if (re.global) {
+        while ((m = re.exec(str)) !== null && matches.length < MAX_MATCHES) {
+          matches.push({ text: m[0], index: m.index, groups: m.slice(1) });
+          if (m[0].length === 0) re.lastIndex++;
+        }
+      } else {
+        m = re.exec(str);
+        if (m) matches.push({ text: m[0], index: m.index, groups: m.slice(1) });
+      }
+
+      let cursor = 0;
+      const frag = document.createDocumentFragment();
+      for (const hit of matches) {
+        if (hit.index > cursor) frag.appendChild(document.createTextNode(str.slice(cursor, hit.index)));
+        const mk = document.createElement('mark');
+        mk.textContent = hit.text || '∅';
+        frag.appendChild(mk);
+        cursor = hit.index + hit.text.length;
+      }
+      if (cursor < str.length) frag.appendChild(document.createTextNode(str.slice(cursor)));
+      outEl.appendChild(frag);
+
+      statusEl.className = 'status-msg ok';
+      statusEl.textContent = `${matches.length} match${matches.length === 1 ? '' : 'es'} found with /${flags}/`;
+
+      matches.slice(0, 12).forEach((hit, idx) => {
+        const div = document.createElement('div');
+        div.className = 'match-item';
+        const grp = hit.groups.length ? ` | groups: [${hit.groups.map(g => g ?? 'undefined').join(', ')}]` : '';
+        div.textContent = `#${idx + 1} @ index ${hit.index}: "${hit.text}"${grp}`;
+        listEl.appendChild(div);
+      });
+    }
+
+    document.querySelectorAll('[data-preset]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const pr = PRESETS[btn.dataset.preset];
+        patEl.value = pr.p;
+        textEl.value = pr.t;
+        run();
+      });
+    });
+    patEl.addEventListener('input', run);
+    textEl.addEventListener('input', run);
+    flagInputs.forEach(c => c.addEventListener('change', run));
+    run();
+  </script>
+</body>
+</html>
