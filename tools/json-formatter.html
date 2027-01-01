@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6209231547925872"
+     crossorigin="anonymous"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <title>JSON Formatter &amp; Validator (Offline, No Upload) — Nexxxus Labs®</title>
+  <meta name="description" content="Format, beautify, minify, validate, and download JSON 100% offline inside your browser. Zero server uploads, instant syntax error hints, and dark mode." />
+  <link rel="canonical" href="https://imharshrawat.github.io/tools/json-formatter.html" />
+  <meta property="og:title" content="JSON Formatter & Validator (100% Offline) — Nexxxus Labs®" />
+  <meta property="og:description" content="Beautify, minify, and validate JSON locally with zero server uploads." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://imharshrawat.github.io/tools/json-formatter.html" />
+  <meta name="theme-color" content="#f7f5f0" id="themeColorMeta" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2318181b'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='28' fill='%23f7f5f0'%3ENL%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is my JSON data uploaded to any server?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Parsing, formatting, minifying, and validation run 100% locally in your browser using native JSON.parse() and JSON.stringify(). Zero payloads leave your device."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I switch between 2-space and 4-space indentation?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Use Format (2 spaces) for compact readable configs or Format (4 spaces) for deeper nested API responses, or click Minify for single-line output."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does this tool catch trailing commas and missing quotes?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Invalid syntax triggers an immediate error message showing the browser's exact parser error and character position hint when available."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I download the formatted JSON as a file?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Click Download .json to save the current editor contents directly from your browser without any network request."
+        }
+      }
+    ]
+  }
+  </script>
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('nexxxus_editorial_theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f7f5f0; --surface: #efece4; --surface-card: #fcfbf8;
+      --ink: #18181b; --ink-soft: #3f3f46; --muted: #57534e;
+      --line: #ddd8cc; --line-strong: #c4beb0;
+      --green: #15803d; --green-bg: rgba(21, 128, 61, 0.1); --green-line: rgba(21, 128, 61, 0.28);
+      --blue: #0369a1; --blue-bg: rgba(3, 105, 161, 0.08); --blue-line: rgba(3, 105, 161, 0.25);
+      --red: #b91c1c;
+      --nav-bg: rgba(247, 245, 240, 0.92);
+      --serif: 'Instrument Serif', Georgia, Cambria, serif;
+      --sans: 'Inter', system-ui, -apple-system, sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+    html.dark {
+      color-scheme: dark;
+      --bg: #111110; --surface: #191917; --surface-card: #161614;
+      --ink: #f4f2ec; --ink-soft: #d6d3cb; --muted: #a8a29e;
+      --line: #2a2925; --line-strong: #3d3b35;
+      --green: #4ade80; --green-bg: rgba(74, 222, 128, 0.1); --green-line: rgba(74, 222, 128, 0.3);
+      --blue: #7dd3fc; --blue-bg: rgba(56, 189, 248, 0.1); --blue-line: rgba(56, 189, 248, 0.28);
+      --red: #fca5a5;
+      --nav-bg: rgba(17, 17, 16, 0.92);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--ink); font-family: var(--sans); line-height: 1.65; -webkit-font-smoothing: antialiased; transition: background-color 0.25s ease, color 0.25s ease; }
+    .container { max-width: 960px; margin: 0 auto; padding: 0 1.25rem; }
+    header { position: sticky; top: 0; z-index: 20; background: var(--nav-bg); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+    .head-inner { max-width: 1000px; margin: 0 auto; padding: 0.85rem 1.25rem; display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; }
+    .brand { text-decoration: none; color: var(--ink); font-weight: 700; font-size: 0.84rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.55rem; align-items: center; }
+    .pill-btn { font-family: var(--mono); font-size: 0.73rem; font-weight: 500; padding: 0.38rem 0.85rem; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface-card); color: var(--ink); text-decoration: none; cursor: pointer; white-space: nowrap; }
+    .pill-btn:hover { background: var(--surface); border-color: var(--ink); }
+    .hero { padding: 2.5rem 0 1.5rem; }
+    .eyebrow { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+    h1 { font-family: var(--serif); font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 400; line-height: 1.05; margin: 0.45rem 0 0.6rem; text-wrap: balance; }
+    .lead { color: var(--muted); max-width: 62ch; font-size: 0.96rem; }
+    .tool-card { background: var(--surface-card); border: 1px solid var(--line); border-radius: 16px; padding: 1.5rem; margin: 1.25rem 0 2rem; }
+    .presets { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; margin-bottom: 0.85rem; }
+    .preset-label { font-family: var(--mono); font-size: 0.7rem; color: var(--muted); text-transform: uppercase; margin-right: 0.2rem; }
+    label.field-label { display: block; font-family: var(--mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-bottom: 0.35rem; }
+    textarea { width: 100%; min-height: 270px; background: var(--bg); border: 1px solid var(--line-strong); border-radius: 12px; padding: 0.9rem 1rem; font-family: var(--mono); font-size: 0.83rem; line-height: 1.55; color: var(--ink); resize: vertical; tab-size: 2; }
+    textarea:focus { outline: none; border-color: var(--ink); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; min-inline-size: 40px; min-block-size: 38px; padding: 0.5rem 1.05rem; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font-family: inherit; font-size: 0.84rem; font-weight: 600; text-decoration: none; cursor: pointer; }
+    .btn:hover { border-color: var(--ink); }
+    .btn-primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+    .btn-primary:hover { opacity: 0.88; }
+    .stats { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 0.9rem; padding-top: 0.85rem; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 0.75rem; color: var(--muted); }
+    .stats strong { color: var(--ink); }
+    .status-msg { font-family: var(--mono); font-size: 0.78rem; margin-top: 0.7rem; min-height: 1.2em; }
+    .status-msg.ok { color: var(--green); }
+    .status-msg.err { color: var(--red); }
+    .copy-wrap { position: relative; display: inline-flex; align-items: center; gap: 0.45rem; }
+    .copy-tip { font-family: var(--mono); font-size: 0.74rem; color: var(--green); opacity: 0; transition: opacity 0.15s ease; }
+    .copy-tip.show { opacity: 1; }
+    .copy-tip.fail { color: var(--red); }
+    .content-section { background: var(--surface-card); border: 1px solid var(--line); border-radius: 16px; padding: 1.5rem; margin-bottom: 1.75rem; }
+    .content-section h2 { font-family: var(--serif); font-size: 1.75rem; font-weight: 400; margin-bottom: 0.65rem; }
+    .content-section h3 { font-family: var(--sans); font-size: 0.96rem; font-weight: 600; margin: 1.15rem 0 0.25rem; }
+    .content-section p, .content-section li { font-size: 0.92rem; color: var(--ink-soft); margin-bottom: 0.55rem; }
+    .content-section ul { padding-left: 1.2rem; }
+    .related-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.85rem; margin-bottom: 2rem; }
+    .rel-card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 1rem 1.15rem; text-decoration: none; color: inherit; }
+    .rel-card:hover { border-color: var(--ink); }
+    .rel-card strong { display: block; font-family: var(--serif); font-size: 1.35rem; font-weight: 400; }
+    .rel-card span { font-size: 0.82rem; color: var(--muted); }
+    footer { border-top: 1px solid var(--line); padding: 1.5rem 0 2.5rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; font-size: 0.82rem; color: var(--muted); }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--ink); }
+    @media (max-width: 600px) { .related-grid { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="head-inner">
+      <a class="brand" href="../tools.html">&larr; All Free Tools</a>
+      <div class="actions">
+        <button type="button" class="pill-btn" id="themeToggle">Dark Mode</button>
+        <a class="pill-btn" href="../index.html#contact">Hire Us</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="eyebrow">Developer Utility &bull; 100% Client-Side &bull; Zero Uploads</span>
+      <h1>JSON Formatter &amp; Validator</h1>
+      <p class="lead">Beautify, minify, validate, and download JSON payloads directly inside your browser. Safe for sensitive API responses and config files because nothing is sent over the network.</p>
+    </section>
+
+    <section class="tool-card" aria-label="JSON Formatter workspace">
+      <div class="presets">
+        <span class="preset-label">Samples:</span>
+        <button type="button" class="pill-btn" data-preset="studio">Studio Config</button>
+        <button type="button" class="pill-btn" data-preset="api">API Response</button>
+        <button type="button" class="pill-btn" data-preset="broken">Broken JSON</button>
+      </div>
+
+      <label class="field-label" for="jsonInput">Paste or type JSON</label>
+      <textarea id="jsonInput" spellcheck="false" placeholder='{"studio":"Nexxxus Labs","tools":["UPI QR","JSON Formatter","Password Gen"],"offline":true}'></textarea>
+
+      <div class="actions" style="margin-top: 0.9rem;">
+        <button type="button" class="btn btn-primary" id="btnFormat2">Format (2 spaces)</button>
+        <button type="button" class="btn" id="btnFormat4">Format (4 spaces)</button>
+        <button type="button" class="btn" id="btnMinify">Minify</button>
+        <button type="button" class="btn" id="btnValidate">Validate</button>
+        <button type="button" class="btn" id="btnDownload">Download .json</button>
+        <span class="copy-wrap">
+          <button type="button" class="btn" id="btnCopy">Copy</button>
+          <span class="copy-tip" id="copyTip" role="status"></span>
+        </span>
+        <button type="button" class="btn" id="btnClear">Clear</button>
+      </div>
+
+      <div class="status-msg" id="jsonStatus" role="status"></div>
+
+      <div class="stats" id="jsonStats">
+        <span>Bytes: <strong id="statBytes">0</strong></span>
+        <span>Lines: <strong id="statLines">0</strong></span>
+        <span>Top-level keys/items: <strong id="statKeys">—</strong></span>
+        <span>Type: <strong id="statType">—</strong></span>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <h2>How to Use This Offline JSON Formatter</h2>
+      <p>Paste any raw JSON string into the editor above and choose <strong>Format (2 spaces)</strong>, <strong>Format (4 spaces)</strong>, or <strong>Minify</strong>. Every action automatically validates the syntax first so you immediately catch missing quotes, unescaped newlines, or trailing commas.</p>
+      <ul>
+        <li><strong>Privacy by default:</strong> Unlike server-backed formatters, Nexxxus Labs runs native browser <code>JSON.parse()</code> locally. Tokens, webhook payloads, and customer objects never leave your machine.</li>
+        <li><strong>Quick error diagnosis:</strong> When parsing fails, the validator displays the exact syntax error message and character offset so you can jump straight to the problem line.</li>
+        <li><strong>Export in one click:</strong> Click <strong>Download .json</strong> to save clean formatted output as a local file.</li>
+      </ul>
+
+      <h2>Frequently Asked Questions</h2>
+      <h3>Is my JSON data uploaded to any server?</h3>
+      <p>No. Formatting, minifying, and validation run 100% locally in your browser with zero network requests.</p>
+
+      <h3>Can I switch between 2-space and 4-space indentation?</h3>
+      <p>Yes. Pick 2 spaces for compact config files or 4 spaces for deeply nested API responses, or minify into a single line.</p>
+
+      <h3>Why did my JSON fail with a trailing comma error?</h3>
+      <p>Standard JSON (RFC 8259) does not allow commas after the final property in an object or last element in an array, nor single quotes around keys.</p>
+    </section>
+
+    <h2 style="font-family:var(--mono);font-size:0.72rem;letter-spacing:0.09em;text-transform:uppercase;color:var(--muted);margin-bottom:0.85rem;">Related Free Tools</h2>
+    <section class="related-grid">
+      <a class="rel-card" href="password-generator.html">
+        <strong>Password &amp; Passphrase Generator</strong>
+        <span>Generate random secrets with entropy &amp; crack-time stats &rarr;</span>
+      </a>
+      <a class="rel-card" href="upi-link-generator.html">
+        <strong>UPI Payment Link &amp; QR Generator</strong>
+        <span>Create instant upi://pay links &amp; downloadable QR PNGs &rarr;</span>
+      </a>
+    </section>
+
+    <footer>
+      <span>&copy; 2027 Harsh Rawat &bull; Nexxxus Labs&reg;</span>
+      <div class="actions">
+        <a href="../index.html">Portfolio Home</a>
+        <a href="../tools.html">All Tools</a>
+        <a href="../privacy.html">Privacy Policy</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const themeToggle = document.getElementById('themeToggle');
+    const themeMeta = document.getElementById('themeColorMeta');
+    function syncTheme() {
+      const dark = document.documentElement.classList.contains('dark');
+      themeToggle.textContent = dark ? 'Light Paper' : 'Dark Mode';
+      themeMeta.setAttribute('content', dark ? '#111110' : '#f7f5f0');
+    }
+    themeToggle.addEventListener('click', () => {
+      const dark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('nexxxus_editorial_theme', dark ? 'dark' : 'light'); } catch (e) {}
+      syncTheme();
+    });
+    syncTheme();
+
+    const jsonInput = document.getElementById('jsonInput');
+    const jsonStatus = document.getElementById('jsonStatus');
+    const statBytes = document.getElementById('statBytes');
+    const statLines = document.getElementById('statLines');
+    const statKeys = document.getElementById('statKeys');
+    const statType = document.getElementById('statType');
+    const copyTip = document.getElementById('copyTip');
+    let tipTimer = null;
+    let lastMsg = '';
+
+    function showCopyTip(ok) {
+      clearTimeout(tipTimer);
+      let msg = ok ? 'Copied' : 'Copy failed';
+      if (msg === lastMsg) msg += '\u00A0';
+      lastMsg = msg;
+      copyTip.textContent = msg;
+      copyTip.className = 'copy-tip show' + (ok ? '' : ' fail');
+      tipTimer = setTimeout(() => { copyTip.className = 'copy-tip'; copyTip.textContent = ''; }, 2000);
+    }
+
+    function legacyCopy(text) {
+      const prev = document.activeElement;
+      const ta = Object.assign(document.createElement('textarea'), { value: text });
+      ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;inset-block-start:0;opacity:0';
+      document.body.append(ta); ta.select();
+      try { return document.execCommand('copy'); } finally { ta.remove(); prev?.focus({ preventScroll: true }); }
+    }
+
+    function updateStats(parsed = null) {
+      const val = jsonInput.value;
+      statBytes.textContent = String(new Blob([val]).size);
+      statLines.textContent = val ? String(val.split('\n').length) : '0';
+      if (parsed === null && val.trim()) {
+        try { parsed = JSON.parse(val); } catch (e) { parsed = undefined; }
+      }
+      if (parsed === undefined || !val.trim()) {
+        statKeys.textContent = '—';
+        statType.textContent = val.trim() ? 'Invalid' : '—';
+      } else if (Array.isArray(parsed)) {
+        statKeys.textContent = String(parsed.length);
+        statType.textContent = 'Array';
+      } else if (parsed && typeof parsed === 'object') {
+        statKeys.textContent = String(Object.keys(parsed).length);
+        statType.textContent = 'Object';
+      } else {
+        statKeys.textContent = '1';
+        statType.textContent = typeof parsed;
+      }
+    }
+
+    function runParse(mode) {
+      const raw = jsonInput.value.trim();
+      if (!raw) {
+        jsonStatus.className = 'status-msg err';
+        jsonStatus.textContent = 'Paste some JSON first.';
+        updateStats();
+        return;
+      }
+      try {
+        const parsed = JSON.parse(raw);
+        if (mode === 2) jsonInput.value = JSON.stringify(parsed, null, 2);
+        else if (mode === 4) jsonInput.value = JSON.stringify(parsed, null, 4);
+        else if (mode === 'min') jsonInput.value = JSON.stringify(parsed);
+        jsonStatus.className = 'status-msg ok';
+        jsonStatus.textContent = mode === 'val' ? 'Valid JSON!' : mode === 'min' ? 'Valid JSON minified.' : `Valid JSON formatted (${mode} spaces).`;
+        updateStats(parsed);
+      } catch (err) {
+        let hint = '';
+        const m = String(err.message).match(/position\s+(\d+)/i);
+        if (m) {
+          const pos = Number(m[1]);
+          const before = raw.slice(0, pos).split('\n');
+          hint = ` (around line ${before.length}, col ${before[before.length - 1].length + 1})`;
+        }
+        jsonStatus.className = 'status-msg err';
+        jsonStatus.textContent = 'Invalid JSON: ' + err.message + hint;
+        updateStats(undefined);
+      }
+    }
+
+    const PRESETS = {
+      studio: JSON.stringify({
+        studio: 'Nexxxus Labs',
+        founder: 'Harsh Rawat',
+        offline: true,
+        tools: ['UPI Link & QR Generator', 'JSON Formatter', 'Password Generator'],
+        contact: { website: 'https://imharshrawat.github.io/' }
+      }),
+      api: JSON.stringify({
+        status: 'ok', count: 2,
+        items: [
+          { id: 't1', slug: 'upi-link-generator', category: 'payments' },
+          { id: 't2', slug: 'json-formatter', category: 'developer' }
+        ]
+      }),
+      broken: '{\n  "name": "Example",\n  "trailing": true,\n}'
+    };
+
+    document.querySelectorAll('[data-preset]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        jsonInput.value = PRESETS[btn.dataset.preset];
+        runParse(btn.dataset.preset === 'broken' ? 'val' : 2);
+      });
+    });
+
+    document.getElementById('btnFormat2').addEventListener('click', () => runParse(2));
+    document.getElementById('btnFormat4').addEventListener('click', () => runParse(4));
+    document.getElementById('btnMinify').addEventListener('click', () => runParse('min'));
+    document.getElementById('btnValidate').addEventListener('click', () => runParse('val'));
+    document.getElementById('btnClear').addEventListener('click', () => {
+      jsonInput.value = ''; jsonStatus.textContent = ''; updateStats();
+    });
+    document.getElementById('btnDownload').addEventListener('click', () => {
+      if (!jsonInput.value.trim()) {
+        jsonStatus.className = 'status-msg err'; jsonStatus.textContent = 'Nothing to download yet.'; return;
+      }
+      const blob = new Blob([jsonInput.value], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = Object.assign(document.createElement('a'), { href: url, download: 'formatted.json' });
+      document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+      jsonStatus.className = 'status-msg ok'; jsonStatus.textContent = 'Downloaded formatted.json.';
+    });
+    document.getElementById('btnCopy').addEventListener('click', async () => {
+      const text = jsonInput.value;
+      if (!text.trim()) return;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text); showCopyTip(true); return;
+        }
+      } catch (e) {}
+      showCopyTip(legacyCopy(text));
+    });
+    jsonInput.addEventListener('input', () => updateStats());
+    updateStats();
+  </script>
+</body>
+</html>
