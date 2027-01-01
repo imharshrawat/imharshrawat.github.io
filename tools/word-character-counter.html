@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6209231547925872"
+     crossorigin="anonymous"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Word Counter &amp; Reel Script Timer — Nexxxus Labs®</title>
+  <meta name="description" content="Count words, characters, sentences, and estimate Hinglish/English Reel &amp; YouTube voiceover duration (120/150/180 WPM) 100% offline in your browser." />
+  <link rel="canonical" href="https://imharshrawat.github.io/tools/word-character-counter.html" />
+  <meta property="og:title" content="Word Counter & Voiceover Script Timer — Nexxxus Labs®" />
+  <meta property="og:description" content="Count words and check if your Reel or Short script hits the 35–60s sweet spot." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://imharshrawat.github.io/tools/word-character-counter.html" />
+  <meta name="theme-color" content="#f7f5f0" id="themeColorMeta" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2318181b'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='28' fill='%23f7f5f0'%3ENL%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How many words fit in a 45–60 second Instagram Reel or YouTube Short?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "At a brisk creator pace (150–170 words per minute), roughly 110–160 words fill a 45–60 second Reel or Short."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is my script saved or uploaded anywhere?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Word counting and timing run 100% locally inside your browser tab."
+        }
+      }
+    ]
+  }
+  </script>
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('nexxxus_editorial_theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f7f5f0; --surface: #efece4; --surface-card: #fcfbf8;
+      --ink: #18181b; --ink-soft: #3f3f46; --muted: #57534e;
+      --line: #ddd8cc; --line-strong: #c4beb0;
+      --green: #15803d; --green-bg: rgba(21, 128, 61, 0.1); --amber: #b45309; --red: #b91c1c;
+      --nav-bg: rgba(247, 245, 240, 0.92);
+      --serif: 'Instrument Serif', Georgia, Cambria, serif;
+      --sans: 'Inter', system-ui, -apple-system, sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+    html.dark {
+      color-scheme: dark;
+      --bg: #111110; --surface: #191917; --surface-card: #161614;
+      --ink: #f4f2ec; --ink-soft: #d6d3cb; --muted: #a8a29e;
+      --line: #2a2925; --line-strong: #3d3b35;
+      --green: #4ade80; --green-bg: rgba(74, 222, 128, 0.1); --amber: #fbbf24; --red: #fca5a5;
+      --nav-bg: rgba(17, 17, 16, 0.92);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--ink); font-family: var(--sans); line-height: 1.65; -webkit-font-smoothing: antialiased; transition: background-color 0.25s ease, color 0.25s ease; }
+    .container { max-width: 920px; margin: 0 auto; padding: 0 1.25rem; }
+    header { position: sticky; top: 0; z-index: 20; background: var(--nav-bg); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+    .head-inner { max-width: 1000px; margin: 0 auto; padding: 0.85rem 1.25rem; display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; }
+    .brand { text-decoration: none; color: var(--ink); font-weight: 700; font-size: 0.84rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.55rem; align-items: center; }
+    .pill-btn { font-family: var(--mono); font-size: 0.73rem; font-weight: 500; padding: 0.38rem 0.85rem; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface-card); color: var(--ink); text-decoration: none; cursor: pointer; white-space: nowrap; }
+    .pill-btn.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+    .hero { padding: 2.5rem 0 1.5rem; }
+    .eyebrow { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+    h1 { font-family: var(--serif); font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 400; line-height: 1.05; margin: 0.45rem 0 0.6rem; }
+    .lead { color: var(--muted); max-width: 62ch; font-size: 0.96rem; }
+    .card { background: var(--surface-card); border: 1px solid var(--line); border-radius: 16px; padding: 1.5rem; margin: 1.25rem 0 1.75rem; }
+    .metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem; margin-bottom: 1.1rem; }
+    .m-box { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 0.85rem; }
+    .m-box.hi { background: var(--green-bg); border-color: var(--green); }
+    .m-label { font-family: var(--mono); font-size: 0.68rem; text-transform: uppercase; color: var(--muted); }
+    .m-val { font-family: var(--mono); font-size: 1.35rem; font-weight: 700; margin-top: 0.2rem; }
+    textarea { width: 100%; min-height: 230px; background: var(--bg); border: 1px solid var(--line-strong); border-radius: 12px; padding: 0.9rem 1rem; font-family: var(--sans); font-size: 0.94rem; line-height: 1.6; color: var(--ink); resize: vertical; }
+    textarea:focus { outline: none; border-color: var(--ink); }
+    .pace-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 0.95rem 0; font-family: var(--mono); font-size: 0.74rem; color: var(--muted); }
+    .target-note { font-family: var(--mono); font-size: 0.78rem; margin-top: 0.6rem; }
+    .content-section { background: var(--surface-card); border: 1px solid var(--line); border-radius: 16px; padding: 1.5rem; margin-bottom: 1.75rem; }
+    .content-section h2 { font-family: var(--serif); font-size: 1.75rem; font-weight: 400; margin-bottom: 0.6rem; }
+    .content-section h3 { font-size: 0.96rem; font-weight: 600; margin: 1.05rem 0 0.25rem; }
+    .content-section p { font-size: 0.92rem; color: var(--ink-soft); margin-bottom: 0.55rem; }
+    .related-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.85rem; margin-bottom: 2rem; }
+    .rel-card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 1rem 1.15rem; text-decoration: none; color: inherit; }
+    .rel-card:hover { border-color: var(--ink); }
+    .rel-card strong { display: block; font-family: var(--serif); font-size: 1.3rem; font-weight: 400; }
+    .rel-card span { font-size: 0.8rem; color: var(--muted); }
+    footer { border-top: 1px solid var(--line); padding: 1.5rem 0 2.5rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; font-size: 0.82rem; color: var(--muted); }
+    footer a { color: var(--muted); text-decoration: none; }
+    @media (max-width: 720px) { .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); } .related-grid { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="head-inner">
+      <a class="brand" href="../tools.html">&larr; All Free Tools</a>
+      <div class="actions">
+        <button type="button" class="pill-btn" id="themeToggle">Dark Mode</button>
+        <a class="pill-btn" href="../index.html#contact">Hire Us</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="eyebrow">Creator Utility &bull; Script Timing &bull; 100% Offline</span>
+      <h1>Word Counter &amp; Script Timer</h1>
+      <p class="lead">Count words, characters, sentences, and paragraphs — and estimate exact voiceover duration for Instagram Reels, YouTube Shorts, and long-form scripts.</p>
+    </section>
+
+    <section class="card" aria-label="Word Counter and Script Timer workspace">
+      <div class="metrics">
+        <div class="m-box"><div class="m-label">Words</div><div class="m-val" id="mWords">0</div></div>
+        <div class="m-box"><div class="m-label">Characters</div><div class="m-val" id="mChars">0</div></div>
+        <div class="m-box"><div class="m-label">Sentences</div><div class="m-val" id="mSent">0</div></div>
+        <div class="m-box hi"><div class="m-label">Est. VO Time</div><div class="m-val" id="mTime">0s</div></div>
+      </div>
+
+      <textarea id="scriptEl" placeholder="Paste your Hinglish or English Reel/YouTube script here to check speaking duration..."></textarea>
+
+      <div class="pace-row">
+        <span>SPEAKING PACE:</span>
+        <button type="button" class="pill-btn" data-wpm="125">Slow (125 WPM)</button>
+        <button type="button" class="pill-btn active" data-wpm="150">Normal (150 WPM)</button>
+        <button type="button" class="pill-btn" data-wpm="175">Reels Fast (175 WPM)</button>
+        <button type="button" class="pill-btn" id="btnClear">Clear</button>
+      </div>
+      <div class="target-note" id="targetNote" role="status"></div>
+    </section>
+
+    <section class="content-section">
+      <h2>Frequently Asked Questions</h2>
+      <h3>How many words fit in a 45–60 second Reel?</h3>
+      <p>At a brisk creator pace (150–175 WPM), aim for roughly <strong>105–160 words</strong> including brief pauses.</p>
+      <h3>Is my script uploaded anywhere?</h3>
+      <p>No. Everything stays completely inside your browser tab.</p>
+    </section>
+
+    <h2 style="font-family:var(--mono);font-size:0.72rem;letter-spacing:0.09em;text-transform:uppercase;color:var(--muted);margin-bottom:0.85rem;">Related Free Tools</h2>
+    <section class="related-grid">
+      <a class="rel-card" href="instagram-caption-formatter.html"><strong>IG Caption Formatter</strong><span>Clean line breaks &amp; hashtag counter &rarr;</span></a>
+      <a class="rel-card" href="reels-safe-zone-checker.html"><strong>Reels Safe-Zone Checker</strong><span>Preview UI overlays before posting &rarr;</span></a>
+      <a class="rel-card" href="youtube-title-thumbnail-preview.html"><strong>YT Title &amp; Thumb Preview</strong><span>Check truncation &amp; contrast &rarr;</span></a>
+    </section>
+
+    <footer>
+      <span>&copy; 2027 Harsh Rawat &bull; Nexxxus Labs&reg;</span>
+      <div class="actions">
+        <a href="../index.html">Portfolio Home</a>
+        <a href="../tools.html">All Tools</a>
+        <a href="../privacy.html">Privacy Policy</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const themeToggle = document.getElementById('themeToggle');
+    const themeMeta = document.getElementById('themeColorMeta');
+    function syncTheme() {
+      const dark = document.documentElement.classList.contains('dark');
+      themeToggle.textContent = dark ? 'Light Paper' : 'Dark Mode';
+      themeMeta.setAttribute('content', dark ? '#111110' : '#f7f5f0');
+    }
+    themeToggle.addEventListener('click', () => {
+      const dark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('nexxxus_editorial_theme', dark ? 'dark' : 'light'); } catch (e) {}
+      syncTheme();
+    });
+    syncTheme();
+
+    let wpm = 150;
+    const el = document.getElementById('scriptEl');
+    const mWords = document.getElementById('mWords');
+    const mChars = document.getElementById('mChars');
+    const mSent = document.getElementById('mSent');
+    const mTime = document.getElementById('mTime');
+    const targetNote = document.getElementById('targetNote');
+
+    function fmtDur(sec) {
+      if (sec < 60) return `${Math.round(sec)}s`;
+      const m = Math.floor(sec / 60);
+      const s = Math.round(sec % 60);
+      return `${m}m ${s}s`;
+    }
+
+    function update() {
+      const raw = el.value;
+      const trimmed = raw.trim();
+      const words = trimmed ? trimmed.split(/\s+/).length : 0;
+      const sents = trimmed ? trimmed.split(/[.!?।]+/).filter(s => s.trim()).length : 0;
+      const secs = (words / wpm) * 60;
+
+      mWords.textContent = String(words);
+      mChars.textContent = String(raw.length);
+      mSent.textContent = String(sents);
+      mTime.textContent = fmtDur(secs);
+
+      if (words === 0) {
+        targetNote.textContent = '';
+      } else if (secs <= 34) {
+        targetNote.style.color = 'var(--amber)';
+        targetNote.textContent = `Short clip (~${Math.round(secs)}s) — great for punchy hooks/teasers.`;
+      } else if (secs <= 60) {
+        targetNote.style.color = 'var(--green)';
+        targetNote.textContent = `Reel / Short sweet spot (~${Math.round(secs)}s)! Fits comfortably under 60s.`;
+      } else if (secs <= 90) {
+        targetNote.style.color = 'var(--amber)';
+        targetNote.textContent = `Over 60s (~${Math.round(secs)}s) — trim a few lines for YouTube Shorts.`;
+      } else {
+        targetNote.style.color = 'var(--muted)';
+        targetNote.textContent = `Long-form video script (~${fmtDur(secs)} at ${wpm} WPM).`;
+      }
+    }
+
+    document.querySelectorAll('[data-wpm]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        wpm = Number(btn.dataset.wpm);
+        document.querySelectorAll('[data-wpm]').forEach(b => b.classList.toggle('active', b === btn));
+        update();
+      });
+    });
+    el.addEventListener('input', update);
+    document.getElementById('btnClear').addEventListener('click', () => { el.value = ''; update(); });
+    update();
+  </script>
+</body>
+</html>
